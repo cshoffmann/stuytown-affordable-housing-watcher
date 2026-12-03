@@ -1,6 +1,6 @@
 # StuyTown watcher: summary
 
-Updated Wed Dec 2, 10:00 AM ET. Auto-apply rent limits: **1 bed <= $2,300, 2+ bed <= $2,800**. Direct submit: not ready (the site's code changed since the request was checked (v639298937513594692)).
+Updated Thu Dec 3, 10:00 AM ET. Auto-apply rent limits: **1 bed <= $2,300, 2+ bed <= $2,800**. Direct submit: not ready (the site's code changed since the request was checked (v639298937513594692)).
 
 One line per morning: [daily_log.md](daily_log.md).
 
@@ -12,6 +12,7 @@ Nothing: the latest morning went as it should.
 
 | Date | Units posted at (ET) | Qualified | Auto-apply | Checks | API median / p99 |
 | --- | --- | --- | --- | --- | --- |
+| Thu Dec 3 | 8:30:00 | 0 | - | 1,080 | 56 / 350 ms |
 | Wed Dec 2 | 7:15:10, 8:00:00 | 0 | - | 1,080 | 14 / 221 ms |
 | Tue Dec 1 | none | 0 | - | 1,080 | 72 / 346 ms |
 | Mon Nov 30 | none | 0 | - | 1,080 | 20 / 309 ms |
@@ -69,6 +70,7 @@ Nothing: the latest morning went as it should.
 
 | Posted (ET) | Apartment | Floor | Beds | Sq ft | Rent | $/sq ft | Min. income | Finish | Layout | Features | Sun score · rank · faces · h am/pm | Listed for | Qualified | Auto-apply |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dec 3 8:30:00 AM | 11-D, 625 East 14th Street | 11 | 1 | 764 | $4,293 | $5.62 | $151,603 | Platinum | [108](floorplans/108.png) | Open Kitchen, closet system, Top floor, wall A/C | 56 top 31% · ESE+SSW? (40%) · 3.2/3.2 h | 53 min | no |  |
 | Dec 2 8:00:00 AM | 10-A, 11 Stuyvesant Oval | 10 | 1 | 771 | $4,878 | $6.33 | $167,252 | Platinum | [102](floorplans/102.png) | dishwasher, wall A/C | 70 top 8% · SW? (41%) Oval? · 3/4.9 h | 100.0 s | no |  |
 | Dec 2 7:15:10 AM | 02-H, 625 East 14th Street | 2 | 2 | 764 | $4,311 | $5.64 | $147,815 | Platinum | 208S | dishwasher, wall A/C, Custom closets | 31 top 11% · NNE? (40%) · 1.3/2 h | 8 min | no |  |
 | Nov 23 7:30:00 AM | 11-D, 625 East 14th Street | 11 | 1 | 764 | $4,293 | $5.62 | $151,603 | Platinum | [108](floorplans/108.png) | Open Kitchen, closet system, Top floor, wall A/C | 56 top 31% · ESE+SSW? (40%) · 3.2/3.2 h | 31 min | no |  |
@@ -112,7 +114,7 @@ Nothing: the latest morning went as it should.
 | 102 | 1 | 771 | 5 | $2,203-$4,878 | living 12’0” x 18’7”, bedroom 15’0” x 12’0”, dining 9’6” x 9’4”, 4 closets | <a href="floorplans/102.png"><img src="floorplans/102.png" width="140" alt="layout 102"></a> |
 | 105 | 1 | 790 | 1 | $4,405 | living 12’0” x 18’8”, bedroom 10’4” x 18’8”, dining 8’3” x 9’5”, 4 closets | <a href="floorplans/105.png"><img src="floorplans/105.png" width="140" alt="layout 105"></a> |
 | 107 | 1 | 745 | 8 | $2,184-$4,471 | living 12’0” x 18’8”, bedroom 10’4” x 18’8”, dining 8’2” x 9’6”, 4 closets | <a href="floorplans/107.png"><img src="floorplans/107.png" width="140" alt="layout 107"></a> |
-| 108 | 1 | 764 | 3 | $2,081-$4,293 | living 12’1” x 18’8”, bedroom 15’0” x 12’0”, dining 9’6” x 8’1”, 4 closets | <a href="floorplans/108.png"><img src="floorplans/108.png" width="140" alt="layout 108"></a> |
+| 108 | 1 | 764 | 4 | $2,081-$4,293 | living 12’1” x 18’8”, bedroom 15’0” x 12’0”, dining 9’6” x 8’1”, 4 closets | <a href="floorplans/108.png"><img src="floorplans/108.png" width="140" alt="layout 108"></a> |
 | 110 | 1 | 764 | 2 | $2,234 | living 11’11” x 18’8”, bedroom 15’0” x 12’0”, dining 9’6” x 9’4”, 4 closets | <a href="floorplans/110.png"><img src="floorplans/110.png" width="140" alt="layout 110"></a> |
 | 119 | 1 | 749 | 2 | $2,033-$2,078 | living 12’0” x 19’4”, bedroom 12’8” x 14’0”, dining 8’2” x 10’2”, 4 closets | <a href="floorplans/119.png"><img src="floorplans/119.png" width="140" alt="layout 119"></a> |
 | 150 | 1 | 944 | 4 | $4,994-$5,094 | living room | dining room 255” x 151”58” x 60”, bedroom 151” x 138”, 4 closets | <a href="floorplans/150.png"><img src="floorplans/150.png" width="140" alt="layout 150"></a> |
@@ -126,11 +128,11 @@ Nothing: the latest morning went as it should.
 
 ## Patterns
 
-- **Posting times** (ET, all days): 7:15 ×14, 7:30 ×9, 8:00 ×7, 8:15 ×3, 8:30 ×2
-- **Units by weekday:** Mon 7, Tue 5, Wed 9, Thu 6, Fri 8
+- **Posting times** (ET, all days): 7:15 ×14, 7:30 ×9, 8:00 ×7, 8:15 ×3, 8:30 ×3
+- **Units by weekday:** Mon 7, Tue 5, Wed 9, Thu 7, Fri 8
 - **How long units at or under your limit stay listed:** median 40.0 s (fastest 23.0 s, 8 units)
-- **How long units over your limit stay listed:** median 18 min (fastest 39.0 s, 17 units)
-- **When on the quarter hour they're posted** (their clock, s): -9.52 to +0.48, -9.52 to +0.48, -9.53 to +0.47, +0.49 to +10.49, -9.51 to +0.49, -9.54 to +0.46, -9.51 to +0.49, +0.49 to +10.49
+- **How long units over your limit stay listed:** median 25 min (fastest 39.0 s, 18 units)
+- **When on the quarter hour they're posted** (their clock, s): -9.52 to +0.48, -9.53 to +0.47, +0.49 to +10.49, -9.51 to +0.49, -9.54 to +0.46, -9.51 to +0.49, +0.49 to +10.49, -9.53 to +0.47
 - **Our applications:** 2 sent (2 browser); median 1.1 s from the unit appearing to sending
 - **All auto-apply results so far:** 5 submitted
 
@@ -139,15 +141,15 @@ Nothing: the latest morning went as it should.
 | Code | Means | Units |
 | --- | --- | --- |
 | IBSS | Stainless steel appliances | 16 |
-| ATW2 | Through wall A/C | 12 |
+| ATW2 | Through wall A/C | 13 |
 | PS40 | PS40 School District | 11 |
 | DW18 | Dishwasher | 7 |
+| ELFA | ELFA closet systems | 5 |
 | CC | Custom closets | 4 |
-| ELFA | ELFA closet systems | 4 |
 | NFF | Natural finish wood flooring | 4 |
 | MAVM | Renovated bathroom | 3 |
+| OKU1 | Open Kitchen | 3 |
 | VBRV | East River view | 3 |
-| OKU1 | Open Kitchen | 2 |
 | VBOV | Oval Views | 2 |
 | ATW3 | 3 Through wall A/C Units | 1 |
 | DTVW | Downtown view | 1 |
@@ -155,7 +157,7 @@ Nothing: the latest morning went as it should.
 | PBAC | Extra closet space | 1 |
 | PBGK | Galley kitchen | 1 |
 | PWF | Wood flooring | 1 |
-| zCRRE | Platinum finish | 13 |
+| zCRRE | Platinum finish | 14 |
 | FS10 | 10th floor | 6 |
 | FS06 | 6th floor | 5 |
 | FS07 | 7th floor | 5 |
@@ -166,9 +168,9 @@ Nothing: the latest morning went as it should.
 | FS08 | 8th floor | 2 |
 | FS09 | 9th floor | 2 |
 | FS0M | Main level | 2 |
+| FS11 | 11th floor | 2 |
+| FSTOP | Top floor | 2 |
 | zROSE | Modern finish | 2 |
 | FS01 | 1st floor | 1 |
 | FS04 | 4th Floor | 1 |
-| FS11 | 11th floor | 1 |
 | FS13 | 13th floor | 1 |
-| FSTOP | Top floor | 1 |
