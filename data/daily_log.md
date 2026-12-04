@@ -24,3 +24,4 @@ One line per morning: units listed between 7 and 10 AM.
 | Tue 2026-12-01 | 0 | none |
 | Wed 2026-12-02 | 2 | 07:15 Apt 02-H, 625 East 14th Street, 2 bed, $4,311; 08:00 Apt 10-A, 11 Stuyvesant Oval, 1 bed, $4,878 |
 | Thu 2026-12-03 | 1 | 08:30 Apt 11-D, 625 East 14th Street, 1 bed, $4,293 |
+| Fri 2026-12-04 | 1 | 07:15 Apt 02-D, 245 Avenue C, 1 bed, $4,405 |
