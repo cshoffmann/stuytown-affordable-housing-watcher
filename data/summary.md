@@ -1,6 +1,6 @@
 # StuyTown watcher: summary
 
-Updated Sun Dec 6, 10:00 AM ET. Auto-apply rent limits: **1 bed <= $2,300, 2+ bed <= $2,800**. Direct submit: not ready (the site's code changed since the request was checked (v639298937513594692)).
+Updated Mon Dec 7, 10:00 AM ET. Auto-apply rent limits: **1 bed <= $2,300, 2+ bed <= $2,800**. Direct submit: not ready (the site's code changed since the request was checked (v639298937513594692)).
 
 One line per morning: [daily_log.md](daily_log.md).
 
@@ -12,6 +12,7 @@ Nothing: the latest morning went as it should.
 
 | Date | Units posted at (ET) | Qualified | Auto-apply | Checks | API median / p99 |
 | --- | --- | --- | --- | --- | --- |
+| Mon Dec 7 | 7:15:00 | 0 | - | 1,080 | 42 / 311 ms |
 | Sun Dec 6 | none | 0 | - | 1,080 | 13 / 135 ms |
 | Sat Dec 5 | none | 0 | - | 1,080 | 61 / 284 ms |
 | Fri Dec 4 | 7:15:00 | 0 | - | 1,080 | 75 / 285 ms |
@@ -73,6 +74,7 @@ Nothing: the latest morning went as it should.
 
 | Posted (ET) | Apartment | Floor | Beds | Sq ft | Rent | $/sq ft | Min. income | Finish | Layout | Features | Sun score · rank · faces · h am/pm | Listed for | Qualified | Auto-apply |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dec 7 7:15:00 AM | 02-D, 245 Avenue C | 2 | 1 | 790 | $4,405 | $5.58 | $151,042 | Classic | [105](floorplans/105.png) | wood floors, galley kitchen, renovated bath | 0 bottom 2% · ? · 0/0 h | 44 min | no |  |
 | Dec 4 7:15:00 AM | 02-D, 245 Avenue C | 2 | 1 | 790 | $4,405 | $5.58 | $151,042 | Classic | [105](floorplans/105.png) | wood floors, galley kitchen, renovated bath | 0 bottom 2% · ? · 0/0 h | 44 min | no |  |
 | Dec 3 8:30:00 AM | 11-D, 625 East 14th Street | 11 | 1 | 764 | $4,293 | $5.62 | $151,603 | Platinum | [108](floorplans/108.png) | Open Kitchen, closet system, Top floor, wall A/C | 56 top 31% · ESE+SSW? (40%) · 3.2/3.2 h | 53 min | no |  |
 | Dec 2 8:00:00 AM | 10-A, 11 Stuyvesant Oval | 10 | 1 | 771 | $4,878 | $6.33 | $167,252 | Platinum | [102](floorplans/102.png) | dishwasher, wall A/C | 70 top 8% · SW? (41%) Oval? · 3/4.9 h | 100.0 s | no |  |
@@ -90,11 +92,11 @@ Nothing: the latest morning went as it should.
 | Nov 6 8:00:00 AM | 07-F, 1 Stuyvesant Oval | 7 | 2 | 932 | $3,263 | $3.50 | $111,883 | Blank | [124](floorplans/124.png) | stainless appliances, Oval views | 36 top 43% · ENE+NNW Oval · 3.7/0.6 h | 39.0 s | no |  |
 | Nov 6 7:15:00 AM | 0M-D, 545 East 14th Street | M | 1 | 764 | $2,234 | $2.92 | $76,603 | Blank | [110](floorplans/110.png) | stainless appliances | 1 bottom 5% · NNE+WNW · 0.3/0 h | 71.0 s | yes |  |
 | Nov 4 8:30:00 AM | 07-A, 330 First Avenue | 7 | 2 | 967 | $5,631 | $5.82 | $193,063 | Classic | [131](floorplans/131.png) | wood floors, PS 40 zone, renovated bath | 41 top 33% · SSW+WNW · 0/5.3 h | 8 min | no |  |
-| Nov 4 8:15:00 AM | 05-F, 5 Stuyvesant Oval | 5 | 1 | 745 | $2,184 | $2.93 | $74,875 | Blank | [107](floorplans/107.png) | stainless appliances | 28 top 46% · NNE? (37%) Oval? · 1.7/1.8 h | 35.0 s | yes |  |
+| Nov 4 8:15:00 AM | 05-F, 5 Stuyvesant Oval | 5 | 1 | 745 | $2,184 | $2.93 | $74,875 | Blank | [107](floorplans/107.png) | stainless appliances | 28 top 46% · NNE? (37%) Oval? · 1.7/1.9 h | 35.0 s | yes |  |
 | Nov 4 8:00:00 AM | 10-A, 11 Stuyvesant Oval | 10 | 1 | 771 | $4,878 | $6.33 | $167,252 | Platinum | [102](floorplans/102.png) | dishwasher, wall A/C | 70 top 8% · SW? (41%) Oval? · 3/4.9 h | 79.0 s | no |  |
 | Nov 4 7:15:00 AM | 09-F, 451 East 14th Street | 9 | 1 | 745 | $4,381 | $5.88 | $150,190 | Platinum | [107](floorplans/107.png) | dishwasher, wall A/C | 37 top 49% · SSW · 0.8/3.8 h | 39 min | no |  |
 | Oct 13 8:00:00 AM | 06-D, 605 East 14th Street | 6 | 1 | 764 | $2,125 | $2.78 | $72,847 | Blank | [108](floorplans/108.png) | stainless appliances | 42 top 29% · NNE+WNW? (40%) · 1.9/3.3 h | 25.0 s | yes | submitted, browser |
-| Oct 13 7:15:00 AM | 06-H, 17 Stuyvesant Oval | 6 | 1 | 764 | $2,081 | $2.72 | $71,335 | Blank | [108](floorplans/108.png) | stainless appliances | 52 top 12% · SE+SW? (71%) Oval? · 1.4/4.5 h | 53.0 s | yes | submitted, browser |
+| Oct 13 7:15:00 AM | 06-H, 17 Stuyvesant Oval | 6 | 1 | 764 | $2,081 | $2.72 | $71,335 | Blank | [108](floorplans/108.png) | stainless appliances | 51 top 13% · SE+SW? (70%) Oval? · 1.4/4.4 h | 53.0 s | yes | submitted, browser |
 | Oct 13 7:15:00 AM | 0M-D, 545 East 14th Street | M | 1 | 764 | $2,234 | $2.92 | $76,603 | Blank | [110](floorplans/110.png) | stainless appliances | 1 bottom 5% · NNE+WNW · 0.3/0 h | 81.0 s | yes | submitted, browser |
 | Oct 12 8:15:00 AM | 03-B, 610 East 20th Street | 3 | 3 | 1148 | $5,444 | $4.74 | $186,660 | Platinum | [141](floorplans/141.png) | closet system, PS 40 zone, 3 wall A/Cs, open kitchen | 15 bottom 38% · NNE? (50%) · 1.2/0.8 h | 3 min | no |  |
 | Oct 12 8:00:00 AM | 02-A, 445 East 14th Street | 2 | 1 | 771 | $2,203 | $2.86 | $75,519 | Blank | [102](floorplans/102.png) | stainless appliances | 47 top 3% · SSW+WNW · 1.4/3.9 h | 40.0 s | yes | submitted, sent 1.03 s after it appeared, browser |
@@ -104,7 +106,7 @@ Nothing: the latest morning went as it should.
 | Oct 9 7:30:00 AM | 06-E, 18 Stuyvesant Oval | 6 | 2 | 948 | $2,648 | $2.79 | $90,800 | Blank | [125](floorplans/125.png) | PS 40 zone, stainless appliances, Oval views | 48 top 18% · SSE+WSW? (69%) Oval · 1/5 h | up to 90.0 s | yes |  |
 | Oct 9 7:15:00 AM | 10-E, 405 East 14th Street | 10 | 1 | 749 | $2,078 | $2.77 | $71,242 | Blank | [119](floorplans/119.png) | stainless appliances | 8 bottom 6% · NNE · 1.7/0 h | up to 90.0 s | yes |  |
 | Oct 8 8:00:03 AM | 01-A, 530 East 20th Street | 1 | 1 | 771 | $3,041 | $3.94 | $104,257 | Blank | [102](floorplans/102.png) | PS 40 zone, stainless appliances | 11 bottom 45% · NNE? (50%) · 0.8/0.6 h | up to 2 min | no |  |
-| Oct 8 7:30:03 AM | 05-F, 5 Stuyvesant Oval | 5 | 1 | 745 | $2,184 | $2.93 | $74,875 | Blank | [107](floorplans/107.png) | stainless appliances | 28 top 46% · NNE? (37%) Oval? · 1.7/1.8 h | up to 5 min | yes |  |
+| Oct 8 7:30:03 AM | 05-F, 5 Stuyvesant Oval | 5 | 1 | 745 | $2,184 | $2.93 | $74,875 | Blank | [107](floorplans/107.png) | stainless appliances | 28 top 46% · NNE? (37%) Oval? · 1.7/1.9 h | up to 5 min | yes |  |
 | Oct 8 7:15:00 AM | 09-F, 451 East 14th Street | 9 | 1 | 745 | $4,381 | $5.88 | $150,190 | Platinum | [107](floorplans/107.png) | dishwasher, wall A/C | 37 top 49% · SSW · 0.8/3.8 h | up to 47 min | no |  |
 | Oct 8 7:15:00 AM | 03-D, 455 East 14th Street | 3 | 1 | 749 | $2,033 | $2.71 | $69,690 | Blank | [119](floorplans/119.png) | stainless appliances | 8 bottom 15% · WNW · 0/1.3 h | up to 108.0 s | yes |  |
 | Oct 7 7:30:00 AM | 04-B, 277 Avenue C | 4 | 2 | 932 | $4,503 | $4.83 | $160,094 | Classic | [124](floorplans/124.png) | wood floors | 41 top 12% · ESE+SSW? (50%) · 1.6/3 h | up to 34 min | no |  |
@@ -116,7 +118,7 @@ Nothing: the latest morning went as it should.
 | Layout | Beds | Sq ft | Seen | Rents | Rooms | Floorplan |
 | --- | --- | --- | --- | --- | --- | --- |
 | 102 | 1 | 771 | 5 | $2,203-$4,878 | living 12’0” x 18’7”, bedroom 15’0” x 12’0”, dining 9’6” x 9’4”, 4 closets | <a href="floorplans/102.png"><img src="floorplans/102.png" width="140" alt="layout 102"></a> |
-| 105 | 1 | 790 | 2 | $4,405 | living 12’0” x 18’8”, bedroom 10’4” x 18’8”, dining 8’3” x 9’5”, 4 closets | <a href="floorplans/105.png"><img src="floorplans/105.png" width="140" alt="layout 105"></a> |
+| 105 | 1 | 790 | 3 | $4,405 | living 12’0” x 18’8”, bedroom 10’4” x 18’8”, dining 8’3” x 9’5”, 4 closets | <a href="floorplans/105.png"><img src="floorplans/105.png" width="140" alt="layout 105"></a> |
 | 107 | 1 | 745 | 8 | $2,184-$4,471 | living 12’0” x 18’8”, bedroom 10’4” x 18’8”, dining 8’2” x 9’6”, 4 closets | <a href="floorplans/107.png"><img src="floorplans/107.png" width="140" alt="layout 107"></a> |
 | 108 | 1 | 764 | 4 | $2,081-$4,293 | living 12’1” x 18’8”, bedroom 15’0” x 12’0”, dining 9’6” x 8’1”, 4 closets | <a href="floorplans/108.png"><img src="floorplans/108.png" width="140" alt="layout 108"></a> |
 | 110 | 1 | 764 | 2 | $2,234 | living 11’11” x 18’8”, bedroom 15’0” x 12’0”, dining 9’6” x 9’4”, 4 closets | <a href="floorplans/110.png"><img src="floorplans/110.png" width="140" alt="layout 110"></a> |
@@ -132,11 +134,11 @@ Nothing: the latest morning went as it should.
 
 ## Patterns
 
-- **Posting times** (ET, all days): 7:15 ×15, 7:30 ×9, 8:00 ×7, 8:15 ×3, 8:30 ×3
-- **Units by weekday:** Mon 7, Tue 5, Wed 9, Thu 7, Fri 9
+- **Posting times** (ET, all days): 7:15 ×16, 7:30 ×9, 8:00 ×7, 8:15 ×3, 8:30 ×3
+- **Units by weekday:** Mon 8, Tue 5, Wed 9, Thu 7, Fri 9
 - **How long units at or under your limit stay listed:** median 40.0 s (fastest 23.0 s, 8 units)
-- **How long units over your limit stay listed:** median 31 min (fastest 39.0 s, 19 units)
-- **When on the quarter hour they're posted** (their clock, s): -9.53 to +0.47, +0.49 to +10.49, -9.51 to +0.49, -9.54 to +0.46, -9.51 to +0.49, +0.49 to +10.49, -9.53 to +0.47, -9.54 to +0.46
+- **How long units over your limit stay listed:** median 31 min (fastest 39.0 s, 20 units)
+- **When on the quarter hour they're posted** (their clock, s): +0.49 to +10.49, -9.51 to +0.49, -9.54 to +0.46, -9.51 to +0.49, +0.49 to +10.49, -9.53 to +0.47, -9.54 to +0.46, -9.52 to +0.48
 - **Our applications:** 2 sent (2 browser); median 1.1 s from the unit appearing to sending
 - **All auto-apply results so far:** 5 submitted
 
@@ -148,13 +150,13 @@ Nothing: the latest morning went as it should.
 | ATW2 | Through wall A/C | 13 |
 | PS40 | PS40 School District | 11 |
 | DW18 | Dishwasher | 7 |
+| NFF | Natural finish wood flooring | 6 |
 | ELFA | ELFA closet systems | 5 |
-| NFF | Natural finish wood flooring | 5 |
+| MAVM | Renovated bathroom | 5 |
 | CC | Custom closets | 4 |
-| MAVM | Renovated bathroom | 4 |
 | OKU1 | Open Kitchen | 3 |
+| PBGK | Galley kitchen | 3 |
 | VBRV | East River view | 3 |
-| PBGK | Galley kitchen | 2 |
 | VBOV | Oval Views | 2 |
 | ATW3 | 3 Through wall A/C Units | 1 |
 | DTVW | Downtown view | 1 |
@@ -162,11 +164,11 @@ Nothing: the latest morning went as it should.
 | PBAC | Extra closet space | 1 |
 | PWF | Wood flooring | 1 |
 | zCRRE | Platinum finish | 14 |
+| FS02 | 2nd floor | 6 |
 | FS10 | 10th floor | 6 |
-| FS02 | 2nd floor | 5 |
+| zMET | Classic finish | 6 |
 | FS06 | 6th floor | 5 |
 | FS07 | 7th floor | 5 |
-| zMET | Classic finish | 5 |
 | FS03 | 3rd floor | 3 |
 | FS05 | 5th floor | 2 |
 | FS08 | 8th floor | 2 |
