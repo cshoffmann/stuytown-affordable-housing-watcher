@@ -1,0 +1,144 @@
+{
+  "alerts": {
+    "problem": null
+  },
+  "applier": {
+    "browser_ready_seconds": [
+      1.34
+    ],
+    "direct_submit": {
+      "format_rules": {
+        "buildingAddress": "capitalized",
+        "cellPhone": "digits",
+        "householdSize": "text",
+        "totalAnnualEarnings": "whole",
+        "version": "the unit's",
+        "workPhone": "digits"
+      },
+      "format_site_version": "639298937513594692",
+      "ready": false,
+      "site_version": "639317143981716264",
+      "verified_utc": "2026-11-12T12:15:02.598Z",
+      "why_not": "the site's code changed since the request was checked (v639298937513594692)"
+    },
+    "idle_listings_page": {
+      "errors": {},
+      "loads": 45,
+      "requests_on_its_own": [],
+      "watched_minutes": 172.8,
+      "websockets": {}
+    },
+    "mode": "recording only",
+    "profile_warnings": [],
+    "recordings": [
+      {
+        "apartment": "07-D",
+        "detail": "everything required is filled; SUBMIT was NOT pressed (form check only)",
+        "problems": [],
+        "status": "filled",
+        "unit_id": "P~NYST31~B~524~U~07-D"
+      }
+    ],
+    "workers": 1
+  },
+  "listings_api": {
+    "connections": {
+      "kept-open connection": 1036,
+      "new connection": 44
+    },
+    "distinct_responses": 3,
+    "etag": {
+      "seen": false
+    },
+    "failures": {},
+    "headers": {
+      "access-control-allow-origin": {
+        "*": 1080
+      },
+      "connection": {
+        "close": 43,
+        "keep-alive": 1037
+      },
+      "strict-transport-security": {
+        "max-age=15724800; includeSubDomains": 1080
+      },
+      "x-cache": {
+        "CONFIG_NOCACHE": 1080
+      }
+    },
+    "headers_present": {
+      "x-azure-ref": 1080
+    },
+    "requests": 1080,
+    "response_bytes": {
+      "max": 1938,
+      "min": 42
+    },
+    "response_ms": {
+      "max": 892.1,
+      "median": 77.1,
+      "min": 70.1,
+      "p90": 87.8,
+      "p99": 290.7
+    },
+    "statuses": {
+      "200": 1080
+    },
+    "their_clock_minus_ours_exact_s": {
+      "at_least": -0.07,
+      "at_most": 0.994,
+      "best_guess": 0.462,
+      "consistent": true
+    },
+    "their_clock_minus_ours_s": {
+      "max": -0.1,
+      "median": -0.1,
+      "min": -0.9,
+      "p90": -0.1,
+      "p99": -0.1
+    }
+  },
+  "pace": [],
+  "run": {
+    "ended_utc": "2026-12-10T15:00:00.487Z",
+    "started_utc": "2026-12-10T11:59:02.182Z"
+  },
+  "units": {
+    "P~NYPC21~B~530~U~07-A": {
+      "address": "530 East 23rd Street",
+      "apartment": "07-A",
+      "first_seen_utc": "2026-12-10T12:30:00.000Z",
+      "income_requirement": 168000.0,
+      "last_seen_utc": "2026-12-10T12:42:10Z",
+      "listed_for_seconds": 730.0,
+      "not_listed_at_utc": "2026-12-10T12:29:50.000Z",
+      "posted_vs_quarter_hour_their_clock_s": [
+        -9.54,
+        0.46
+      ],
+      "posted_within_seconds": 10.0,
+      "qualifies_for_auto_apply": false,
+      "removal_confirmed_utc": "2026-12-10T12:43:20.000Z",
+      "rent": 4880.0,
+      "seen_seconds_after_quarter_hour": 0.0
+    },
+    "P~NYST31~B~524~U~07-D": {
+      "address": "524 East 20th Street",
+      "apartment": "07-D",
+      "first_seen_utc": "2026-12-10T12:15:00.000Z",
+      "income_requirement": 137206.62,
+      "last_seen_utc": "2026-12-10T12:17:20Z",
+      "listed_for_seconds": 140.0,
+      "not_listed_at_utc": "2026-12-10T12:14:50.000Z",
+      "posted_vs_quarter_hour_their_clock_s": [
+        -9.54,
+        0.46
+      ],
+      "posted_within_seconds": 10.0,
+      "qualifies_for_auto_apply": false,
+      "removal_confirmed_utc": "2026-12-10T12:18:30.000Z",
+      "rent": 4001.86,
+      "seen_seconds_after_quarter_hour": 0.0
+    }
+  }
+}
