@@ -1,6 +1,6 @@
 # StuyTown watcher: summary
 
-Updated Fri Dec 11, 10:00 AM ET. Auto-apply rent limits: **1 bed <= $2,300, 2+ bed <= $2,800**. Direct submit: not ready (the site's code changed since the request was checked (v639298937513594692)).
+Updated Sat Dec 12, 10:00 AM ET. Auto-apply rent limits: **1 bed <= $2,300, 2+ bed <= $2,800**. Direct submit: not ready (the site's code changed since the request was checked (v639298937513594692)).
 
 One line per morning: [daily_log.md](daily_log.md).
 
@@ -12,6 +12,7 @@ Nothing: the latest morning went as it should.
 
 | Date | Units posted at (ET) | Qualified | Auto-apply | Checks | API median / p99 |
 | --- | --- | --- | --- | --- | --- |
+| Sat Dec 12 | none | 0 | - | 1,080 | 40 / 302 ms |
 | Fri Dec 11 | 7:15:00 | 0 | - | 1,080 | 41 / 344 ms |
 | Thu Dec 10 | 7:15:00, 7:30:00 | 0 | - | 1,080 | 77 / 291 ms |
 | Wed Dec 9 | 7:30:10, 8:00:00 | 0 | - | 1,080 | 20 / 249 ms |
