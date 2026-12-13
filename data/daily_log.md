@@ -33,3 +33,4 @@ One line per morning: units listed between 7 and 10 AM.
 | Thu 2026-12-10 | 2 | 07:15 Apt 07-D, 524 East 20th Street, 2 bed, $4,002; 07:30 Apt 07-A, 530 East 23rd Street, 1 bed, $4,880 |
 | Fri 2026-12-11 | 1 | 07:15 Apt 10-A, 11 Stuyvesant Oval, 1 bed, $4,878 |
 | Sat 2026-12-12 | 0 | none |
+| Sun 2026-12-13 | 0 | none |
