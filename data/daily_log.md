@@ -34,3 +34,4 @@ One line per morning: units listed between 7 and 10 AM.
 | Fri 2026-12-11 | 1 | 07:15 Apt 10-A, 11 Stuyvesant Oval, 1 bed, $4,878 |
 | Sat 2026-12-12 | 0 | none |
 | Sun 2026-12-13 | 0 | none |
+| Mon 2026-12-14 | 3 | 07:15 Apt 02-D, 245 Avenue C, 1 bed, $4,405; 07:30 Apt 10-H, 10 Stuyvesant Oval, 1 bed, $2,124; 08:00 Apt 09-C, 545 East 14th Street, 1 bed, $2,210 |

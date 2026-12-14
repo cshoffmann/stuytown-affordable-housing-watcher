@@ -172,7 +172,8 @@
   "seen_in": [
    "06-H, 17 Stuyvesant Oval",
    "06-D, 605 East 14th Street",
-   "11-D, 625 East 14th Street"
+   "11-D, 625 East 14th Street",
+   "10-H, 10 Stuyvesant Oval"
   ],
   "source": "/media/kiwdfaqb/108.svg",
   "sqft": 764,
@@ -220,6 +221,47 @@
   "source": "/media/wycf5hbi/110.svg",
   "sqft": 764,
   "svg": "110.svg"
+ },
+ "111": {
+  "bathrooms": 1,
+  "bedrooms": 1,
+  "fetched_utc": "2026-12-14T15:00:00Z",
+  "labels": [
+   "Living Room",
+   "11’11” x 18’8”",
+   "Closet",
+   "Closet",
+   "Master Bedroom",
+   "10’8”",
+   "x 19’3”",
+   "Kitchen",
+   "Bathroom",
+   "Dining Area",
+   "8’2",
+   "”",
+   "x 9’6”",
+   "Closet",
+   "Closet"
+  ],
+  "layout": "111",
+  "png": "111.png",
+  "rooms": {
+   "Bathroom": "",
+   "Closet": "",
+   "Closet 2": "",
+   "Closet 3": "",
+   "Closet 4": "",
+   "Dining Area": "8’2” x 9’6”",
+   "Kitchen": "",
+   "Living Room": "11’11” x 18’8”",
+   "Master Bedroom": "10’8” x 19’3”"
+  },
+  "seen_in": [
+   "09-C, 545 East 14th Street"
+  ],
+  "source": "/media/eg4h3ohp/111.svg",
+  "sqft": 733,
+  "svg": "111.svg"
  },
  "119": {
   "bathrooms": 1,
