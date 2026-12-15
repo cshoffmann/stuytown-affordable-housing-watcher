@@ -216,7 +216,8 @@
    "Master Bedroom": "15’0” x 12’0”"
   },
   "seen_in": [
-   "0M-D, 545 East 14th Street"
+   "0M-D, 545 East 14th Street",
+   "06-D, 530 East 20th Street"
   ],
   "source": "/media/wycf5hbi/110.svg",
   "sqft": 764,
@@ -300,7 +301,8 @@
   "seen_in": [
    "03-D, 455 East 14th Street",
    "10-E, 405 East 14th Street",
-   "08-E, 450 East 20th Street"
+   "08-E, 450 East 20th Street",
+   "06-E, 330 First Avenue"
   ],
   "source": "/media/icpllty4/119.svg",
   "sqft": 749,
@@ -528,7 +530,8 @@
   },
   "seen_in": [
    "08-B, 330 First Avenue",
-   "06-B, 647 East 14th Street"
+   "06-B, 647 East 14th Street",
+   "11-B, 647 East 14th Street"
   ],
   "source": "/media/3y5j1ncp/st2bedclassic.svg",
   "sqft": 955,
