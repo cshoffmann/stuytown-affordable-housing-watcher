@@ -1,6 +1,6 @@
 # StuyTown watcher: summary
 
-Updated Tue Dec 15, 10:00 AM ET. Auto-apply rent limits: **1 bed <= $2,300, 2+ bed <= $2,800**. Direct submit: not ready (the site's code changed since the request was checked (v639298937513594692)).
+Updated Wed Dec 16, 10:00 AM ET. Auto-apply rent limits: **1 bed <= $2,300, 2+ bed <= $2,800**. Direct submit: not ready (the site's code changed since the request was checked (v639298937513594692)).
 
 One line per morning: [daily_log.md](daily_log.md).
 
@@ -12,6 +12,7 @@ Nothing: the latest morning went as it should.
 
 | Date | Units posted at (ET) | Qualified | Auto-apply | Checks | API median / p99 |
 | --- | --- | --- | --- | --- | --- |
+| Wed Dec 16 | 7:15:00, 7:30:00 | 0 | - | 1,080 | 56 / 370 ms |
 | Tue Dec 15 | 7:15:00, 7:30:00, 8:00:00 | 1 | - | 1,080 | 14 / 225 ms |
 | Mon Dec 14 | 7:15:00, 7:30:00, 8:00:00 | 0 | - | 1,080 | 96 / 443 ms |
 | Sun Dec 13 | none | 0 | - | 1,080 | 13 / 220 ms |
@@ -82,6 +83,8 @@ Nothing: the latest morning went as it should.
 
 | Posted (ET) | Apartment | Floor | Beds | Sq ft | Rent | $/sq ft | Min. income | Finish | Layout | Features | Sun score · rank · faces · h am/pm | Listed for | Qualified | Auto-apply |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dec 16 7:30:00 AM | 02-A, 655 East 14th Street | 2 | 2 | 948 | $2,593 | $2.73 | $88,894 | Blank | [125](floorplans/125.png) | stainless appliances | 14 bottom 48% · NNE+ESE? (50%) · 1.1/0.6 h | 10.0 s | no |  |
+| Dec 16 7:15:00 AM | 02-C, 522 East 20th Street | 2 | 2 | 932 | $2,736 | $2.94 | $93,822 | Blank | [123](floorplans/123.png) | PS 40 zone, stainless appliances | 10 bottom 29% · NNE+ESE? (24%) · 0.4/0.9 h | 20.0 s | no |  |
 | Dec 15 8:00:00 AM | 06-D, 530 East 20th Street | 6 | 1 | 764 | $2,296 | $3.00 | $78,707 | Blank | [110](floorplans/110.png) | PS 40 zone, stainless appliances | 31 top 47% · ESE+SSW? (50%) · 1.9/1.9 h | 2 min | no |  |
 | Dec 15 7:30:00 AM | 11-B, 647 East 14th Street | 11 | 2 | 955 | $2,793 | $2.92 | $95,764 | Blank | [126](floorplans/126_st2bedclassic.png) | Top floor, stainless appliances | 22 bottom 12% · NNE+WNW · 0/4 h | 40.0 s | no |  |
 | Dec 15 7:15:00 AM | 06-E, 330 First Avenue | 6 | 1 | 749 | $2,092 | $2.79 | $71,714 | Blank | [119](floorplans/119.png) | PS 40 zone, stainless appliances | 34 top 42% · ESE · 3.1/0.2 h | 40.0 s | yes |  |
@@ -144,9 +147,9 @@ Nothing: the latest morning went as it should.
 | 111 | 1 | 733 | 1 | $2,210 | living 11’11” x 18’8”, bedroom 10’8” x 19’3”, dining 8’2” x 9’6”, 4 closets | <a href="floorplans/111.png"><img src="floorplans/111.png" width="140" alt="layout 111"></a> |
 | 119 | 1 | 749 | 4 | $2,033-$2,428 | living 12’0” x 19’4”, bedroom 12’8” x 14’0”, dining 8’2” x 10’2”, 4 closets | <a href="floorplans/119.png"><img src="floorplans/119.png" width="140" alt="layout 119"></a> |
 | 150 | 1 | 944 | 5 | $4,880-$5,094 | living room | dining room 255” x 151”58” x 60”, bedroom 151” x 138”, 4 closets | <a href="floorplans/150.png"><img src="floorplans/150.png" width="140" alt="layout 150"></a> |
-| 123 | 2 | 932 | 1 | $2,644 | living 12’0” x 18’8”, bedroom 15’0” x 12’0”, bedroom 2 9’2” x 14’4”, dining 8’4” x 9’6”, 5 closets | <a href="floorplans/123.png"><img src="floorplans/123.png" width="140" alt="layout 123"></a> |
+| 123 | 2 | 932 | 2 | $2,644-$2,736 | living 12’0” x 18’8”, bedroom 15’0” x 12’0”, bedroom 2 9’2” x 14’4”, dining 8’4” x 9’6”, 5 closets | <a href="floorplans/123.png"><img src="floorplans/123.png" width="140" alt="layout 123"></a> |
 | 124 | 2 | 932 | 2 | $3,263-$4,503 | living 12’0” x 18’8”, bedroom 11’11” x 15’0”, bedroom 2 9’2” x 14’3”, dining 9’6” x 8’2”, 5 closets | <a href="floorplans/124.png"><img src="floorplans/124.png" width="140" alt="layout 124"></a> |
-| 125 | 2 | 948 | 1 | $2,648 | living 12’0” x 18’8”, bedroom 15’0” x 12’0”, bedroom 2 9’2” x 14’4”, dining 9’2” x 9’6”, 5 closets | <a href="floorplans/125.png"><img src="floorplans/125.png" width="140" alt="layout 125"></a> |
+| 125 | 2 | 948 | 2 | $2,593-$2,648 | living 12’0” x 18’8”, bedroom 15’0” x 12’0”, bedroom 2 9’2” x 14’4”, dining 9’2” x 9’6”, 5 closets | <a href="floorplans/125.png"><img src="floorplans/125.png" width="140" alt="layout 125"></a> |
 | 126 | 2 | 955 | 4 | $2,787-$3,067 | living 12’0” x 18’8”, bedroom 15’2” x 12’0”, bedroom 2 9’2” x 14’4”, dining 8’4” x 9’6”, 5 closets | <a href="floorplans/126_st2bedclassic.png"><img src="floorplans/126_st2bedclassic.png" width="140" alt="layout 126"></a> |
 | 129 | 2 | 960 | 1 | $4,002 | living 12’0” x 18’8”, bedroom 11’11” x 15’0”, bedroom 2 9’2” x 14’3”, dining 9’4” x 9’6”, 5 closets | <a href="floorplans/129.png"><img src="floorplans/129.png" width="140" alt="layout 129"></a> |
 | 131 | 2 | 967 | 1 | $5,631 | living 12’0” x 18’8”, bedroom 11’11” x 15’0”, bedroom 2 9’3” x 14’3”, dining 8’2” x 9’6”, 5 closets | <a href="floorplans/131.png"><img src="floorplans/131.png" width="140" alt="layout 131"></a> |
@@ -155,11 +158,11 @@ Nothing: the latest morning went as it should.
 
 ## Patterns
 
-- **Posting times** (ET, all days): 7:15 ×20, 7:30 ×13, 8:00 ×10, 8:15 ×3, 8:30 ×3
-- **Units by weekday:** Mon 11, Tue 8, Wed 11, Thu 9, Fri 10
+- **Posting times** (ET, all days): 7:15 ×21, 7:30 ×14, 8:00 ×10, 8:15 ×3, 8:30 ×3
+- **Units by weekday:** Mon 11, Tue 8, Wed 13, Thu 9, Fri 10
 - **How long units at or under your limit stay listed:** median 40.0 s (fastest 23.0 s, 9 units)
-- **How long units over your limit stay listed:** median 14 min (fastest 0.0 s, 30 units)
-- **When on the quarter hour they're posted** (their clock, s): -9.54 to +0.46, -9.52 to +0.48, -9.55 to +0.45, -9.55 to +0.45, -9.55 to +0.45, -9.51 to +0.49, -9.51 to +0.49, -9.51 to +0.49
+- **How long units over your limit stay listed:** median 10 min (fastest 0.0 s, 32 units)
+- **When on the quarter hour they're posted** (their clock, s): -9.55 to +0.45, -9.55 to +0.45, -9.55 to +0.45, -9.51 to +0.49, -9.51 to +0.49, -9.51 to +0.49, -9.62 to +0.38, -9.62 to +0.38
 - **Our applications:** 2 sent (2 browser); median 1.1 s from the unit appearing to sending
 - **All auto-apply results so far:** 5 submitted
 
@@ -167,9 +170,9 @@ Nothing: the latest morning went as it should.
 
 | Code | Means | Units |
 | --- | --- | --- |
-| IBSS | Stainless steel appliances | 22 |
+| IBSS | Stainless steel appliances | 24 |
+| PS40 | PS40 School District | 17 |
 | ATW2 | Through wall A/C | 16 |
-| PS40 | PS40 School District | 16 |
 | DW18 | Dishwasher | 9 |
 | NFF | Natural finish wood flooring | 7 |
 | MAVM | Renovated bathroom | 6 |
@@ -185,8 +188,8 @@ Nothing: the latest morning went as it should.
 | PBAC | Extra closet space | 1 |
 | PWF | Wood flooring | 1 |
 | zCRRE | Platinum finish | 18 |
+| FS02 | 2nd floor | 9 |
 | FS10 | 10th floor | 9 |
-| FS02 | 2nd floor | 7 |
 | FS06 | 6th floor | 7 |
 | FS07 | 7th floor | 7 |
 | zMET | Classic finish | 7 |
