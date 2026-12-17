@@ -126,7 +126,8 @@
    "05-F, 5 Stuyvesant Oval",
    "06-C, 11 Stuyvesant Oval",
    "10-C, 285 Avenue C",
-   "03-C, 615 East 14th Street"
+   "03-C, 615 East 14th Street",
+   "01-G, 240 First Avenue"
   ],
   "source": "/media/k2inbnne/107.svg",
   "sqft": 745,
@@ -414,7 +415,8 @@
   },
   "seen_in": [
    "04-B, 277 Avenue C",
-   "07-F, 1 Stuyvesant Oval"
+   "07-F, 1 Stuyvesant Oval",
+   "05-B, 315 Avenue C"
   ],
   "source": "/media/ftzm0drw/124.svg",
   "sqft": 932,
@@ -763,5 +765,59 @@
   "source": "/media/e3el30ku/150.svg",
   "sqft": 944,
   "svg": "150.svg"
+ },
+ "224": {
+  "bathrooms": 1,
+  "bedrooms": 2,
+  "fetched_utc": "2026-12-17T15:00:00Z",
+  "labels": [
+   "Kitchen",
+   "Sleeping Area / Home Office",
+   "12’0",
+   "”",
+   "x 10’3",
+   "”",
+   "Dining Area",
+   "8’2",
+   "”",
+   "x 20’2",
+   "Bedroom 2",
+   "9’2",
+   "”",
+   "x 14’3",
+   "”",
+   "Closet",
+   "Closet",
+   "Closet",
+   "Closet",
+   "Master Bedroom",
+   "11’11",
+   "”",
+   "x 15’0",
+   "”",
+   "Bathroom",
+   "Closet"
+  ],
+  "layout": "224",
+  "png": "224.png",
+  "rooms": {
+   "Bathroom": "",
+   "Bedroom 2": "9’2” x 14’3”",
+   "Closet": "",
+   "Closet 2": "",
+   "Closet 3": "",
+   "Closet 4": "",
+   "Closet 5": "",
+   "Dining Area": "8’2” x 20’2”",
+   "Kitchen": "",
+   "Master Bedroom": "11’11” x 15’0”",
+   "Sleeping Area / Home Office": "12’0” x 10’3”"
+  },
+  "seen_in": [
+   "06-F, 16 Stuyvesant Oval"
+  ],
+  "source": "/media/gaxkgr10/224.svg",
+  "sqft": 932,
+  "svg": "224.svg"
  }
 }

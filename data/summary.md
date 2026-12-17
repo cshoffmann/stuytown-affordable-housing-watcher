@@ -1,6 +1,6 @@
 # StuyTown watcher: summary
 
-Updated Wed Dec 16, 10:00 AM ET. Auto-apply rent limits: **1 bed <= $2,300, 2+ bed <= $2,800**. Direct submit: not ready (the site's code changed since the request was checked (v639298937513594692)).
+Updated Thu Dec 17, 10:00 AM ET. Auto-apply rent limits: **1 bed <= $2,300, 2+ bed <= $2,800**. Direct submit: not ready (the site's code changed since the request was checked (v639298937513594692)).
 
 One line per morning: [daily_log.md](daily_log.md).
 
@@ -12,6 +12,7 @@ Nothing: the latest morning went as it should.
 
 | Date | Units posted at (ET) | Qualified | Auto-apply | Checks | API median / p99 |
 | --- | --- | --- | --- | --- | --- |
+| Thu Dec 17 | 7:15:00, 7:30:00, 8:00:00 | 0 | - | 1,080 | 97 / 471 ms |
 | Wed Dec 16 | 7:15:00, 7:30:00 | 0 | - | 1,080 | 56 / 370 ms |
 | Tue Dec 15 | 7:15:00, 7:30:00, 8:00:00 | 1 | - | 1,080 | 14 / 225 ms |
 | Mon Dec 14 | 7:15:00, 7:30:00, 8:00:00 | 0 | - | 1,080 | 96 / 443 ms |
@@ -83,6 +84,9 @@ Nothing: the latest morning went as it should.
 
 | Posted (ET) | Apartment | Floor | Beds | Sq ft | Rent | $/sq ft | Min. income | Finish | Layout | Features | Sun score · rank · faces · h am/pm | Listed for | Qualified | Auto-apply |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dec 17 8:00:00 AM | 01-G, 240 First Avenue | 1 | 1 | 745 | $4,125 | $5.54 | $141,431 | Classic | [107](floorplans/107.png) | wood floors, renovated bath | 24 top 15% · SSW · 0.4/1.9 h | 13 min | no |  |
+| Dec 17 7:30:00 AM | 06-F, 16 Stuyvesant Oval | 6 | 2 | 932 | $4,872 | $5.23 | $167,037 | Modern | [224](floorplans/224.png) | wood floors, PS 40 zone, White kitchen cabinets, Modern finish | 64 top 7% · ESE+SSW? (60%) · 2.8/4.9 h | 60.0 s | no |  |
+| Dec 17 7:15:00 AM | 05-B, 315 Avenue C | 5 | 2 | 932 | $3,569 | $3.83 | $122,350 | Blank | [124](floorplans/124.png) | PS 40 zone, stainless appliances | 37 top 30% · S? (42%) · 2.1/2.3 h | 3 min | no |  |
 | Dec 16 7:30:00 AM | 02-A, 655 East 14th Street | 2 | 2 | 948 | $2,593 | $2.73 | $88,894 | Blank | [125](floorplans/125.png) | stainless appliances | 14 bottom 48% · NNE+ESE? (50%) · 1.1/0.6 h | 10.0 s | no |  |
 | Dec 16 7:15:00 AM | 02-C, 522 East 20th Street | 2 | 2 | 932 | $2,736 | $2.94 | $93,822 | Blank | [123](floorplans/123.png) | PS 40 zone, stainless appliances | 10 bottom 29% · NNE+ESE? (24%) · 0.4/0.9 h | 20.0 s | no |  |
 | Dec 15 8:00:00 AM | 06-D, 530 East 20th Street | 6 | 1 | 764 | $2,296 | $3.00 | $78,707 | Blank | [110](floorplans/110.png) | PS 40 zone, stainless appliances | 31 top 47% · ESE+SSW? (50%) · 1.9/1.9 h | 2 min | no |  |
@@ -141,28 +145,29 @@ Nothing: the latest morning went as it should.
 | --- | --- | --- | --- | --- | --- | --- |
 | 102 | 1 | 771 | 7 | $2,203-$4,878 | living 12’0” x 18’7”, bedroom 15’0” x 12’0”, dining 9’6” x 9’4”, 4 closets | <a href="floorplans/102.png"><img src="floorplans/102.png" width="140" alt="layout 102"></a> |
 | 105 | 1 | 790 | 4 | $4,405 | living 12’0” x 18’8”, bedroom 10’4” x 18’8”, dining 8’3” x 9’5”, 4 closets | <a href="floorplans/105.png"><img src="floorplans/105.png" width="140" alt="layout 105"></a> |
-| 107 | 1 | 745 | 8 | $2,184-$4,471 | living 12’0” x 18’8”, bedroom 10’4” x 18’8”, dining 8’2” x 9’6”, 4 closets | <a href="floorplans/107.png"><img src="floorplans/107.png" width="140" alt="layout 107"></a> |
+| 107 | 1 | 745 | 9 | $2,184-$4,471 | living 12’0” x 18’8”, bedroom 10’4” x 18’8”, dining 8’2” x 9’6”, 4 closets | <a href="floorplans/107.png"><img src="floorplans/107.png" width="140" alt="layout 107"></a> |
 | 108 | 1 | 764 | 5 | $2,081-$4,293 | living 12’1” x 18’8”, bedroom 15’0” x 12’0”, dining 9’6” x 8’1”, 4 closets | <a href="floorplans/108.png"><img src="floorplans/108.png" width="140" alt="layout 108"></a> |
 | 110 | 1 | 764 | 3 | $2,234-$2,296 | living 11’11” x 18’8”, bedroom 15’0” x 12’0”, dining 9’6” x 9’4”, 4 closets | <a href="floorplans/110.png"><img src="floorplans/110.png" width="140" alt="layout 110"></a> |
 | 111 | 1 | 733 | 1 | $2,210 | living 11’11” x 18’8”, bedroom 10’8” x 19’3”, dining 8’2” x 9’6”, 4 closets | <a href="floorplans/111.png"><img src="floorplans/111.png" width="140" alt="layout 111"></a> |
 | 119 | 1 | 749 | 4 | $2,033-$2,428 | living 12’0” x 19’4”, bedroom 12’8” x 14’0”, dining 8’2” x 10’2”, 4 closets | <a href="floorplans/119.png"><img src="floorplans/119.png" width="140" alt="layout 119"></a> |
 | 150 | 1 | 944 | 5 | $4,880-$5,094 | living room | dining room 255” x 151”58” x 60”, bedroom 151” x 138”, 4 closets | <a href="floorplans/150.png"><img src="floorplans/150.png" width="140" alt="layout 150"></a> |
 | 123 | 2 | 932 | 2 | $2,644-$2,736 | living 12’0” x 18’8”, bedroom 15’0” x 12’0”, bedroom 2 9’2” x 14’4”, dining 8’4” x 9’6”, 5 closets | <a href="floorplans/123.png"><img src="floorplans/123.png" width="140" alt="layout 123"></a> |
-| 124 | 2 | 932 | 2 | $3,263-$4,503 | living 12’0” x 18’8”, bedroom 11’11” x 15’0”, bedroom 2 9’2” x 14’3”, dining 9’6” x 8’2”, 5 closets | <a href="floorplans/124.png"><img src="floorplans/124.png" width="140" alt="layout 124"></a> |
+| 124 | 2 | 932 | 3 | $3,263-$4,503 | living 12’0” x 18’8”, bedroom 11’11” x 15’0”, bedroom 2 9’2” x 14’3”, dining 9’6” x 8’2”, 5 closets | <a href="floorplans/124.png"><img src="floorplans/124.png" width="140" alt="layout 124"></a> |
 | 125 | 2 | 948 | 2 | $2,593-$2,648 | living 12’0” x 18’8”, bedroom 15’0” x 12’0”, bedroom 2 9’2” x 14’4”, dining 9’2” x 9’6”, 5 closets | <a href="floorplans/125.png"><img src="floorplans/125.png" width="140" alt="layout 125"></a> |
 | 126 | 2 | 955 | 4 | $2,787-$3,067 | living 12’0” x 18’8”, bedroom 15’2” x 12’0”, bedroom 2 9’2” x 14’4”, dining 8’4” x 9’6”, 5 closets | <a href="floorplans/126_st2bedclassic.png"><img src="floorplans/126_st2bedclassic.png" width="140" alt="layout 126"></a> |
 | 129 | 2 | 960 | 1 | $4,002 | living 12’0” x 18’8”, bedroom 11’11” x 15’0”, bedroom 2 9’2” x 14’3”, dining 9’4” x 9’6”, 5 closets | <a href="floorplans/129.png"><img src="floorplans/129.png" width="140" alt="layout 129"></a> |
 | 131 | 2 | 967 | 1 | $5,631 | living 12’0” x 18’8”, bedroom 11’11” x 15’0”, bedroom 2 9’3” x 14’3”, dining 8’2” x 9’6”, 5 closets | <a href="floorplans/131.png"><img src="floorplans/131.png" width="140" alt="layout 131"></a> |
 | 208S | 2 | 764 | 1 | $4,311 |  | not downloaded yet |
+| 224 | 2 | 932 | 1 | $4,872 | bedroom 11’11” x 15’0”, bedroom 2 9’2” x 14’3”, dining 8’2” x 20’2”, sleeping area / home office 12’0” x 10’3”, 5 closets | <a href="floorplans/224.png"><img src="floorplans/224.png" width="140" alt="layout 224"></a> |
 | 141 | 3 | 1148 | 1 | $5,444 | living 12’0” x 18’8”, bedroom 10’8” x 18’0”, bedroom 2 9’4” x 14’11”, bedroom 3 9’3” x 14’5”, dining 9’6” x 8’2”, 6 closets | <a href="floorplans/141.png"><img src="floorplans/141.png" width="140" alt="layout 141"></a> |
 
 ## Patterns
 
-- **Posting times** (ET, all days): 7:15 ×21, 7:30 ×14, 8:00 ×10, 8:15 ×3, 8:30 ×3
-- **Units by weekday:** Mon 11, Tue 8, Wed 13, Thu 9, Fri 10
+- **Posting times** (ET, all days): 7:15 ×22, 7:30 ×15, 8:00 ×11, 8:15 ×3, 8:30 ×3
+- **Units by weekday:** Mon 11, Tue 8, Wed 13, Thu 12, Fri 10
 - **How long units at or under your limit stay listed:** median 40.0 s (fastest 23.0 s, 9 units)
-- **How long units over your limit stay listed:** median 10 min (fastest 0.0 s, 32 units)
-- **When on the quarter hour they're posted** (their clock, s): -9.55 to +0.45, -9.55 to +0.45, -9.55 to +0.45, -9.51 to +0.49, -9.51 to +0.49, -9.51 to +0.49, -9.62 to +0.38, -9.62 to +0.38
+- **How long units over your limit stay listed:** median 8 min (fastest 0.0 s, 35 units)
+- **When on the quarter hour they're posted** (their clock, s): -9.51 to +0.49, -9.51 to +0.49, -9.51 to +0.49, -9.62 to +0.38, -9.62 to +0.38, -9.54 to +0.46, -9.54 to +0.46, -9.54 to +0.46
 - **Our applications:** 2 sent (2 browser); median 1.1 s from the unit appearing to sending
 - **All auto-apply results so far:** 5 submitted
 
@@ -170,12 +175,12 @@ Nothing: the latest morning went as it should.
 
 | Code | Means | Units |
 | --- | --- | --- |
-| IBSS | Stainless steel appliances | 24 |
-| PS40 | PS40 School District | 17 |
+| IBSS | Stainless steel appliances | 25 |
+| PS40 | PS40 School District | 19 |
 | ATW2 | Through wall A/C | 16 |
 | DW18 | Dishwasher | 9 |
-| NFF | Natural finish wood flooring | 7 |
-| MAVM | Renovated bathroom | 6 |
+| NFF | Natural finish wood flooring | 9 |
+| MAVM | Renovated bathroom | 7 |
 | CC | Custom closets | 5 |
 | ELFA | ELFA closet systems | 5 |
 | PBGK | Galley kitchen | 4 |
@@ -187,20 +192,22 @@ Nothing: the latest morning went as it should.
 | DTVW | Downtown view | 1 |
 | PBAC | Extra closet space | 1 |
 | PWF | Wood flooring | 1 |
+| TSAWT | White kitchen cabinets | 1 |
+| ZTS` | Modern finish | 1 |
 | zCRRE | Platinum finish | 18 |
 | FS02 | 2nd floor | 9 |
 | FS10 | 10th floor | 9 |
-| FS06 | 6th floor | 7 |
+| FS06 | 6th floor | 8 |
+| zMET | Classic finish | 8 |
 | FS07 | 7th floor | 7 |
-| zMET | Classic finish | 7 |
 | FS03 | 3rd floor | 3 |
+| FS05 | 5th floor | 3 |
 | FS08 | 8th floor | 3 |
 | FS09 | 9th floor | 3 |
 | FS11 | 11th floor | 3 |
 | FSTOP | Top floor | 3 |
-| FS05 | 5th floor | 2 |
+| FS01 | 1st floor | 2 |
 | FS0M | Main level | 2 |
 | zROSE | Modern finish | 2 |
-| FS01 | 1st floor | 1 |
 | FS04 | 4th Floor | 1 |
 | FS13 | 13th floor | 1 |
