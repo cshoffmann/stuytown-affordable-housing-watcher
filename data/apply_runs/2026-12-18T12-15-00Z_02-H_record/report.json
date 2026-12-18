@@ -1,11 +1,11 @@
 {
-  "started_utc": "2026-11-18T12:30:00Z",
-  "seconds": 2.227,
+  "started_utc": "2026-12-18T12:15:00Z",
+  "seconds": 4.193,
   "outcome": {
     "status": "filled",
     "detail": "everything required is filled; SUBMIT was NOT pressed (form check only)",
-    "seconds": 2.21,
-    "form_url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~615~U~03-C",
+    "seconds": 4.17,
+    "form_url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~300~U~02-H",
     "fields_filled": [
       "first_name",
       "last_name",
@@ -40,37 +40,37 @@
     ],
     "timeline": {
       "form_via": "unit page",
-      "form_found_utc": "2026-11-18T12:30:01.964Z"
+      "form_found_utc": "2026-12-18T12:15:03.828Z"
     }
   },
   "steps": [
     {
-      "t": 0.03,
+      "t": 0.045,
       "step": "opening the unit page",
-      "url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~615~U~03-C"
+      "url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~300~U~02-H"
     },
     {
-      "t": 0.92,
+      "t": 2.772,
       "step": "APPLY NOW button visible",
       "text": "APPLY NOW",
-      "page_url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~615~U~03-C"
+      "page_url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~300~U~02-H"
     },
     {
-      "t": 1.843,
+      "t": 3.696,
       "step": "pressed APPLY NOW"
     },
     {
-      "t": 1.9,
+      "t": 3.753,
       "step": "form found",
-      "page_url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~615~U~03-C",
+      "page_url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~300~U~02-H",
       "frames": [
-        "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~615~U~03-C",
+        "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~300~U~02-H",
         "about:blank"
       ],
       "inside_form_element": true
     },
     {
-      "t": 2.137,
+      "t": 4.077,
       "step": "filled page 1 of the form",
       "filled": [
         "first_name",
@@ -249,15 +249,15 @@
   ],
   "notes": {
     "unit": {
-      "unit_id": "P~NYST31~B~615~U~03-C",
-      "apartment": "03-C",
-      "address": "615 East 14th Street",
-      "bedrooms": 1,
+      "unit_id": "P~NYST31~B~300~U~02-H",
+      "apartment": "02-H",
+      "address": "300 First Avenue",
+      "bedrooms": 2,
       "bathrooms": 1,
-      "price": 3756.09,
-      "income_requirement": 128780.23,
-      "available_date": "2026-11-11T00:00:00Z",
-      "url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~615~U~03-C"
+      "price": 2987.41,
+      "income_requirement": 102425.49,
+      "available_date": "2026-12-15T00:00:00Z",
+      "url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~300~U~02-H"
     },
     "kind": "rehearsal: the form recorded, then filled in and checked; SUBMIT was never pressed",
     "apartment_named_on_form": true,
@@ -277,7 +277,7 @@
           "placeholder": null,
           "maxlength": null,
           "pattern": null,
-          "class": "cb_k7",
+          "class": "bS_kJ",
           "required_attr": false,
           "aria_required": null,
           "options": null
@@ -298,7 +298,7 @@
           "placeholder": null,
           "maxlength": null,
           "pattern": null,
-          "class": "cb_k7",
+          "class": "bS_kJ",
           "required_attr": false,
           "aria_required": null,
           "options": null
@@ -319,7 +319,7 @@
           "placeholder": null,
           "maxlength": 100,
           "pattern": null,
-          "class": "cb_k7",
+          "class": "bS_kJ",
           "required_attr": false,
           "aria_required": null,
           "options": null
@@ -340,7 +340,7 @@
           "placeholder": null,
           "maxlength": null,
           "pattern": null,
-          "class": "cd_k7 cd_lm cd_ln",
+          "class": "bT_kJ bT_kW bT_kX",
           "required_attr": false,
           "aria_required": null,
           "options": null
@@ -361,7 +361,7 @@
           "placeholder": null,
           "maxlength": null,
           "pattern": null,
-          "class": "cd_k7 cd_lm cd_ln",
+          "class": "bT_kJ bT_kW bT_kX",
           "required_attr": false,
           "aria_required": null,
           "options": null
@@ -382,7 +382,7 @@
           "placeholder": null,
           "maxlength": null,
           "pattern": null,
-          "class": "cb_k7",
+          "class": "bS_kJ",
           "required_attr": false,
           "aria_required": null,
           "options": null
@@ -403,7 +403,7 @@
           "placeholder": null,
           "maxlength": null,
           "pattern": null,
-          "class": "cb_k7",
+          "class": "bS_kJ",
           "required_attr": false,
           "aria_required": null,
           "options": null
@@ -424,7 +424,7 @@
           "placeholder": null,
           "maxlength": null,
           "pattern": null,
-          "class": "cb_k7",
+          "class": "bS_kJ",
           "required_attr": false,
           "aria_required": null,
           "options": null
@@ -445,7 +445,7 @@
           "placeholder": null,
           "maxlength": null,
           "pattern": null,
-          "class": "cb_k7",
+          "class": "bS_kJ",
           "required_attr": false,
           "aria_required": null,
           "options": null
@@ -466,7 +466,7 @@
           "placeholder": null,
           "maxlength": null,
           "pattern": null,
-          "class": "cb_k7",
+          "class": "bS_kJ",
           "required_attr": false,
           "aria_required": null,
           "options": null
@@ -487,7 +487,7 @@
           "placeholder": null,
           "maxlength": null,
           "pattern": null,
-          "class": "cb_k7",
+          "class": "bS_kJ",
           "required_attr": false,
           "aria_required": null,
           "options": null
@@ -508,7 +508,7 @@
           "placeholder": null,
           "maxlength": null,
           "pattern": null,
-          "class": "cd_k7",
+          "class": "bT_kJ",
           "required_attr": false,
           "aria_required": null,
           "options": null
@@ -529,7 +529,7 @@
           "placeholder": "0.00",
           "maxlength": null,
           "pattern": null,
-          "class": "cd_k7 cd_lm cd_ln",
+          "class": "bT_kJ bT_kW bT_kX",
           "required_attr": false,
           "aria_required": null,
           "options": null
@@ -551,7 +551,7 @@
         "text": "SUBMIT",
         "href": null,
         "disabled": false,
-        "class": "R_ct R_ff"
+        "class": "J_cs J_d3"
       }
     ],
     "form_facts": {
@@ -581,92 +581,92 @@
       },
       "generator": null,
       "timing_ms": {
-        "response_start": 375,
-        "dom_content_loaded": 851,
-        "load": 1473,
+        "response_start": 2114,
+        "dom_content_loaded": 2670,
+        "load": 2794,
         "page_kb": 401,
-        "since_navigation": 1889
+        "since_navigation": 3736
       },
       "resources_by_type": {
         "link": {
           "count": 3,
           "kb": 44,
-          "slowest_ms": 598
+          "slowest_ms": 314
         },
         "script": {
           "count": 5,
           "kb": 381,
-          "slowest_ms": 646
+          "slowest_ms": 446
         },
         "css": {
           "count": 6,
           "kb": 6,
-          "slowest_ms": 75
+          "slowest_ms": 38
         },
         "img": {
-          "count": 11,
+          "count": 16,
           "kb": 0,
-          "slowest_ms": 27
+          "slowest_ms": 18
         },
         "fetch": {
           "count": 1,
           "kb": 0,
-          "slowest_ms": 206
+          "slowest_ms": 311
         },
         "xmlhttprequest": {
           "count": 1,
-          "kb": 13,
-          "slowest_ms": 692
+          "kb": 15,
+          "slowest_ms": 86
         }
       },
       "slowest_resources": [
         {
-          "url": "https://affordable-housing.stuytown.com/media/k2inbnne/107.svg",
-          "type": "xmlhttprequest",
-          "ms": 692,
-          "started_ms": 1051
-        },
-        {
-          "url": "https://affordable-housing.stuytown.com/static/js/853.20b52ae9.chunk.js",
+          "url": "https://affordable-housing.stuytown.com/sb/common-js.js.v639330167508417374",
           "type": "script",
-          "ms": 646,
-          "started_ms": 821
+          "ms": 446,
+          "started_ms": 2120
         },
         {
-          "url": "https://affordable-housing.stuytown.com/static/css/853.acebe1db.chunk.css",
+          "url": "https://affordable-housing.stuytown.com/sb/vendor-css.css.v639330167508417374",
           "type": "link",
-          "ms": 598,
-          "started_ms": 821
+          "ms": 314,
+          "started_ms": 2120
         },
         {
-          "url": "https://affordable-housing.stuytown.com/sb/common-js.js.v639298937513594692",
-          "type": "script",
-          "ms": 389,
-          "started_ms": 379
-        },
-        {
-          "url": "https://affordable-housing.stuytown.com/sb/vendor-css.css.v639298937513594692",
-          "type": "link",
-          "ms": 264,
-          "started_ms": 379
-        },
-        {
-          "url": "https://units.stuytown.com/api/ah-units/P~NYST31~B~615~U~03-C",
+          "url": "https://units.stuytown.com/api/ah-units/P~NYST31~B~300~U~02-H",
           "type": "fetch",
-          "ms": 206,
-          "started_ms": 839
+          "ms": 311,
+          "started_ms": 2659
         },
         {
-          "url": "https://affordable-housing.stuytown.com/sb/common-style-css.css.v639298937513594692",
-          "type": "link",
-          "ms": 187,
-          "started_ms": 379
-        },
-        {
-          "url": "https://affordable-housing.stuytown.com/sb/aHUnit-js.js.v639298937513594692",
+          "url": "https://affordable-housing.stuytown.com/sb/aHUnit-js.js.v639330167508417374",
           "type": "script",
-          "ms": 183,
-          "started_ms": 379
+          "ms": 210,
+          "started_ms": 2120
+        },
+        {
+          "url": "https://affordable-housing.stuytown.com/sb/common-style-css.css.v639330167508417374",
+          "type": "link",
+          "ms": 203,
+          "started_ms": 2119
+        },
+        {
+          "url": "https://affordable-housing.stuytown.com/static/js/853.1c300766.chunk.js",
+          "type": "script",
+          "ms": 155,
+          "started_ms": 2631
+        },
+        {
+          "url": "https://affordable-housing.stuytown.com/static/css/853.dc6d062b.chunk.css",
+          "type": "link",
+          "ms": 92,
+          "started_ms": 2631
+        },
+        {
+          "url": "https://affordable-housing.stuytown.com/media/la0bdonh/129.svg",
+          "type": "xmlhttprequest",
+          "ms": 86,
+          "started_ms": 2977
         }
       ],
       "service_worker": false,
@@ -678,110 +678,135 @@
   },
   "console": [
     {
-      "t": 0.418,
+      "t": 2.177,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 0.871,
+      "t": 2.711,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 0.871,
+      "t": 2.711,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 0.872,
+      "t": 2.711,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 0.878,
+      "t": 2.714,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 0.878,
+      "t": 2.715,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 0.878,
+      "t": 2.716,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 0.878,
+      "t": 2.717,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 0.885,
+      "t": 2.718,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 1.088,
+      "t": 2.85,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 1.088,
+      "t": 2.852,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 1.088,
+      "t": 2.853,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 1.088,
+      "t": 3.041,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 1.088,
+      "t": 3.042,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 1.09,
+      "t": 3.042,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 1.51,
+      "t": 3.043,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 1.511,
+      "t": 3.043,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 1.512,
+      "t": 3.044,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 1.9,
+      "t": 3.044,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     },
     {
-      "t": 1.9,
+      "t": 3.045,
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "t": 3.045,
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "t": 3.046,
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "t": 3.046,
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "t": 3.756,
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "t": 3.757,
       "type": "error",
       "text": "Failed to load resource: net::ERR_FAILED"
     }
   ],
   "navigations": [
     {
-      "t": 0.41,
-      "url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~615~U~03-C"
+      "t": 2.167,
+      "url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~300~U~02-H"
     }
   ],
   "websockets": [],
@@ -804,10 +829,10 @@
       "secure": true,
       "same_site": "None",
       "expires_in_days": 0.0,
-      "value_length": 199
+      "value_length": 198
     }
   ],
-  "pages_kept": "not kept: nothing went wrong, and data/apply_runs/2026-11-10T11-59-01Z_08-B_record has this code's pages",
+  "pages_kept": "not kept: nothing went wrong, and data/apply_runs/2026-12-16T12-15-00Z_02-C_record has this code's pages",
   "files": [
     "network.json"
   ],

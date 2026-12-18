@@ -7267,5 +7267,581 @@
         "listed_for_seconds": 770.0
       }
     ]
+  },
+  {
+    "event": "new",
+    "detected_at_utc": "2026-12-18T12:15:00Z",
+    "unit_count": 1,
+    "units": [
+      {
+        "unit_id": "P~NYST31~B~300~U~02-H",
+        "apartment": "02-H",
+        "address": "300 First Avenue",
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "price": 2987.41,
+        "income_requirement": 102425.49,
+        "available_date": "2026-12-15T00:00:00Z",
+        "url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~300~U~02-H",
+        "data": {
+          "unitSpk": "P~NYST31~B~300~U~02-H",
+          "unitFloor": "02",
+          "name": "02-H",
+          "property": {
+            "name": "Stuyvesant Town",
+            "propertySpk": "P~103ST",
+            "commonImages": []
+          },
+          "building": {
+            "address": "300 FIRST AVENUE",
+            "latitude": "40.733418",
+            "longitude": "-73.98069",
+            "buildingId": "313",
+            "buildingName": "300 FIRST AVENUE",
+            "transportationDescription": "Get around NYC with a short walk to multiple subways, buses, on-site CitiBike stations, and even the East River Ferry at 20th Street.",
+            "transports": [
+              {
+                "imageUrl": "/media/3khh00cg/4.png",
+                "description": "14_4-train"
+              },
+              {
+                "imageUrl": "/media/vk3nwm2c/5.png",
+                "description": "15_5-train"
+              },
+              {
+                "imageUrl": "/media/w45lmn1h/6.png",
+                "description": "16_6-train"
+              },
+              {
+                "imageUrl": "/media/wlrdmxwl/r.png",
+                "description": "26_R-train"
+              },
+              {
+                "imageUrl": "/media/g00l3sei/w.png",
+                "description": "27_W-train"
+              },
+              {
+                "imageUrl": "/media/t02dfmty/l.png",
+                "description": "22_L"
+              },
+              {
+                "imageUrl": "/media/rcvl4pqk/m23.png",
+                "description": "32_M23"
+              },
+              {
+                "imageUrl": "/media/trsfb4aw/east-river-ferry.jpg",
+                "description": "37_RiverFerry"
+              },
+              {
+                "imageUrl": "/media/ipvba2uo/q.png",
+                "description": "25_Q"
+              },
+              {
+                "imageUrl": "/media/vx5fhuim/n.png",
+                "description": "24_N"
+              },
+              {
+                "imageUrl": "/media/1ojhg5wj/citbike.png",
+                "description": "35_CityBike"
+              }
+            ]
+          },
+          "finish": "Blank",
+          "style": {
+            "id": 602,
+            "name": "129"
+          },
+          "incomeRequirement": 102425.49,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "sqft": 960,
+          "availableDate": "2026-12-15T00:00:00Z",
+          "price": 2987.41,
+          "unitRates": {
+            "12": 2987.41,
+            "24": 2987.41
+          },
+          "isFlex": false,
+          "floorplan": {
+            "floorplanSvg": "/media/la0bdonh/129.svg",
+            "staticImageUrl": null
+          },
+          "description": null,
+          "virtualTourUrl": null,
+          "version": 2,
+          "amenities": [
+            {
+              "searchCode": "PS40Code",
+              "code": "PS40",
+              "friendlyDescription": "PS40 School District"
+            },
+            {
+              "searchCode": null,
+              "code": "IBSS",
+              "friendlyDescription": "Stainless steel appliances"
+            },
+            {
+              "searchCode": null,
+              "code": "FS02",
+              "friendlyDescription": "2nd floor"
+            }
+          ],
+          "images": []
+        },
+        "qualifies_for_auto_apply": false
+      }
+    ]
+  },
+  {
+    "event": "removed",
+    "detected_at_utc": "2026-12-18T12:16:20Z",
+    "units": [
+      {
+        "unit_id": "P~NYST31~B~300~U~02-H",
+        "apartment": "02-H",
+        "address": "300 First Avenue",
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "price": 2987.41,
+        "income_requirement": 102425.49,
+        "available_date": "2026-12-15T00:00:00Z",
+        "url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~300~U~02-H",
+        "first_seen_utc": "2026-12-18T12:15:00Z",
+        "last_seen_utc": "2026-12-18T12:15:10Z",
+        "listed_for_seconds": 10.0
+      }
+    ]
+  },
+  {
+    "event": "new",
+    "detected_at_utc": "2026-12-18T12:30:00Z",
+    "unit_count": 1,
+    "units": [
+      {
+        "unit_id": "P~NYST31~B~449~U~0M-H",
+        "apartment": "0M-H",
+        "address": "449 East 14th Street",
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "price": 4726.24,
+        "income_requirement": 162042.52,
+        "available_date": "2026-11-07T00:00:00Z",
+        "url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~449~U~0M-H",
+        "data": {
+          "unitSpk": "P~NYST31~B~449~U~0M-H",
+          "unitFloor": "0M",
+          "name": "0M-H",
+          "property": {
+            "name": "Stuyvesant Town",
+            "propertySpk": "P~103ST",
+            "commonImages": []
+          },
+          "building": {
+            "address": "449 EAST 14TH STREET",
+            "latitude": "40.731773",
+            "longitude": "-73.98061",
+            "buildingId": "290",
+            "buildingName": "449 EAST 14TH STREET",
+            "transportationDescription": "Get around NYC with a short walk to multiple subways, buses, on-site CitiBike stations, and even the East River Ferry at 20th Street.",
+            "transports": [
+              {
+                "imageUrl": "/media/3khh00cg/4.png",
+                "description": "14_4-train"
+              },
+              {
+                "imageUrl": "/media/vk3nwm2c/5.png",
+                "description": "15_5-train"
+              },
+              {
+                "imageUrl": "/media/w45lmn1h/6.png",
+                "description": "16_6-train"
+              },
+              {
+                "imageUrl": "/media/wlrdmxwl/r.png",
+                "description": "26_R-train"
+              },
+              {
+                "imageUrl": "/media/g00l3sei/w.png",
+                "description": "27_W-train"
+              },
+              {
+                "imageUrl": "/media/t02dfmty/l.png",
+                "description": "22_L"
+              },
+              {
+                "imageUrl": "/media/hvwoaov3/m14.png",
+                "description": "30_M14"
+              },
+              {
+                "imageUrl": "/media/trsfb4aw/east-river-ferry.jpg",
+                "description": "37_RiverFerry"
+              },
+              {
+                "imageUrl": "/media/ipvba2uo/q.png",
+                "description": "25_Q"
+              },
+              {
+                "imageUrl": "/media/vx5fhuim/n.png",
+                "description": "24_N"
+              },
+              {
+                "imageUrl": "/media/1ojhg5wj/citbike.png",
+                "description": "35_CityBike"
+              }
+            ]
+          },
+          "finish": "Modern",
+          "style": {
+            "id": 674,
+            "name": "229"
+          },
+          "incomeRequirement": 162042.52,
+          "bedrooms": 2,
+          "bathrooms": 1,
+          "sqft": 960,
+          "availableDate": "2026-11-07T00:00:00Z",
+          "price": 4726.24,
+          "unitRates": {
+            "12": 4726.24,
+            "24": 4726.24
+          },
+          "isFlex": true,
+          "floorplan": {
+            "floorplanSvg": "/media/dmfgdfi2/229.svg",
+            "staticImageUrl": null
+          },
+          "description": null,
+          "virtualTourUrl": null,
+          "version": 1,
+          "amenities": [
+            {
+              "searchCode": null,
+              "code": "NFF",
+              "friendlyDescription": "Natural finish wood flooring"
+            },
+            {
+              "searchCode": null,
+              "code": "TSAWT",
+              "friendlyDescription": "White kitchen cabinets"
+            },
+            {
+              "searchCode": null,
+              "code": "TWAL",
+              "friendlyDescription": "Flex Wall"
+            },
+            {
+              "searchCode": null,
+              "code": "PNSW",
+              "friendlyDescription": "Flex Wall"
+            },
+            {
+              "searchCode": null,
+              "code": "FS0M",
+              "friendlyDescription": "Main level"
+            },
+            {
+              "searchCode": null,
+              "code": "ZTS`",
+              "friendlyDescription": "Modern finish"
+            }
+          ],
+          "images": []
+        },
+        "qualifies_for_auto_apply": false
+      }
+    ]
+  },
+  {
+    "event": "new",
+    "detected_at_utc": "2026-12-18T13:00:00Z",
+    "unit_count": 1,
+    "units": [
+      {
+        "unit_id": "P~NYST31~B~011~U~10-A",
+        "apartment": "10-A",
+        "address": "11 Stuyvesant Oval",
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "price": 4878.17,
+        "income_requirement": 167251.55,
+        "available_date": "2026-09-25T00:00:00Z",
+        "url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~011~U~10-A",
+        "data": {
+          "unitSpk": "P~NYST31~B~011~U~10-A",
+          "unitFloor": "10",
+          "name": "10-A",
+          "property": {
+            "name": "Stuyvesant Town",
+            "propertySpk": "P~103ST",
+            "commonImages": []
+          },
+          "building": {
+            "address": "11 STUYVESANT OVAL",
+            "latitude": "40.732468",
+            "longitude": "-73.978745",
+            "buildingId": "309",
+            "buildingName": "11 STUYVESANT OVAL",
+            "transportationDescription": "Get around NYC with a short walk to multiple subways, buses, on-site CitiBike stations, and even the East River Ferry at 20th Street.",
+            "transports": [
+              {
+                "imageUrl": "/media/3khh00cg/4.png",
+                "description": "14_4-train"
+              },
+              {
+                "imageUrl": "/media/vk3nwm2c/5.png",
+                "description": "15_5-train"
+              },
+              {
+                "imageUrl": "/media/w45lmn1h/6.png",
+                "description": "16_6-train"
+              },
+              {
+                "imageUrl": "/media/wlrdmxwl/r.png",
+                "description": "26_R-train"
+              },
+              {
+                "imageUrl": "/media/g00l3sei/w.png",
+                "description": "27_W-train"
+              },
+              {
+                "imageUrl": "/media/t02dfmty/l.png",
+                "description": "22_L"
+              },
+              {
+                "imageUrl": "/media/rcvl4pqk/m23.png",
+                "description": "32_M23"
+              },
+              {
+                "imageUrl": "/media/trsfb4aw/east-river-ferry.jpg",
+                "description": "37_RiverFerry"
+              },
+              {
+                "imageUrl": "/media/ipvba2uo/q.png",
+                "description": "25_Q"
+              },
+              {
+                "imageUrl": "/media/vx5fhuim/n.png",
+                "description": "24_N"
+              },
+              {
+                "imageUrl": "/media/1ojhg5wj/citbike.png",
+                "description": "35_CityBike"
+              }
+            ]
+          },
+          "finish": "Platinum",
+          "style": {
+            "id": 575,
+            "name": "102"
+          },
+          "incomeRequirement": 167251.55,
+          "bedrooms": 1,
+          "bathrooms": 1,
+          "sqft": 771,
+          "availableDate": "2026-09-25T00:00:00Z",
+          "price": 4878.17,
+          "unitRates": {
+            "12": 4878.17,
+            "24": 4949.21
+          },
+          "isFlex": false,
+          "floorplan": {
+            "floorplanSvg": "/media/4xqcm3ou/102.svg",
+            "staticImageUrl": null
+          },
+          "description": null,
+          "virtualTourUrl": null,
+          "version": 11,
+          "amenities": [
+            {
+              "searchCode": null,
+              "code": "DW18",
+              "friendlyDescription": "Dishwasher"
+            },
+            {
+              "searchCode": null,
+              "code": "zCRRE",
+              "friendlyDescription": "Platinum finish"
+            },
+            {
+              "searchCode": null,
+              "code": "FS10",
+              "friendlyDescription": "10th floor"
+            },
+            {
+              "searchCode": null,
+              "code": "ATW2",
+              "friendlyDescription": "Through wall A/C"
+            }
+          ],
+          "images": []
+        },
+        "qualifies_for_auto_apply": false
+      }
+    ]
+  },
+  {
+    "event": "removed",
+    "detected_at_utc": "2026-12-18T13:00:50Z",
+    "units": [
+      {
+        "unit_id": "P~NYST31~B~449~U~0M-H",
+        "apartment": "0M-H",
+        "address": "449 East 14th Street",
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "price": 4726.24,
+        "income_requirement": 162042.52,
+        "available_date": "2026-11-07T00:00:00Z",
+        "url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~449~U~0M-H",
+        "first_seen_utc": "2026-12-18T12:30:00Z",
+        "last_seen_utc": "2026-12-18T12:59:40Z",
+        "listed_for_seconds": 1780.0
+      }
+    ]
+  },
+  {
+    "event": "new",
+    "detected_at_utc": "2026-12-18T13:15:00Z",
+    "unit_count": 1,
+    "units": [
+      {
+        "unit_id": "P~NYST31~B~245~U~02-D",
+        "apartment": "02-D",
+        "address": "245 Avenue C",
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "price": 4405.4,
+        "income_requirement": 151042.3,
+        "available_date": "2026-10-06T00:00:00Z",
+        "url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~245~U~02-D",
+        "data": {
+          "unitSpk": "P~NYST31~B~245~U~02-D",
+          "unitFloor": "02",
+          "name": "02-D",
+          "property": {
+            "name": "Stuyvesant Town",
+            "propertySpk": "P~103ST",
+            "commonImages": []
+          },
+          "building": {
+            "address": "245 AVENUE C",
+            "latitude": "40.729164",
+            "longitude": "-73.97565",
+            "buildingId": "350",
+            "buildingName": "245 AVENUE C",
+            "transportationDescription": "Get around NYC with a short walk to multiple subways, buses, on-site CitiBike stations, and even the East River Ferry at 20th Street.",
+            "transports": [
+              {
+                "imageUrl": "/media/t02dfmty/l.png",
+                "description": "22_L"
+              },
+              {
+                "imageUrl": "/media/w4rlarll/m9.png",
+                "description": "29_M9"
+              },
+              {
+                "imageUrl": "/media/hvwoaov3/m14.png",
+                "description": "30_M14"
+              },
+              {
+                "imageUrl": "/media/trsfb4aw/east-river-ferry.jpg",
+                "description": "37_RiverFerry"
+              },
+              {
+                "imageUrl": "/media/1ojhg5wj/citbike.png",
+                "description": "35_CityBike"
+              }
+            ]
+          },
+          "finish": "Classic",
+          "style": {
+            "id": 578,
+            "name": "105"
+          },
+          "incomeRequirement": 151042.3,
+          "bedrooms": 1,
+          "bathrooms": 1,
+          "sqft": 790,
+          "availableDate": "2026-10-06T00:00:00Z",
+          "price": 4405.4,
+          "unitRates": {
+            "12": 4405.4,
+            "24": 4405.4
+          },
+          "isFlex": false,
+          "floorplan": {
+            "floorplanSvg": "/media/qfsa4tig/105.svg",
+            "staticImageUrl": null
+          },
+          "description": null,
+          "virtualTourUrl": null,
+          "version": 8,
+          "amenities": [
+            {
+              "searchCode": null,
+              "code": "NFF",
+              "friendlyDescription": "Natural finish wood flooring"
+            },
+            {
+              "searchCode": null,
+              "code": "FS02",
+              "friendlyDescription": "2nd floor"
+            },
+            {
+              "searchCode": null,
+              "code": "PBGK",
+              "friendlyDescription": "Galley kitchen"
+            },
+            {
+              "searchCode": null,
+              "code": "zMET",
+              "friendlyDescription": "Classic finish"
+            },
+            {
+              "searchCode": null,
+              "code": "MAVM",
+              "friendlyDescription": "Renovated bathroom"
+            }
+          ],
+          "images": []
+        },
+        "qualifies_for_auto_apply": false
+      }
+    ]
+  },
+  {
+    "event": "removed",
+    "detected_at_utc": "2026-12-18T13:35:30Z",
+    "units": [
+      {
+        "unit_id": "P~NYST31~B~011~U~10-A",
+        "apartment": "10-A",
+        "address": "11 Stuyvesant Oval",
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "price": 4878.17,
+        "income_requirement": 167251.55,
+        "available_date": "2026-09-25T00:00:00Z",
+        "url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~011~U~10-A",
+        "first_seen_utc": "2026-12-18T13:00:00Z",
+        "last_seen_utc": "2026-12-18T13:34:20Z",
+        "listed_for_seconds": 2060.0
+      },
+      {
+        "unit_id": "P~NYST31~B~245~U~02-D",
+        "apartment": "02-D",
+        "address": "245 Avenue C",
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "price": 4405.4,
+        "income_requirement": 151042.3,
+        "available_date": "2026-10-06T00:00:00Z",
+        "url": "https://affordable-housing.stuytown.com/apartments/units?unitSpk=P~NYST31~B~245~U~02-D",
+        "first_seen_utc": "2026-12-18T13:15:00Z",
+        "last_seen_utc": "2026-12-18T13:34:20Z",
+        "listed_for_seconds": 1160.0
+      }
+    ]
   }
 ]
