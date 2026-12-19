@@ -12,7 +12,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731396,
 "layout": "124",
 "lon": -73.97878,
@@ -51,7 +51,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732468,
 "layout": "408z",
 "lon": -73.978745,
@@ -94,7 +94,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-12-14T15:00:01Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731552,
 "layout": "",
 "lon": -73.97661,
@@ -113,7 +113,7 @@
 "ZTS`"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.7315,
 "layout": "2-bed-412",
 "lon": -73.97633,
@@ -133,11 +133,11 @@
 "ZTS`"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.7315,
 "layout": "241",
 "lon": -73.97633,
-"price": 9099,
+"price": 9088,
 "sqft": 1148,
 "unitSpk": "P~NYST31~B~014~U~11-B"
 },
@@ -170,7 +170,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731396,
 "layout": "",
 "lon": -73.97593,
@@ -191,7 +191,7 @@
 "ZTS`"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731396,
 "layout": "207",
 "lon": -73.97593,
@@ -211,7 +211,7 @@
 "zCRRE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73296,
 "layout": "124",
 "lon": -73.9794,
@@ -231,11 +231,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73508,
 "layout": "358",
 "lon": -73.977875,
-"price": 6938,
+"price": 6924,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~002~U~05-D"
 },
@@ -268,7 +268,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731598,
 "layout": "",
 "lon": -73.98202,
@@ -290,7 +290,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.729164,
 "layout": "105",
 "lon": -73.97565,
@@ -312,7 +312,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-12-04T15:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.729164,
 "layout": "st1bedclassicflex",
 "lon": -73.97565,
@@ -335,7 +335,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.729164,
 "layout": "st1bedclassicflex",
 "lon": -73.97565,
@@ -394,7 +394,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732315,
 "layout": "",
 "lon": -73.98151,
@@ -413,7 +413,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-12-14T15:00:01Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732357,
 "layout": "2-bed-419",
 "lon": -73.9804,
@@ -431,7 +431,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732685,
 "layout": "3-bed-429",
 "lon": -73.980194,
@@ -452,7 +452,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732952,
 "layout": "129",
 "lon": -73.979965,
@@ -470,7 +470,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.7301,
 "layout": "223",
 "lon": -73.974815,
@@ -515,7 +515,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73311,
 "layout": "st1bedclassicflex",
 "lon": -73.979866,
@@ -535,7 +535,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73311,
 "layout": "2-bed-419",
 "lon": -73.979866,
@@ -555,7 +555,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73311,
 "layout": "3-bed-427",
 "lon": -73.979866,
@@ -578,7 +578,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73311,
 "layout": "st1bedclassicflex",
 "lon": -73.979866,
@@ -600,7 +600,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73311,
 "layout": "st1bedclassicflex",
 "lon": -73.979866,
@@ -622,7 +622,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73311,
 "layout": "st1bedcornerwbgflex",
 "lon": -73.979866,
@@ -645,7 +645,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73311,
 "layout": "st1bedclassicflex",
 "lon": -73.979866,
@@ -686,7 +686,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.730488,
 "layout": "st1bedclassicflex",
 "lon": -73.97567,
@@ -706,7 +706,7 @@
 "ZTS`"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.730488,
 "layout": "st1bedclassicflex",
 "lon": -73.97567,
@@ -725,7 +725,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73086,
 "layout": "st1bedclassicflex",
 "lon": -73.97526,
@@ -766,7 +766,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731106,
 "layout": "st1bedcorner",
 "lon": -73.97492,
@@ -785,7 +785,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731106,
 "layout": "st1bedcorner",
 "lon": -73.97492,
@@ -806,11 +806,11 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.735214,
 "layout": "150",
 "lon": -73.97738,
-"price": 6081,
+"price": 6073,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~003~U~02-H"
 },
@@ -827,11 +827,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.735214,
 "layout": "250",
 "lon": -73.97738,
-"price": 6097,
+"price": 6088,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~003~U~05-D"
 },
@@ -872,11 +872,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-12-14T15:00:01Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.735214,
 "layout": "250",
 "lon": -73.97738,
-"price": 5937,
+"price": 5928,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~003~U~10-D"
 },
@@ -891,11 +891,11 @@
 "ZTS`"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73133,
 "layout": "241",
 "lon": -73.97911,
-"price": 9409,
+"price": 9398,
 "sqft": 1148,
 "unitSpk": "P~NYST31~B~003~U~10-F"
 },
@@ -910,7 +910,7 @@
 "PS40"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733418,
 "layout": "3-bed-424",
 "lon": -73.98069,
@@ -927,7 +927,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733418,
 "layout": "",
 "lon": -73.98069,
@@ -1009,7 +1009,7 @@
 "zCRRE"
 ],
 "first_seen_utc": "2026-12-16T15:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73389,
 "layout": "118",
 "lon": -73.980354,
@@ -1028,7 +1028,7 @@
 "ZTS`"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73151,
 "layout": "2-bed-408-c",
 "lon": -73.97433,
@@ -1049,7 +1049,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73151,
 "layout": "212",
 "lon": -73.97433,
@@ -1071,7 +1071,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73151,
 "layout": "112",
 "lon": -73.97433,
@@ -1094,7 +1094,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73151,
 "layout": "207",
 "lon": -73.97433,
@@ -1135,7 +1135,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731808,
 "layout": "407z",
 "lon": -73.974396,
@@ -1158,7 +1158,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732044,
 "layout": "202",
 "lon": -73.974464,
@@ -1181,7 +1181,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-12-14T15:00:01Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732044,
 "layout": "207",
 "lon": -73.974464,
@@ -1202,11 +1202,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-24T15:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.735092,
 "layout": "351",
 "lon": -73.979065,
-"price": 8996,
+"price": 8984,
 "sqft": 1211,
 "unitSpk": "P~NYPC21~B~350~U~09-B"
 },
@@ -1222,11 +1222,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.735493,
 "layout": "351",
 "lon": -73.978836,
-"price": 9095,
+"price": 9083,
 "sqft": 1211,
 "unitSpk": "P~NYPC21~B~360~U~08-G"
 },
@@ -1263,7 +1263,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.736195,
 "layout": "151",
 "lon": -73.9783,
@@ -1347,11 +1347,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.736195,
 "layout": "251",
 "lon": -73.9783,
-"price": 11000,
+"price": 10985,
 "sqft": 1211,
 "unitSpk": "P~NYPC21~B~390~U~14-C"
 },
@@ -1386,7 +1386,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73464,
 "layout": "150",
 "lon": -73.976814,
@@ -1425,7 +1425,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.734493,
 "layout": "st1bedclassicflex",
 "lon": -73.979614,
@@ -1447,7 +1447,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.734493,
 "layout": "st1bedclassicflex",
 "lon": -73.979614,
@@ -1487,7 +1487,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731373,
 "layout": "st1bedclassic",
 "lon": -73.98167,
@@ -1507,11 +1507,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.735985,
 "layout": "351",
 "lon": -73.9777,
-"price": 9026,
+"price": 9014,
 "sqft": 1211,
 "unitSpk": "P~NYPC21~B~420~U~0M-F"
 },
@@ -1528,11 +1528,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.735985,
 "layout": "358",
 "lon": -73.9777,
-"price": 6938,
+"price": 6924,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~420~U~13-H"
 },
@@ -1568,11 +1568,11 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73482,
 "layout": "150",
 "lon": -73.97841,
-"price": 6483,
+"price": 6475,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~431~U~06-A"
 },
@@ -1588,11 +1588,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73482,
 "layout": "358",
 "lon": -73.97841,
-"price": 7110,
+"price": 7096,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~431~U~11-E"
 },
@@ -1607,11 +1607,11 @@
 "PS40"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73482,
 "layout": "pcv2bed",
 "lon": -73.97841,
-"price": 8799,
+"price": 8787,
 "sqft": 943,
 "unitSpk": "P~NYPC21~B~431~U~13-F"
 },
@@ -1628,7 +1628,7 @@
 "TWAL"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733856,
 "layout": "208",
 "lon": -73.978325,
@@ -1650,11 +1650,11 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.735703,
 "layout": "150",
 "lon": -73.97703,
-"price": 6251,
+"price": 6243,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~440~U~03-A"
 },
@@ -1671,11 +1671,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.735703,
 "layout": "351",
 "lon": -73.97703,
-"price": 8738,
+"price": 8726,
 "sqft": 1211,
 "unitSpk": "P~NYPC21~B~440~U~05-G"
 },
@@ -1690,7 +1690,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.735703,
 "layout": "",
 "lon": -73.97703,
@@ -1730,11 +1730,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.734543,
 "layout": "150",
 "lon": -73.97775,
-"price": 6043,
+"price": 6035,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~441~U~04-D"
 },
@@ -1751,11 +1751,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-24T15:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.734543,
 "layout": "250",
 "lon": -73.97775,
-"price": 5859,
+"price": 5850,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~441~U~06-E"
 },
@@ -1770,7 +1770,7 @@
 "PS40"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.734543,
 "layout": "150",
 "lon": -73.97775,
@@ -1790,7 +1790,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733604,
 "layout": "407z",
 "lon": -73.9795,
@@ -1809,7 +1809,7 @@
 "ZTS`"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733524,
 "layout": "st1bedclassicflex",
 "lon": -73.97929,
@@ -1832,7 +1832,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733524,
 "layout": "207",
 "lon": -73.97929,
@@ -1853,7 +1853,7 @@
 "ZTS`"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733524,
 "layout": "229",
 "lon": -73.97929,
@@ -1872,7 +1872,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733524,
 "layout": "",
 "lon": -73.97929,
@@ -1891,7 +1891,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.730762,
 "layout": "",
 "lon": -73.98052,
@@ -1928,7 +1928,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.730762,
 "layout": "402c",
 "lon": -73.98052,
@@ -1970,7 +1970,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733387,
 "layout": "207",
 "lon": -73.97898,
@@ -1991,7 +1991,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733387,
 "layout": "2-bed-412",
 "lon": -73.97898,
@@ -2010,7 +2010,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731846,
 "layout": "407z",
 "lon": -73.98082,
@@ -2030,7 +2030,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733246,
 "layout": "423",
 "lon": -73.97863,
@@ -2051,7 +2051,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733246,
 "layout": "st1bedclassicflex",
 "lon": -73.97863,
@@ -2071,7 +2071,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731773,
 "layout": "207",
 "lon": -73.98061,
@@ -2091,7 +2091,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731773,
 "layout": "207",
 "lon": -73.98061,
@@ -2110,7 +2110,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731773,
 "layout": "2-bed-407-b",
 "lon": -73.98061,
@@ -2129,7 +2129,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731773,
 "layout": "125",
 "lon": -73.98061,
@@ -2167,7 +2167,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73165,
 "layout": "2-bed-407-b",
 "lon": -73.98032,
@@ -2185,7 +2185,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73165,
 "layout": "2-bed-410",
 "lon": -73.98032,
@@ -2203,7 +2203,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73165,
 "layout": "407c",
 "lon": -73.98032,
@@ -2224,7 +2224,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73165,
 "layout": "207",
 "lon": -73.98032,
@@ -2242,7 +2242,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73122,
 "layout": "401z",
 "lon": -73.9801,
@@ -2260,7 +2260,7 @@
 "MAVM"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73122,
 "layout": "127",
 "lon": -73.9801,
@@ -2280,7 +2280,7 @@
 "WADR"
 ],
 "first_seen_utc": "2026-12-14T15:00:01Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73473,
 "layout": "358",
 "lon": -73.976234,
@@ -2301,7 +2301,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-12-16T15:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73473,
 "layout": "150",
 "lon": -73.976234,
@@ -2322,11 +2322,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73473,
 "layout": "358",
 "lon": -73.976234,
-"price": 7114,
+"price": 7100,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~005~U~09-A"
 },
@@ -2367,7 +2367,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733723,
 "layout": "210",
 "lon": -73.977486,
@@ -2387,11 +2387,11 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-12-04T15:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.7354,
 "layout": "250",
 "lon": -73.97632,
-"price": 6520,
+"price": 6511,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~510~U~13-D"
 },
@@ -2410,11 +2410,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.7354,
 "layout": "150",
 "lon": -73.97632,
-"price": 6114,
+"price": 6106,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~510~U~14-H"
 },
@@ -2430,7 +2430,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.734238,
 "layout": "150",
 "lon": -73.97704,
@@ -2450,11 +2450,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-24T15:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.734238,
 "layout": "351",
 "lon": -73.97704,
-"price": 8844,
+"price": 8832,
 "sqft": 1211,
 "unitSpk": "P~NYPC21~B~511~U~07-B"
 },
@@ -2470,7 +2470,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-12-04T15:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733498,
 "layout": "202",
 "lon": -73.97708,
@@ -2508,7 +2508,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73076,
 "layout": "229",
 "lon": -73.97895,
@@ -2525,7 +2525,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73076,
 "layout": "",
 "lon": -73.97895,
@@ -2547,7 +2547,7 @@
 "zCRRE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733047,
 "layout": "229",
 "lon": -73.97743,
@@ -2566,11 +2566,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73286,
 "layout": "3-bed-flex-441",
 "lon": -73.976974,
-"price": 9017,
+"price": 9006,
 "sqft": 1148,
 "unitSpk": "P~NYST31~B~524~U~09-F"
 },
@@ -2604,7 +2604,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733177,
 "layout": "210",
 "lon": -73.9762,
@@ -2624,7 +2624,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733177,
 "layout": "223",
 "lon": -73.9762,
@@ -2644,7 +2644,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733177,
 "layout": "202",
 "lon": -73.9762,
@@ -2663,7 +2663,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733177,
 "layout": "224",
 "lon": -73.9762,
@@ -2684,11 +2684,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.7351,
 "layout": "351",
 "lon": -73.9756,
-"price": 8724,
+"price": 8712,
 "sqft": 1211,
 "unitSpk": "P~NYPC21~B~530~U~01-C"
 },
@@ -2702,11 +2702,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-12-04T15:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.7351,
 "layout": "150",
 "lon": -73.9756,
-"price": 5823,
+"price": 5815,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~530~U~04-H"
 },
@@ -2724,7 +2724,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.7351,
 "layout": "250",
 "lon": -73.9756,
@@ -2749,11 +2749,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.7351,
 "layout": "250",
 "lon": -73.9756,
-"price": 6468,
+"price": 6459,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~530~U~12-A"
 },
@@ -2767,7 +2767,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73395,
 "layout": "150",
 "lon": -73.976364,
@@ -2807,11 +2807,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73395,
 "layout": "351",
 "lon": -73.976364,
-"price": 8666,
+"price": 8654,
 "sqft": 1211,
 "unitSpk": "P~NYPC21~B~531~U~05-G"
 },
@@ -2827,7 +2827,7 @@
 "ZTS`"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73,
 "layout": "212",
 "lon": -73.97848,
@@ -2844,7 +2844,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73,
 "layout": "141",
 "lon": -73.97848,
@@ -2863,7 +2863,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733025,
 "layout": "",
 "lon": -73.97583,
@@ -2882,7 +2882,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733025,
 "layout": "408z",
 "lon": -73.97583,
@@ -2901,7 +2901,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733025,
 "layout": "2-bed-412",
 "lon": -73.97583,
@@ -2922,11 +2922,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733635,
 "layout": "358",
 "lon": -73.97563,
-"price": 6973,
+"price": 6959,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~541~U~09-E"
 },
@@ -2986,11 +2986,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733234,
 "layout": "250",
 "lon": -73.97505,
-"price": 5786,
+"price": 5777,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~601~U~03-A"
 },
@@ -3006,11 +3006,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733234,
 "layout": "358",
 "lon": -73.97505,
-"price": 6999,
+"price": 6985,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~601~U~04-H"
 },
@@ -3025,11 +3025,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733234,
 "layout": "150",
 "lon": -73.97505,
-"price": 5960,
+"price": 5952,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~601~U~05-H"
 },
@@ -3044,11 +3044,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733234,
 "layout": "150",
 "lon": -73.97505,
-"price": 5960,
+"price": 5952,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~601~U~06-E"
 },
@@ -3063,11 +3063,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733234,
 "layout": "150",
 "lon": -73.97505,
-"price": 5960,
+"price": 5952,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~601~U~07-A"
 },
@@ -3101,11 +3101,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733234,
 "layout": "351",
 "lon": -73.97505,
-"price": 8320,
+"price": 8308,
 "sqft": 1341,
 "unitSpk": "P~NYPC21~B~601~U~0M-E"
 },
@@ -3122,7 +3122,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-12-04T15:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.729515,
 "layout": "207",
 "lon": -73.97756,
@@ -3142,7 +3142,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-12-01T15:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732758,
 "layout": "202",
 "lon": -73.9752,
@@ -3163,7 +3163,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732758,
 "layout": "202",
 "lon": -73.9752,
@@ -3183,7 +3183,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732758,
 "layout": "108",
 "lon": -73.9752,
@@ -3202,7 +3202,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732758,
 "layout": "",
 "lon": -73.9752,
@@ -3222,7 +3222,7 @@
 "ZTS`"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.72946,
 "layout": "407",
 "lon": -73.97723,
@@ -3242,7 +3242,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732582,
 "layout": "208",
 "lon": -73.97487,
@@ -3264,7 +3264,7 @@
 "ZTS`"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732582,
 "layout": "212",
 "lon": -73.97487,
@@ -3284,7 +3284,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-24T15:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732372,
 "layout": "st1bedclassic",
 "lon": -73.97551,
@@ -3303,7 +3303,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732372,
 "layout": "",
 "lon": -73.97551,
@@ -3322,7 +3322,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732372,
 "layout": "133",
 "lon": -73.97551,
@@ -3341,7 +3341,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73201,
 "layout": "",
 "lon": -73.975716,
@@ -3362,7 +3362,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73201,
 "layout": "st1bedclassicflex",
 "lon": -73.975716,
@@ -3404,7 +3404,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.72933,
 "layout": "208",
 "lon": -73.9769,
@@ -3445,7 +3445,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.731796,
 "layout": "225",
 "lon": -73.9752,
@@ -3464,7 +3464,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.72898,
 "layout": "",
 "lon": -73.97629,
@@ -3483,7 +3483,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.72898,
 "layout": "",
 "lon": -73.97629,
@@ -3504,7 +3504,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.72898,
 "layout": "st1bedcornerwbgflex",
 "lon": -73.97629,
@@ -3523,7 +3523,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.72885,
 "layout": "123",
 "lon": -73.97599,
@@ -3542,7 +3542,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.72885,
 "layout": "107",
 "lon": -73.97599,
@@ -3561,7 +3561,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-24T15:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73026,
 "layout": "120",
 "lon": -73.97705,
@@ -3598,7 +3598,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-12-04T15:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73026,
 "layout": "st3bedclassic",
 "lon": -73.97705,
@@ -3619,7 +3619,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.730186,
 "layout": "207",
 "lon": -73.97685,
@@ -3637,7 +3637,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.72998,
 "layout": "407",
 "lon": -73.976364,
@@ -3658,7 +3658,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.72998,
 "layout": "207",
 "lon": -73.976364,
@@ -3679,7 +3679,7 @@
 "ZTS`"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.72998,
 "layout": "225",
 "lon": -73.976364,
@@ -3697,7 +3697,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.7307,
 "layout": "407",
 "lon": -73.97645,
@@ -3718,11 +3718,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73447,
 "layout": "358",
 "lon": -73.975365,
-"price": 6773,
+"price": 6759,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~007~U~01-D"
 },
@@ -3737,7 +3737,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73447,
 "layout": "150",
 "lon": -73.975365,
@@ -3757,11 +3757,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73447,
 "layout": "358",
 "lon": -73.975365,
-"price": 6873,
+"price": 6859,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~007~U~04-E"
 },
@@ -3776,7 +3776,7 @@
 "WNCLR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73447,
 "layout": "151",
 "lon": -73.975365,
@@ -3796,11 +3796,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73447,
 "layout": "358",
 "lon": -73.975365,
-"price": 6843,
+"price": 6829,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~007~U~06-E"
 },
@@ -3818,11 +3818,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73447,
 "layout": "250",
 "lon": -73.975365,
-"price": 6003,
+"price": 6001,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~007~U~08-A"
 },
@@ -3839,11 +3839,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73447,
 "layout": "358",
 "lon": -73.975365,
-"price": 6885,
+"price": 6871,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~007~U~08-H"
 },
@@ -3860,7 +3860,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73447,
 "layout": "150",
 "lon": -73.975365,
@@ -3879,7 +3879,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73447,
 "layout": "150",
 "lon": -73.975365,
@@ -3898,11 +3898,11 @@
 "WNCLR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73447,
 "layout": "150",
 "lon": -73.975365,
-"price": 5843,
+"price": 5835,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~007~U~12-A"
 },
@@ -3916,7 +3916,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-12-14T15:00:01Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73447,
 "layout": "150",
 "lon": -73.975365,
@@ -3937,7 +3937,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.73204,
 "layout": "208",
 "lon": -73.97935,
@@ -3959,11 +3959,11 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733936,
 "layout": "250",
 "lon": -73.97502,
-"price": 6030,
+"price": 6021,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~008~U~03-H"
 },
@@ -3980,11 +3980,11 @@
 "WADR"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.733936,
 "layout": "358",
 "lon": -73.97502,
-"price": 7040,
+"price": 7026,
 "sqft": 944,
 "unitSpk": "P~NYPC21~B~008~U~09-H"
 },
@@ -4037,7 +4037,7 @@
 "zROSE"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732162,
 "layout": "2-bed-412",
 "lon": -73.979836,
@@ -4057,7 +4057,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732162,
 "layout": "202",
 "lon": -73.979836,
@@ -4078,7 +4078,7 @@
 "zMET"
 ],
 "first_seen_utc": "2026-11-15T22:00:00Z",
-"last_seen_utc": "2026-12-18T15:00:02Z",
+"last_seen_utc": "2026-12-19T15:00:01Z",
 "lat": 40.732162,
 "layout": "208",
 "lon": -73.979836,
