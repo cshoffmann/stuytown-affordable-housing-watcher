@@ -44,3 +44,4 @@ One line per morning: units listed between 7 and 10 AM.
 | Mon 2026-12-21 | 1 | 07:15 Apt 06-D, 530 East 20th Street, 1 bed, $2,296 |
 | Tue 2026-12-22 | 1 | 07:15 Apt 06-F, 16 Stuyvesant Oval, 2 bed, $4,872 |
 | Wed 2026-12-23 | 0 | none |
+| Thu 2026-12-24 | 0 | none |
