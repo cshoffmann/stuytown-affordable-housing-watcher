@@ -45,3 +45,4 @@ One line per morning: units listed between 7 and 10 AM.
 | Tue 2026-12-22 | 1 | 07:15 Apt 06-F, 16 Stuyvesant Oval, 2 bed, $4,872 |
 | Wed 2026-12-23 | 0 | none |
 | Thu 2026-12-24 | 0 | none |
+| Fri 2026-12-25 | 0 | none |
