@@ -1,6 +1,14 @@
 # Peter Cooper Village: entrances and which way each apartment line faces
 
-Research notes for refining the sun map (no code changed yet). December 2026.
+Research notes, December 2026. Now used by the sun map: `tools/sun_map/pcv_entrances.py`
+writes `tools/sun_map/inputs/pcv_entrances.json`, and `tools/sun_map/build.py` turns
+each building's plan so that C, D, E, F face its entrance side.
+
+| Sun map label | When |
+| --- | --- |
+| *sure* | 13 buildings, where the footpath and StuyTown's point agree |
+| *likely* | 6 with StuyTown's point only, and 8 Peter Cooper Rd, settled by its view tags |
+| *either way* (70/30 toward the footpath) | 3 and 6 Peter Cooper Rd |
 
 ## The rule
 
@@ -82,9 +90,9 @@ where both exist.
 | 541 E 20th | ENE | footpath + StuyTown point | **ENE** | WSW | NNW | SSE | either way |
 | 601 E 20th | WSW | footpath + StuyTown point | **WSW** | ENE | SSE | NNW | likely |
 
-"Sun map today" is the confidence for these lines in data/sun now. Most are
-"either way" because the map couldn't tell which long side the letters start
-from. The entrance settles it for all 21.
+"Sun map today" is the confidence these lines had in data/sun before the
+entrance rule went in. Most were "either way", because the map couldn't tell
+which long side the letters start from.
 
 **Least certain:**
 - **3 and 6 Peter Cooper Rd:** the footpath and StuyTown's point point to opposite sides.

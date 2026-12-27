@@ -16,6 +16,7 @@ every Sunday). Record a line you've confirmed with
 | File | What |
 | --- | --- |
 | `inputs/osm_buildings.json` | Building outlines and walls from OpenStreetMap (© OpenStreetMap contributors, ODbL), with each wall's direction and whether it faces a street or the Oval |
+| `inputs/pcv_entrances.json` | Which long side each Peter Cooper Village building's lobby entrance is on, from OpenStreetMap footpaths and StuyTown's building coordinates. Remake with `python tools/sun_map/pcv_entrances.py` (one OpenStreetMap request) |
 | `inputs/cbre_plans.json` | Apartment labels and 2006 sizes read off the typical-floor plans in CBRE's 2006 offering memorandum (pp. 36–39): 272–280 and 330 First Ave, 400–410 and 442–450 E 20th, 435–445 E 14th, and the Peter Cooper Village typical floor. Each apartment's window directions are in `build.py` (`EXPO`) |
 | `inputs/line_notes.json` | Lines you've confirmed yourself. Strongest evidence there is: one confirmed line fixes every letter in its building |
 | `data/sun/market_seen.json` | Market-rate listings the watcher saves each morning (view tags, layouts, sizes) |
@@ -27,6 +28,16 @@ every Sunday). Record a line you've confirmed with
 
 1. **Plans.** Each CBRE plan is laid onto its building's outline. The labels
    give the apartments' positions, and `EXPO` gives their window walls.
+1b. **Peter Cooper Village.** All 21 buildings share one plan: 8 apartments a
+   floor (7 on the Main level, with no D), lettered A–H clockwise, with C, D,
+   E, F along one long side and A, B, G, H along the other. The front entrance
+   is in the middle of the C/D/E/F side, so the lobby door's side
+   (`inputs/pcv_entrances.json`) decides which way every line faces.
+   - **sure:** the footpath and StuyTown's point agree.
+   - **likely:** only one of the two, or view tags decide.
+   - **either way (70/30):** the two disagree and no view tag settles it.
+
+   See `docs/pcv_entrances.md`.
 2. **Same design.** Other buildings whose outline matches a planned one after
    turning or mirroring get the same plan. When several ways round fit, the
    listings decide: sizes per letter, and Oval (`VBOV`), East River (`VBRV`)
