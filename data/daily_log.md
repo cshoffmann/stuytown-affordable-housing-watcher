@@ -48,3 +48,4 @@ One line per morning: units listed between 7 and 10 AM.
 | Fri 2026-12-25 | 0 | none |
 | Sat 2026-12-26 | 0 | none |
 | Sun 2026-12-27 | 0 | none |
+| Mon 2026-12-28 | 0 | none |
