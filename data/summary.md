@@ -1,6 +1,6 @@
 # StuyTown watcher: summary
 
-Updated Tue Dec 29, 10:00 AM ET. Auto-apply rent limits: **1 bed <= $2,300, 2+ bed <= $2,800**. Direct submit: not ready (the site's code changed since the request was checked (v639298937513594692)).
+Updated Wed Dec 30, 10:00 AM ET. Auto-apply rent limits: **1 bed <= $2,300, 2+ bed <= $2,800**. Direct submit: not ready (the site's code changed since the request was checked (v639298937513594692)).
 
 One line per morning: [daily_log.md](daily_log.md).
 
@@ -12,6 +12,7 @@ Nothing: the latest morning went as it should.
 
 | Date | Units posted at (ET) | Qualified | Auto-apply | Checks | API median / p99 |
 | --- | --- | --- | --- | --- | --- |
+| Wed Dec 30 | 7:15:00, 7:30:00 | 0 | - | 1,080 | 56 / 286 ms |
 | Tue Dec 29 | none | 0 | - | 1,080 | 36 / 279 ms |
 | Mon Dec 28 | none | 0 | - | 1,080 | 13 / 154 ms |
 | Sun Dec 27 | none | 0 | - | 1,080 | 56 / 288 ms |
@@ -96,6 +97,8 @@ Nothing: the latest morning went as it should.
 
 | Posted (ET) | Apartment | Floor | Beds | Sq ft | Rent | $/sq ft | Min. income | Finish | Layout | Features | Sun score · rank · faces · h am/pm | Listed for | Qualified | Auto-apply |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dec 30 7:30:00 AM | 10-A, 11 Stuyvesant Oval | 10 | 1 | 771 | $4,878 | $6.33 | $167,252 | Platinum | [102](floorplans/102.png) | dishwasher, wall A/C | 91 top 3% · SE+SW Oval · 3.7/5.5 h | 29 min | no |  |
+| Dec 30 7:15:00 AM | 02-D, 245 Avenue C | 2 | 1 | 790 | $4,405 | $5.58 | $151,042 | Classic | [105](floorplans/105.png) | wood floors, galley kitchen, renovated bath | 0 bottom 2% · ? · 0/0 h | 44 min | no |  |
 | Dec 22 7:15:00 AM | 06-F, 16 Stuyvesant Oval | 6 | 2 | 932 | $4,872 | $5.23 | $167,037 | Modern | [224](floorplans/224.png) | wood floors, PS 40 zone, White kitchen cabinets, Modern finish | 70 top 4% · ESE+SSW · 3.3/4.9 h | 2 min | no |  |
 | Dec 21 7:15:00 AM | 06-D, 530 East 20th Street | 6 | 1 | 764 | $2,296 | $3.00 | $78,707 | Blank | [110](floorplans/110.png) | PS 40 zone, stainless appliances | 31 top 46% · ESE+SSW? (50%) · 1.9/1.9 h | 30.0 s | no |  |
 | Dec 18 8:15:00 AM | 02-D, 245 Avenue C | 2 | 1 | 790 | $4,405 | $5.58 | $151,042 | Classic | [105](floorplans/105.png) | wood floors, galley kitchen, renovated bath | 0 bottom 2% · ? · 0/0 h | 19 min | no |  |
@@ -161,8 +164,8 @@ Nothing: the latest morning went as it should.
 
 | Layout | Beds | Sq ft | Seen | Rents | Rooms | Floorplan |
 | --- | --- | --- | --- | --- | --- | --- |
-| 102 | 1 | 771 | 8 | $2,203-$4,878 | living 12’0” x 18’7”, bedroom 15’0” x 12’0”, dining 9’6” x 9’4”, 4 closets | <a href="floorplans/102.png"><img src="floorplans/102.png" width="140" alt="layout 102"></a> |
-| 105 | 1 | 790 | 5 | $4,405 | living 12’0” x 18’8”, bedroom 10’4” x 18’8”, dining 8’3” x 9’5”, 4 closets | <a href="floorplans/105.png"><img src="floorplans/105.png" width="140" alt="layout 105"></a> |
+| 102 | 1 | 771 | 9 | $2,203-$4,878 | living 12’0” x 18’7”, bedroom 15’0” x 12’0”, dining 9’6” x 9’4”, 4 closets | <a href="floorplans/102.png"><img src="floorplans/102.png" width="140" alt="layout 102"></a> |
+| 105 | 1 | 790 | 6 | $4,405 | living 12’0” x 18’8”, bedroom 10’4” x 18’8”, dining 8’3” x 9’5”, 4 closets | <a href="floorplans/105.png"><img src="floorplans/105.png" width="140" alt="layout 105"></a> |
 | 107 | 1 | 745 | 9 | $2,184-$4,471 | living 12’0” x 18’8”, bedroom 10’4” x 18’8”, dining 8’2” x 9’6”, 4 closets | <a href="floorplans/107.png"><img src="floorplans/107.png" width="140" alt="layout 107"></a> |
 | 108 | 1 | 764 | 5 | $2,081-$4,293 | living 12’1” x 18’8”, bedroom 15’0” x 12’0”, dining 9’6” x 8’1”, 4 closets | <a href="floorplans/108.png"><img src="floorplans/108.png" width="140" alt="layout 108"></a> |
 | 110 | 1 | 764 | 4 | $2,234-$2,296 | living 11’11” x 18’8”, bedroom 15’0” x 12’0”, dining 9’6” x 9’4”, 4 closets | <a href="floorplans/110.png"><img src="floorplans/110.png" width="140" alt="layout 110"></a> |
@@ -182,11 +185,11 @@ Nothing: the latest morning went as it should.
 
 ## Patterns
 
-- **Posting times** (ET, all days): 7:15 ×25, 7:30 ×16, 8:00 ×12, 8:15 ×4, 8:30 ×3
-- **Units by weekday:** Mon 12, Tue 9, Wed 13, Thu 12, Fri 14
+- **Posting times** (ET, all days): 7:15 ×26, 7:30 ×17, 8:00 ×12, 8:15 ×4, 8:30 ×3
+- **Units by weekday:** Mon 12, Tue 9, Wed 15, Thu 12, Fri 14
 - **How long units at or under your limit stay listed:** median 40.0 s (fastest 23.0 s, 9 units)
-- **How long units over your limit stay listed:** median 8 min (fastest 0.0 s, 41 units)
-- **When on the quarter hour they're posted** (their clock, s): -9.54 to +0.46, -9.54 to +0.46, -9.54 to +0.46, -9.54 to +0.46, -9.54 to +0.46, -9.54 to +0.46, -9.53 to +0.47, -9.52 to +0.48
+- **How long units over your limit stay listed:** median 12 min (fastest 0.0 s, 43 units)
+- **When on the quarter hour they're posted** (their clock, s): -9.54 to +0.46, -9.54 to +0.46, -9.54 to +0.46, -9.54 to +0.46, -9.53 to +0.47, -9.52 to +0.48, -9.53 to +0.47, -9.53 to +0.47
 - **Our applications:** 2 sent (2 browser); median 1.1 s from the unit appearing to sending
 - **All auto-apply results so far:** 5 submitted
 
@@ -196,13 +199,13 @@ Nothing: the latest morning went as it should.
 | --- | --- | --- |
 | IBSS | Stainless steel appliances | 27 |
 | PS40 | PS40 School District | 22 |
-| ATW2 | Through wall A/C | 17 |
-| NFF | Natural finish wood flooring | 12 |
-| DW18 | Dishwasher | 10 |
-| MAVM | Renovated bathroom | 8 |
+| ATW2 | Through wall A/C | 18 |
+| NFF | Natural finish wood flooring | 13 |
+| DW18 | Dishwasher | 11 |
+| MAVM | Renovated bathroom | 9 |
+| PBGK | Galley kitchen | 6 |
 | CC | Custom closets | 5 |
 | ELFA | ELFA closet systems | 5 |
-| PBGK | Galley kitchen | 5 |
 | VBRV | East River view | 4 |
 | OKU1 | Open Kitchen | 3 |
 | TSAWT | White kitchen cabinets | 3 |
@@ -215,11 +218,11 @@ Nothing: the latest morning went as it should.
 | PNSW | Flex Wall | 1 |
 | PWF | Wood flooring | 1 |
 | TWAL | Flex Wall | 1 |
-| zCRRE | Platinum finish | 19 |
-| FS02 | 2nd floor | 11 |
+| zCRRE | Platinum finish | 20 |
+| FS02 | 2nd floor | 12 |
+| FS10 | 10th floor | 11 |
 | FS06 | 6th floor | 10 |
-| FS10 | 10th floor | 10 |
-| zMET | Classic finish | 9 |
+| zMET | Classic finish | 10 |
 | FS07 | 7th floor | 7 |
 | FS03 | 3rd floor | 3 |
 | FS05 | 5th floor | 3 |
