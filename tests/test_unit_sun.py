@@ -146,13 +146,23 @@ class RealSunMap(unittest.TestCase):
         self.assertGreater(high["dec21_h"], low["dec21_h"])
         self.assertGreater(high["sun_score"], low["sun_score"])
 
+    def test_confirmed_lines_hold(self):
+        # Seen in person: 14 Stuyvesant Oval 08-A faces south; 2 Peter Cooper Rd C-F south, A/B/G/H north
+        self.assertEqual(unit_sun.lookup("14 STUYVESANT OVAL", "08-A")["faces"], ["SSW"])
+        for line in "ABGH":
+            self.assertIn("SSW", unit_sun.lookup("14 STUYVESANT OVAL", f"08-{line}")["faces"])
+            self.assertIn("NNW", unit_sun.lookup("2 PETER COOPER ROAD", f"08-{line}")["faces"])
+        for line in "CDEF":
+            self.assertNotIn("SSW", unit_sun.lookup("14 STUYVESANT OVAL", f"08-{line}")["faces"])
+            self.assertIn("SSE", unit_sun.lookup("2 PETER COOPER ROAD", f"08-{line}")["faces"])
+
     def test_scores_rank_sunny_corners_over_dark_flats(self):
         corner = unit_sun.lookup("330 FIRST AVENUE", "07-G")   # ESE + SSW
         dark = unit_sun.lookup("444 EAST 20TH STREET", "07-C")  # NNE only
         self.assertGreaterEqual(corner["sun_score"], 75)
         self.assertLessEqual(corner["top_percent"], 5)
         self.assertLessEqual(dark["sun_score"], 5)
-        self.assertEqual(dark["rank_text"], "bottom 1%")
+        self.assertIn(dark["rank_text"], ("bottom 1%", "bottom 2%", "bottom 3%"))  # ties at 0 share a rank
 
     def test_lines_have_probabilities_that_add_up(self):
         for address, building in self.data["addresses"].items():

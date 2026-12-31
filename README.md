@@ -145,8 +145,9 @@ decides the direction.
   the lobby-entrance side and A, B, G, H on the back, so each building's front
   door (from OpenStreetMap footpaths and StuyTown's own building coordinates)
   says which way all its lines face. See [`docs/pcv_entrances.md`](docs/pcv_entrances.md).
-- **Stuy Town:** the same rule fits the buildings with a floor plan, but not yet the ones round the Oval,
-  whose directions assume the letters run clockwise. See [`docs/stuytown_entrances.md`](docs/stuytown_entrances.md).
+- **Stuy Town:** letters run clockwise seen from above. Round the Oval A, B, G, H are on the main-entrance
+  side and C, D, E, F at the back. See [`docs/stuytown_entrances.md`](docs/stuytown_entrances.md), which also lists
+  the buildings still to check.
 - **Buildings with no plan** (the Oval ring, 521–525 E 14th, 522–526 E 20th,
   605–625 E 14th, 622–628 E 20th, 315–325 Ave C) are worked out from their
   outline and the listings' Oval / river / Empire State view tags, so their

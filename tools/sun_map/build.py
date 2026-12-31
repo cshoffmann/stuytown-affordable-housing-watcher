@@ -475,7 +475,8 @@ def plan_units(plan, tgt, tr):
             addr = next(a for a in ref["addresses"] if a.startswith(lab.split("-")[0] + " "))
         else:
             addr = min(apts, key=lambda a: np.linalg.norm(apts[a] - p))
-        units.append({"address": addr, "line": lab.split("-")[1], "p": p, "rsf": RSF.get(lab), "plan_unit": lab,
+        letter = lab.split("-")[1]
+        units.append({"address": addr, "line": MIRROR_LETTER[letter] if tr["mirror"] else letter, "p": p, "rsf": RSF.get(lab), "plan_unit": lab,
                       "segs": windows_in(SEGS_BY_FP[tgt["id"]], p, [tr["Tdir"](dirs[c]) for c in EXPO[lab]])})
     return units
 
@@ -486,27 +487,12 @@ def add(units, fp_id, weight, how, label, source):
                       "weight": weight, "how": how, "label": label, "source": source})
 
 
-def cdef_faces_entrance(units):
-    """Do C, D, E, F sit on the entrance side in this fit? True / False, None when it can't be told.
+# Letters run clockwise (seen from above) in every building: all the CBRE plans, the Oval view tags
+# (docs/stuytown_entrances.md) and the listing sizes in 447-455 E 14th, a mirror image of 442-450
+# E 20th. So a mirrored building isn't lettered backwards: its letters swap across the mirror.
+MIRROR_LETTER = dict(zip("ABCDEFGH", "HGFEDCBA"))
+PAIR_PLANS = {"435-445 E 14th"}  # pairs of crosses look the same turned round, so the outline can't say which way
 
-    The Peter Cooper Village rule, for straight Stuy Town crosses. The clue is StuyTown's building
-    point: 3-8 m off the middle it's in the crook by the lobby; further out it's just the street
-    side. Every address of the building with a point has to agree. docs/stuytown_entrances.md
-    says where this holds (the CBRE-plan designs) and where it doesn't (round the Oval)."""
-    votes = []
-    for addr in {u["address"] for u in units}:
-        p = {u["line"]: u["p"] for u in units if u["address"] == addr}
-        if addr not in ADDRESS_POINTS or len(p) != 8:
-            continue
-        de, ah = (p["D"] + p["E"]) / 2, (p["A"] + p["H"]) / 2
-        off = float((ADDRESS_POINTS[addr] - (de + ah) / 2) @ ((de - ah) / np.linalg.norm(de - ah)))
-        if not 3 <= abs(off) <= 8:
-            return None
-        votes.append(off > 0)
-    return votes[0] if votes and len(set(votes)) == 1 else None
-
-
-ENTRANCE_RULE_PLANS = {"435-445 E 14th"}  # pairs of crosses that look the same turned round: nothing else tells the two ways apart
 DESIGN_REPORT = []
 for plan in PLANS:
     ref = fp_of(plan[3])
@@ -517,6 +503,8 @@ for plan in PLANS:
         trs = transforms(ref["poly"], tgt["poly"], 0.55 if tgt["id"] in loose else 0.93)
         if not trs:
             continue
+        # Same design = turned, not mirrored, when a turn fits: wherever the listings can tell, they pick the turn
+        trs = [t for t in trs if not t["mirror"]] or trs
         is_ref = tgt is ref
         if is_ref:
             trs = [t for t in trs if t["rot"] == 0 and not t["mirror"]]
@@ -526,13 +514,6 @@ for plan in PLANS:
             ev, n = evidence_score(us)
             hyps.append((ev, tr, us, n))
         hyps.sort(key=lambda h: (h[0], not h[1]["mirror"], h[1]["iou"]), reverse=True)
-        by_entrance = False
-        if plan[0] in ENTRANCE_RULE_PLANS and not is_ref:
-            fits = [h for h in hyps if not h[1]["mirror"] and cdef_faces_entrance(h[2])]
-            if fits and fits[0][0] >= hyps[0][0] - 1:  # the listings don't say otherwise
-                by_entrance = True
-                hyps.remove(fits[0])
-                hyps.insert(0, fits[0])
         ev, tr, us, n = hyps[0]
         if is_ref:
             label = "likely" if plan[0] == "280 First" else "sure"
@@ -542,16 +523,15 @@ for plan in PLANS:
             gap = ev - (hyps[1][0] if len(hyps) > 1 else -99)
             top_iou = max(h[1]["iou"] for h in hyps)
             # a pair of crosses fits as well turned round, so "same way round as the plan" is only a guess there
-            guess = plan[0] in ENTRANCE_RULE_PLANS
-            if n >= 3 and gap >= 3 and not tr["mirror"] and tr["iou"] >= 0.9:
+            pair = plan[0] in PAIR_PLANS
+            if n >= 3 and gap >= 3 and not pair and not tr["mirror"] and tr["iou"] >= 0.9:
                 label = "sure"
-            elif by_entrance or (n >= 2 and gap >= 1.5) or (not guess and not tr["mirror"] and tr["rot"] == 0 and tr["iou"] == top_iou and tgt["id"] not in loose):
+            elif (n >= 2 and gap >= 1.5) or (not pair and not tr["mirror"] and tr["rot"] == 0 and tr["iou"] == top_iou and tgt["id"] not in loose):
                 label = "likely"
             else:
                 label = "either way"
             why = (f"same design as {plan[0]} ({'mirrored, ' if tr['mirror'] else ''}turned {tr['rot']} deg); "
-                   f"{n} listing clue{'s' if n != 1 else ''} agree" + ("; outline only roughly matches" if tr["iou"] < 0.9 else "")
-                   + ("; turned so C, D, E, F are on the entrance side, by StuyTown's building points" if by_entrance else ""))
+                   f"{n} listing clue{'s' if n != 1 else ''} agree" + ("; outline only roughly matches" if tr["iou"] < 0.9 else ""))
             if label == "either way" and len(hyps) > 1:
                 add(us, tgt["id"], 0.5, "twin", label, why + "; another fit is as good")
                 add(hyps[1][2], tgt["id"], 0.5, "twin", label, why + "; another fit is as good")
@@ -694,7 +674,9 @@ GROUPS = {}
 for fp in FPS:
     if fp["complex"] == "Stuy Town" and fp["id"] not in covered:
         # plus listed addresses whose entrance is on this building but which OpenStreetMap doesn't name (7 Stuyvesant Oval)
-        extra = [a for a, pt in ADDRESS_POINTS.items() if a not in fp["addresses"] and fp["poly"].buffer(4).contains(Point(*pt))]
+        # (not ones placed already: StuyTown's point for 655 E 14th is really in 10 Stuyvesant Oval)
+        placed = {c["address"] for c in CANDS}
+        extra = [a for a, pt in ADDRESS_POINTS.items() if a not in fp["addresses"] and a not in placed and fp["poly"].buffer(4).contains(Point(*pt))]
         GROUPS[fp["id"]] = {"poly": fp["poly"], "segs": list(SEGS_BY_FP[fp["id"]]),
                             "addresses": list(fp["addresses"]) + extra, "fp": fp}
 for k in [k for k, g in GROUPS.items() if g["poly"].area < 600]:  # OpenStreetMap splits 5 Stuyvesant Oval in two
@@ -765,12 +747,36 @@ def chain_prior(slots, k):
     return 0.0 if (not on_chain[k % n] and on_chain[(k + 1) % n]) else -2.0
 
 
-def slot_evidence(addr, slots, k, mirror):
-    """How well 'line A is in spot k' fits this address's listings."""
+# Round the Oval, A, B, G, H are on the lobby-entrance side: seen at 14 Stuyvesant Oval, and with it the
+# view tags at 1, 11, 12 and 18 all fit. The entrance side is StuyTown's building point (listings API).
+ENTRANCE_SIDE = {}  # address -> bearing of its building's entrance side
+for g in GROUPS.values():
+    if not any("OVAL" in a for a in g["addresses"]):
+        continue
+    offs, across = [], None
+    for a, (c, slots) in slots_for(g).items():
+        free = [q["arm"] for q in slots if round(q["arm"]) % 180 not in {round(x["arm"]) % 180 for x in slots if x["conn"]}]
+        if not free:
+            continue
+        across = min(free)
+        if a in ADDRESS_POINTS:
+            middle = np.mean([q["p"] for q in slots if q["arm"] in free], axis=0)
+            offs.append(float((ADDRESS_POINTS[a] - middle) @ unit_vec(across)))
+    offs = [o for o in offs if abs(o) >= 2]
+    if offs and (min(offs) > 0 or max(offs) < 0):  # every point of the building on the same side
+        for a in g["addresses"]:
+            ENTRANCE_SIDE[a] = across if offs[0] > 0 else (across + 180) % 360
+log("entrance sides round the Oval:", {a.split()[0]: geo.compass(b) for a, b in ENTRANCE_SIDE.items()})
+
+
+def slot_evidence(addr, slots, k):
+    """How well 'line A is in spot k' fits this address's listings and, round the Oval, its entrance."""
     n = len(slots)
     sc = 0.0
+    if addr in ENTRANCE_SIDE and n == 8:
+        sc += 3.0 if all(geo.angle_between(slots[(k + i) % n]["arm"], ENTRANCE_SIDE[addr]) < 45 for i in (0, 7)) else -3.0
     for i, letter in enumerate(LETTERS[:n]):
-        q = slots[(k - i) % n] if mirror else slots[(k + i) % n]
+        q = slots[(k + i) % n]
         sc += note_score(addr, letter, q["segs"])[0]
         for L in LISTING_BY.get((addr, letter), []):
             for code in ("VBOV", "VBRV", "VBESV"):
@@ -823,9 +829,9 @@ def make_emitter(rep, members, per, options, member_score, rep_addrs):
             for k in range(n):
                 if w[k] < 0.01:
                     continue
-                start = (delta - k) % n if mirror else (delta + k) % n
+                start = (delta - k + 1) % n if mirror else (delta + k) % n  # mirrored: A where H's mirror image is
                 for j, letter in enumerate(LETTERS[:n]):
-                    q = sl[(start - j) % n] if mirror else sl[(start + j) % n]
+                    q = sl[(start + j) % n]
                     CANDS.append({"address": b, "line": letter, "fp": g["fp"]["id"], "p": q["p"], "segs": q["segs"],
                                   "weight": float(w[k]), "how": "slots", "label": None, "source": why})
     return emit_member
@@ -865,7 +871,7 @@ for rep, members in designs.items():
         b, delta = amap[a]
         sl = per[gid][b][1]
         n = len(sl)
-        return slot_evidence(b, sl, (delta - k) % n if mirror else (delta + k) % n, mirror)
+        return slot_evidence(b, sl, (delta - k + 1) % n if mirror else (delta + k) % n)
 
     best = None
     for combo in itertools.product(*[range(len(options[g])) for g in members]):
