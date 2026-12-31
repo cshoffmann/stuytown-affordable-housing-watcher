@@ -486,6 +486,27 @@ def add(units, fp_id, weight, how, label, source):
                       "weight": weight, "how": how, "label": label, "source": source})
 
 
+def cdef_faces_entrance(units):
+    """Do C, D, E, F sit on the entrance side in this fit? True / False, None when it can't be told.
+
+    The Peter Cooper Village rule, for straight Stuy Town crosses. The clue is StuyTown's building
+    point: 3-8 m off the middle it's in the crook by the lobby; further out it's just the street
+    side. Every address of the building with a point has to agree. docs/stuytown_entrances.md
+    says where this holds (the CBRE-plan designs) and where it doesn't (round the Oval)."""
+    votes = []
+    for addr in {u["address"] for u in units}:
+        p = {u["line"]: u["p"] for u in units if u["address"] == addr}
+        if addr not in ADDRESS_POINTS or len(p) != 8:
+            continue
+        de, ah = (p["D"] + p["E"]) / 2, (p["A"] + p["H"]) / 2
+        off = float((ADDRESS_POINTS[addr] - (de + ah) / 2) @ ((de - ah) / np.linalg.norm(de - ah)))
+        if not 3 <= abs(off) <= 8:
+            return None
+        votes.append(off > 0)
+    return votes[0] if votes and len(set(votes)) == 1 else None
+
+
+ENTRANCE_RULE_PLANS = {"435-445 E 14th"}  # pairs of crosses that look the same turned round: nothing else tells the two ways apart
 DESIGN_REPORT = []
 for plan in PLANS:
     ref = fp_of(plan[3])
@@ -505,6 +526,13 @@ for plan in PLANS:
             ev, n = evidence_score(us)
             hyps.append((ev, tr, us, n))
         hyps.sort(key=lambda h: (h[0], not h[1]["mirror"], h[1]["iou"]), reverse=True)
+        by_entrance = False
+        if plan[0] in ENTRANCE_RULE_PLANS and not is_ref:
+            fits = [h for h in hyps if not h[1]["mirror"] and cdef_faces_entrance(h[2])]
+            if fits and fits[0][0] >= hyps[0][0] - 1:  # the listings don't say otherwise
+                by_entrance = True
+                hyps.remove(fits[0])
+                hyps.insert(0, fits[0])
         ev, tr, us, n = hyps[0]
         if is_ref:
             label = "likely" if plan[0] == "280 First" else "sure"
@@ -513,14 +541,17 @@ for plan in PLANS:
         else:
             gap = ev - (hyps[1][0] if len(hyps) > 1 else -99)
             top_iou = max(h[1]["iou"] for h in hyps)
+            # a pair of crosses fits as well turned round, so "same way round as the plan" is only a guess there
+            guess = plan[0] in ENTRANCE_RULE_PLANS
             if n >= 3 and gap >= 3 and not tr["mirror"] and tr["iou"] >= 0.9:
                 label = "sure"
-            elif (n >= 2 and gap >= 1.5) or (not tr["mirror"] and tr["rot"] == 0 and tr["iou"] == top_iou and tgt["id"] not in loose):
+            elif by_entrance or (n >= 2 and gap >= 1.5) or (not guess and not tr["mirror"] and tr["rot"] == 0 and tr["iou"] == top_iou and tgt["id"] not in loose):
                 label = "likely"
             else:
                 label = "either way"
             why = (f"same design as {plan[0]} ({'mirrored, ' if tr['mirror'] else ''}turned {tr['rot']} deg); "
-                   f"{n} listing clue{'s' if n != 1 else ''} agree" + ("; outline only roughly matches" if tr["iou"] < 0.9 else ""))
+                   f"{n} listing clue{'s' if n != 1 else ''} agree" + ("; outline only roughly matches" if tr["iou"] < 0.9 else "")
+                   + ("; turned so C, D, E, F are on the entrance side, by StuyTown's building points" if by_entrance else ""))
             if label == "either way" and len(hyps) > 1:
                 add(us, tgt["id"], 0.5, "twin", label, why + "; another fit is as good")
                 add(hyps[1][2], tgt["id"], 0.5, "twin", label, why + "; another fit is as good")
@@ -556,6 +587,7 @@ for fp in [f for f in FPS if f["complex"] == "Peter Cooper Village"]:
         ev, n = evidence_score(us)
         hyps.append({"ev": ev, "units": us, "cdef": bearing_of(R)})
     views = sum(1 for (a, _), ls in LISTING_BY.items() if a in fp["addresses"] for L in ls if set(L["codes"]) & {"VBRV", "VBESV"})
+    noted = sum(1 for k in NOTES if k.split("|")[0] in fp["addresses"])  # lines you've confirmed count like view tags
     # Which way round: C, D, E, F are on the lobby-entrance side (docs/pcv_entrances.md), and the
     # listings' view tags confirm or overrule it.
     ent = PCV_ENTRANCES.get(fp["id"], {})
@@ -564,7 +596,7 @@ for fp in [f for f in FPS if f["complex"] == "Peter Cooper Village"]:
     def at(bear):
         return next(h for h in hyps if geo.angle_between(h["cdef"], bear) < 45)
 
-    by_views = max(hyps, key=lambda h: h["ev"]) if views and abs(hyps[0]["ev"] - hyps[1]["ev"]) >= 3 else None
+    by_views = max(hyps, key=lambda h: h["ev"]) if (views or noted) and abs(hyps[0]["ev"] - hyps[1]["ev"]) >= 3 else None
     agree = len(clues) == 2 and geo.angle_between(*clues.values()) < 45
     if clues and (agree or len(clues) == 1):
         h = at(next(iter(clues.values())))
@@ -572,13 +604,13 @@ for fp in [f for f in FPS if f["complex"] == "Peter Cooper Village"]:
             "the footpath to its lobby doors" if "footpath" in clues else "StuyTown's building point (by its lobby doors)")
         label = "sure" if agree or (by_views is h) else "likely"
         if by_views is not None and by_views is not h:  # the views say the other way round: trust them
-            h, label, src = by_views, "likely", f"{views} river / Empire State view tag(s), against {src}"
+            h, label, src = by_views, "likely", f"{views} river / Empire State view tag(s) and {noted} confirmed line(s), against {src}"
         add(h["units"], fp["id"], 1.0, "plan", label,
             f"Peter Cooper Village typical plan; front entrance on the {geo.compass(h['cdef'])} side, from {src}, "
             f"so C, D, E, F face {geo.compass(h['cdef'])}")
     elif by_views is not None:
         add(by_views["units"], fp["id"], 1.0, "plan", "likely",
-            f"Peter Cooper Village typical plan, turned to fit {views} river / Empire State view tag(s)")
+            f"Peter Cooper Village typical plan, turned to fit {views} river / Empire State view tag(s) and {noted} confirmed line(s)")
     elif clues:  # footpath and StuyTown's point say opposite sides: lean to the footpath, not certain
         h = at(clues["footpath"])
         other = next(x for x in hyps if x is not h)
