@@ -141,6 +141,10 @@ decides the direction.
 
     One confirmed line fixes every other letter in that building at the next
     rebuild.
+- **Peter Cooper Village:** every building has the same plan. C, D, E, F are on
+  the lobby-entrance side and A, B, G, H on the back, so each building's front
+  door (from OpenStreetMap footpaths and StuyTown's own building coordinates)
+  says which way all its lines face. See [`docs/pcv_entrances.md`](docs/pcv_entrances.md).
 - **Buildings with no plan** (the Oval ring, 521–525 E 14th, 522–526 E 20th,
   605–625 E 14th, 622–628 E 20th, 315–325 Ave C) are worked out from their
   outline and the listings' Oval / river / Empire State view tags, so their

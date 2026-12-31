@@ -8,6 +8,7 @@ line faces, and how much direct sun it gets on each floor.
 Reads (all in the repo):
     tools/sun_map/inputs/osm_buildings.json   building outlines and walls (OpenStreetMap)
     tools/sun_map/inputs/cbre_plans.json      lettered floor plans (CBRE 2006 offering memorandum)
+    tools/sun_map/inputs/pcv_entrances.json   which side each Peter Cooper Village lobby door is on
     tools/sun_map/inputs/market_listings.json market-rate listings seen (view tags, layouts, sizes)
     data/events.json                          affordable listings the watcher has seen
 Writes:
@@ -344,6 +345,9 @@ PLANS = [
     ("280 First", 38, (45.8, 255.3, 362.0, 571.4), "280 FIRST AVENUE", False),
 ]
 PCV_BOX = (28.1, 102.8, 266.4, 710.8)
+# Which long side each PCV building's lobby entrance is on (tools/sun_map/pcv_entrances.py)
+_ent_path = os.path.join(INPUTS, "pcv_entrances.json")
+PCV_ENTRANCES = json.load(open(_ent_path))["buildings"] if os.path.exists(_ent_path) else {}
 
 
 def fp_of(addr):
@@ -538,7 +542,7 @@ for fp in [f for f in FPS if f["complex"] == "Peter Cooper Village"]:
     hyps = []
     for up in (1, -1):
         U = long_v * up
-        R = np.array([U[1], -U[0]])
+        R = np.array([U[1], -U[0]])  # the C, D, E, F side (letters run clockwise seen from above)
         dirs = {"U": U, "D": -U, "R": R, "L": -R}
         us = []
         for (pg, lab), (x, y) in LABELS.items():
@@ -550,15 +554,42 @@ for fp in [f for f in FPS if f["complex"] == "Peter Cooper Village"]:
             for addr in fp["addresses"]:
                 us.append({"address": addr, "line": lab, "p": p, "rsf": PCV_RSF[lab], "plan_unit": "PCV-" + lab, "segs": segs})
         ev, n = evidence_score(us)
-        hyps.append((ev, us, n))
-    hyps.sort(key=lambda h: h[0], reverse=True)
+        hyps.append({"ev": ev, "units": us, "cdef": bearing_of(R)})
     views = sum(1 for (a, _), ls in LISTING_BY.items() if a in fp["addresses"] for L in ls if set(L["codes"]) & {"VBRV", "VBESV"})
-    if views and hyps[0][0] - hyps[1][0] >= 3:
-        add(hyps[0][1], fp["id"], 1.0, "plan", "likely", f"Peter Cooper Village typical plan, turned to fit {views} river / Empire State view tag(s)")
+    # Which way round: C, D, E, F are on the lobby-entrance side (docs/pcv_entrances.md), and the
+    # listings' view tags confirm or overrule it.
+    ent = PCV_ENTRANCES.get(fp["id"], {})
+    clues = {k: ent.get(k) for k in ("footpath", "stuytown_point") if ent.get(k) is not None}
+
+    def at(bear):
+        return next(h for h in hyps if geo.angle_between(h["cdef"], bear) < 45)
+
+    by_views = max(hyps, key=lambda h: h["ev"]) if views and abs(hyps[0]["ev"] - hyps[1]["ev"]) >= 3 else None
+    agree = len(clues) == 2 and geo.angle_between(*clues.values()) < 45
+    if clues and (agree or len(clues) == 1):
+        h = at(next(iter(clues.values())))
+        src = "the footpath to its lobby doors and StuyTown's building point" if agree else (
+            "the footpath to its lobby doors" if "footpath" in clues else "StuyTown's building point (by its lobby doors)")
+        label = "sure" if agree or (by_views is h) else "likely"
+        if by_views is not None and by_views is not h:  # the views say the other way round: trust them
+            h, label, src = by_views, "likely", f"{views} river / Empire State view tag(s), against {src}"
+        add(h["units"], fp["id"], 1.0, "plan", label,
+            f"Peter Cooper Village typical plan; front entrance on the {geo.compass(h['cdef'])} side, from {src}, "
+            f"so C, D, E, F face {geo.compass(h['cdef'])}")
+    elif by_views is not None:
+        add(by_views["units"], fp["id"], 1.0, "plan", "likely",
+            f"Peter Cooper Village typical plan, turned to fit {views} river / Empire State view tag(s)")
+    elif clues:  # footpath and StuyTown's point say opposite sides: lean to the footpath, not certain
+        h = at(clues["footpath"])
+        other = next(x for x in hyps if x is not h)
+        why = (f"Peter Cooper Village typical plan; the footpath puts the front entrance on the "
+               f"{geo.compass(h['cdef'])} side but StuyTown's building point on the {geo.compass(other['cdef'])} side")
+        add(h["units"], fp["id"], 0.7, "plan", "either way", why)
+        add(other["units"], fp["id"], 0.3, "plan", "either way", why)
     else:
-        why = "Peter Cooper Village typical plan; which end the letters start from isn't known for this building yet"
-        add(hyps[0][1], fp["id"], 0.5, "plan", "either way", why)
-        add(hyps[1][1], fp["id"], 0.5, "plan", "either way", why)
+        why = "Peter Cooper Village typical plan; which side the entrance is on isn't known for this building yet"
+        add(hyps[0]["units"], fp["id"], 0.5, "plan", "either way", why)
+        add(hyps[1]["units"], fp["id"], 0.5, "plan", "either way", why)
 
 # ================================================================== slot model (designs with no plan)
 
