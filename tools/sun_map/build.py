@@ -791,7 +791,9 @@ def slot_evidence(addr, slots, k):
 
 
 gids = [k for k in GROUPS if not GROUPS[k].get("partial")]
-design_of = {}
+# A building whose entrance side is known stands on its own: buildings of the same shape can have the
+# entrance on opposite sides (10-6 and 11-17 Stuyvesant Oval), so pooling them would outvote it.
+design_of = {k: k for k in gids if any(a in ENTRANCE_SIDE for a in GROUPS[k]["addresses"])}
 for gid in gids:
     if gid in design_of:
         continue

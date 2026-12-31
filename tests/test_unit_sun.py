@@ -156,6 +156,16 @@ class RealSunMap(unittest.TestCase):
             self.assertNotIn("SSW", unit_sun.lookup("14 STUYVESANT OVAL", f"08-{line}")["faces"])
             self.assertIn("SSE", unit_sun.lookup("2 PETER COOPER ROAD", f"08-{line}")["faces"])
 
+    def test_oval_lines_are_on_their_entrance_side(self):
+        # docs/stuytown_entrances.md: A, B, G, H on the entrance side, C-F at the back (A, H, D, E are on the end wings)
+        for numbers, front, back in (("1 3", "SSE", "NNW"), ("2 4", "WSW", "ENE"), ("5 7 9", "NNE", "SSW"),
+                                     ("6 8 10", "NE", "SW"), ("11 15 17", "SW", "NE"), ("12 14 16", "SSW", "NNE"),
+                                     ("18 20", "NNW", "SSE")):
+            for number in numbers.split():
+                for line, side in (("A", front), ("H", front), ("D", back), ("E", back)):
+                    p = unit_sun.lookup(f"{number} STUYVESANT OVAL", f"06-{line}")["p_faces"]
+                    self.assertGreater(p.get(side, 0), 0.8, msg=f"{number} Stuyvesant Oval {line}: {p}")
+
     def test_scores_rank_sunny_corners_over_dark_flats(self):
         corner = unit_sun.lookup("330 FIRST AVENUE", "07-G")   # ESE + SSW
         dark = unit_sun.lookup("444 EAST 20TH STREET", "07-C")  # NNE only
