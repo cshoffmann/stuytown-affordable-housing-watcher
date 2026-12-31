@@ -6,8 +6,8 @@ interactive map is data/sun/sun_map.html).
     import unit_sun
     unit_sun.lookup(unit)                       # a unit from the listings API
     unit_sun.lookup("287 AVENUE C", "07-F")     # or an address and apartment
-    unit_sun.describe(unit)  # 'Sun 84/100, top 2% on floor 7, #1 of 8 here · faces ESE + SSW (sure) · mornings: strong ...'
-    unit_sun.short(unit)     # '84 top 2% · ESE+SSW' for a table cell
+    unit_sun.describe(unit)  # 'Sun 84/100, top 2% on floor 7, #1 of 8 here · faces ESE + SSW (sure) · south-facing · mornings: strong ...'
+    unit_sun.short(unit)     # '84 top 2% · ESE+SSW (south)' for a table cell
 
 Sun score, 0-100: how sunny the apartment is all year, all day, with
 mornings counting more: morning + 0.75 x afternoon + a bonus for having
@@ -25,6 +25,8 @@ floor, so faces the same way. How sure the direction is:
     likely      one direction has 80%+ of the odds
     either way  two answers are about as good (e.g. north side or south side)
     unknown     nothing to go on yet
+South-facing means a window looking SE, SSE, S, SSW or SW; p_south is the
+chance of one. It isn't the same as sunny: neighbours shade some of them.
 When it isn't sure, the score is the odds-weighted average, and the lookup
 also gives the worst and best case and the chance of real morning sun.
 Hours: plain hours of direct sun on the average day (21st of every month),
@@ -49,6 +51,7 @@ MARKET_FILE = "data/sun/market_seen.json"
 MARKET_URL = ("https://units.stuytown.com/api/units?Order=low-price&page=0&itemsOnPage=1000"
               "&PropertyName=Stuyvesant+Town_Peter+Cooper+Village")
 COMPLEXES = ("Stuyvesant Town", "Peter Cooper Village")
+SOUTH = {"SE", "SSE", "S", "SSW", "SW"}  # south-facing: a window within 56 degrees of due south
 COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
 
 
@@ -152,6 +155,7 @@ def lookup(unit_or_address, apartment=None, path: str = LINES_FILE) -> dict | No
             "top_floor_known": building.get("top_floor_known", False), "complex": building.get("complex"),
             "confidence": info["confidence"], "options": ranked,
             "faces": ranked[0]["faces"] if ranked else [],
+            "p_south": round(sum(o["p"] for o in ranked if SOUTH & set(o["faces"])), 2),
             "p_faces": info.get("p_faces", {}), "p_oval": info.get("p_oval", 0.0), "p_street": info.get("p_street", 0.0),
             "street": sorted({st for o in ranked for st in o["street"]}) if info.get("p_street", 0) >= 0.3 else [],
             # chance each street is outside one of its windows: {"First Ave": 0.5}
@@ -180,6 +184,10 @@ def _oval_text(p: float) -> str:
     return ""
 
 
+def _south_text(p: float) -> str:
+    return "south-facing" if p >= 0.8 else f"maybe south-facing ({p:.0%})" if p >= 0.2 else "not south-facing"
+
+
 def _faces_phrase(info) -> str:
     opts = info["options"]
     if opts[0]["p"] >= 0.8 or len(opts) == 1:
@@ -192,8 +200,8 @@ def _faces_phrase(info) -> str:
 
 def describe(unit_or_address, apartment=None, path: str = LINES_FILE) -> str:
     """One line for alerts and the summary, or '' if the sun map doesn't know the apartment:
-    'Sun 84/100, top 2% on floor 7, #1 of 8 here · faces ESE + SSW (sure) · mornings: strong
-    (4.3 h), afternoons 4.9 h, Dec 21 4 h'."""
+    'Sun 84/100, top 2% on floor 7, #1 of 8 here · faces ESE + SSW (sure) · south-facing ·
+    mornings: strong (4.3 h), afternoons 4.9 h, Dec 21 4 h'."""
     info = lookup(unit_or_address, apartment, path)
     if not info or not info["options"]:
         return ""
@@ -202,7 +210,7 @@ def describe(unit_or_address, apartment=None, path: str = LINES_FILE) -> str:
             f"#{info['rank_in_building']} of {info['lines_in_building']} here")
     if info["best_score"] - info["worst_score"] >= 15:
         head += f" (could be {info['worst_score']}-{info['best_score']})"
-    bits = [head, _faces_phrase(info)]
+    bits = [head, _faces_phrase(info), _south_text(info["p_south"])]
     oval = _oval_text(info["p_oval"])
     if oval:
         bits.append(oval)
@@ -217,7 +225,7 @@ def describe(unit_or_address, apartment=None, path: str = LINES_FILE) -> str:
 
 
 def short(unit_or_address, apartment=None, path: str = LINES_FILE) -> str:
-    """'84 top 2% · ESE+SSW Oval · 4.3/4.9 h' (score, rank on its floor, faces, morning/afternoon hours);
+    """'84 top 2% · ESE+SSW (south) Oval · 4.3/4.9 h' (score, rank on its floor, faces, morning/afternoon hours);
     '?' marks a direction that's a guess; '' if unknown."""
     info = lookup(unit_or_address, apartment, path)
     if not info or not info["options"]:
@@ -226,8 +234,9 @@ def short(unit_or_address, apartment=None, path: str = LINES_FILE) -> str:
     faces = "+".join(top["faces"]) or "?"
     if top["p"] < 0.8:
         faces = f"{faces}? ({top['p']:.0%})"
+    south = " (south)" if info["p_south"] >= 0.8 else " (maybe south)" if info["p_south"] >= 0.2 else ""
     oval = " Oval" if info["p_oval"] >= 0.8 else (" Oval?" if info["p_oval"] >= 0.3 else "")
-    return (f"{info['sun_score']} {info['rank_text']} · {faces}{oval} · "
+    return (f"{info['sun_score']} {info['rank_text']} · {faces}{south}{oval} · "
             f"{info['morning_h']:g}/{info['afternoon_h']:g} h")
 
 

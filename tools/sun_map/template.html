@@ -1,5 +1,5 @@
 <title>StuyTown Sun Map</title>
-<meta name="claude:search" content="An interactive map of Stuyvesant Town and Peter Cooper Village that shows which way each apartment line faces and how much direct sun it gets on each floor. Look up a unit by building and apartment number, see a sun score and rank, and compare lines floor by floor. A building sunlight and window-orientation map with a ranking table.">
+<meta name="claude:search" content="An interactive map of Stuyvesant Town and Peter Cooper Village that shows which compass direction each apartment line faces, marks the south-facing ones (southeast to southwest), and scores how much direct sun each gets on every floor. Look up a unit by building and apartment number, filter to south-facing, open a building to see its lettered floor, and compare lines. A window-orientation and sunlight map with ranking tables.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -34,6 +34,7 @@ h2{font-size:19px;font-weight:700}
 h3{font-size:15px;font-weight:700}
 p{margin:0;max-width:74ch}
 .lede{color:var(--muted)}
+.lede .so{color:var(--bg)}
 .mono,td.num,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .ctl{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -88,6 +89,31 @@ tr.click:hover td{background:var(--chip)}
 .street-tag{color:var(--bad);font-weight:600}
 .oval-tag{color:var(--good);font-weight:600}
 .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.so{display:inline-block;border-radius:4px;padding:0 6px;font-size:12px;font-weight:600;line-height:18px;white-space:nowrap;background:var(--fg);color:var(--bg);border:1px solid var(--fg)}
+.so.maybe{background:transparent;color:var(--fg);border-style:dashed}
+.dial{width:20px;height:20px;vertical-align:-5px;margin-right:4px}
+.seg-s{stroke:var(--fg);stroke-width:1.5;pointer-events:none}
+.keyline{display:inline-block;width:22px;height:0;border-top:2px solid var(--fg);vertical-align:middle;margin-right:4px}
+.plan{width:100%;max-width:420px;max-height:300px;display:block;margin:0 auto}
+.plan text{font-family:var(--f-display);font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#18202c}
+.plan .door,.plan .n{fill:var(--fg);font-family:var(--f-body);font-weight:600}
+.areas{display:flex;flex-direction:column;gap:4px}
+.areas details{border-top:1px solid var(--line);padding:4px 0}
+.areas summary{min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;list-style:none}
+.areas summary::-webkit-details-marker{display:none}
+.areas summary::before{content:"+";font-family:var(--f-mono);width:12px}
+.areas details[open] summary::before{content:"–"}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:8px;padding:4px 0 10px}
+.card{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.card:hover{border-color:var(--fg)}
+.lets{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.lets span{display:block;text-align:center;font-weight:600;font-size:13px;line-height:20px;border-bottom:5px solid var(--line);color:var(--muted);border-radius:3px 3px 0 0}
+.lets .y{background:var(--fg);color:var(--bg)}
+.lets .m{outline:1px dashed var(--fg);outline-offset:-1px;color:var(--fg)}
+.big3{display:flex;flex-wrap:wrap;gap:8px 28px}
+.big3 div{display:flex;flex-direction:column}
+.big3 b{font-family:var(--f-display);font-size:26px;line-height:1.15}
+a{color:var(--sel)}
 button{font:inherit;font-size:13px;color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
 summary{cursor:pointer}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
@@ -97,6 +123,8 @@ summary{cursor:pointer}
   <header style="display:flex;flex-direction:column;gap:6px">
     <h1>StuyTown Sun Map</h1>
     <p class="lede">Which way every apartment line in Stuyvesant Town and Peter Cooper Village faces, and how much direct sun it gets on each floor. An apartment number is floor + line: 07‑<b>F</b> is floor 7, line F, and every F in a building sits in the same spot. <span id="built"></span></p>
+    <p class="lede"><span class="so">South</span> marks a unit with a window facing southeast, south or southwest. South-facing isn't the same as sunny: some of them sit in a neighbour's shadow, so check the sun score too. <a href="sun_3d.html" id="link3d">See the shadows in 3D</a></p>
+    <div class="big3" id="counts"></div>
   </header>
 
   <section class="lookup" aria-labelledby="lkTitle">
@@ -120,6 +148,7 @@ summary{cursor:pointer}
         <option value="all">All-day sun</option>
         <option value="dec">Mid-winter day (Dec 21)</option>
       </select></div>
+    <label class="check"><input type="checkbox" id="southOnly"> <b>South-facing only (SE to SW)</b></label>
     <label class="check"><input type="checkbox" id="hideStreet" checked> Leave out windows onto a street</label>
   </div>
 
@@ -128,11 +157,18 @@ summary{cursor:pointer}
       <svg id="map" role="img" aria-label="Map of StuyTown and Peter Cooper Village buildings, walls coloured by sun"></svg>
       <div class="legend">
         <span>Sun:</span><span class="ramp" id="ramp"></span><span id="rampLabels" class="mono"></span>
-        <span>· dots are apartment spots; tap a building</span>
+        <span><span class="keyline"></span>south-facing wall</span>
+        <span>dots are apartments; tap a building</span>
       </div>
     </div>
     <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
+
+  <section class="panel">
+    <h2>South-facing lines, building by building</h2>
+    <p class="note"><span class="so">A</span> faces south · <span class="so maybe">A</span> might, the building's lettering isn't settled · plain letters don't. The bar under each letter is its sun on floor <span class="fl"></span>. Tap a building to open it above.</p>
+    <div class="areas" id="areas"></div>
+  </section>
 
   <section class="panel">
     <div class="toolbar" style="justify-content:space-between">
@@ -153,7 +189,7 @@ summary{cursor:pointer}
 
   <section class="panel">
     <h2>Units you've seen</h2>
-    <p class="note">Every unit the watcher has seen on the affordable-housing site, at its own floor, sunniest first. Tap a row to open its building.</p>
+    <p class="note">Every unit the watcher has seen on the affordable-housing site, at its own floor, sunniest first. <span id="seenNote"></span> Tap a row to open its building.</p>
     <div class="tbl"><table id="seen"></table></div>
     <details><summary class="lbl">Market-rate listings used as evidence (<span id="mktCount"></span>)</summary><div class="tbl"><table id="seenMkt"></table></div></details>
   </section>
@@ -162,9 +198,10 @@ summary{cursor:pointer}
     <h2>How this is worked out</h2>
     <ul>
       <li><b>Buildings:</b> outlines from OpenStreetMap (© OpenStreetMap contributors). StuyTown floors are Terrace, Main, then 1–11 or 1–12; Peter Cooper Village is Main then 1–14. Top floors come from the listings' “top floor” tag where there is one.</li>
+      <li><b>South-facing</b> means a window facing southeast, south-southeast, south, south-southwest or southwest: within 56° of due south. Stuy Town's streets are turned 29°, so its “south” walls face SSW. Walls facing ESE (morning sun) or WSW (late sun) count as east and west, but a corner apartment with an SSW window as well counts as south.</li>
       <li><b>Sun score (0–100), the number to compare by:</b> morning + 0.75 × afternoon + a bonus of half the smaller of the two (up to 1.5 h), so all-day sun ranks highest, mornings beat afternoons, and some of both beats a lot of one. It counts “full-sun hours”: sun straight into the window counts fully, sun skimming along the wall barely counts. October–March count 1.5× because the dark months are when light matters most, and the courtyard trees take sun off floors 1–5, more in summer. 100 = the sunniest apartments in the complex. <b>Rank</b> compares a line with every line on the same floor (top 5% = sunnier than 95% of them); “#1 of 8” is its place in its own building.</li>
-      <li><b>Hours:</b> AM h and PM h are plain hours of direct sun before and after noon on an average day (the 21st of every month), trees taken off. Dec 21 is the shortest day. NOAA sun positions every 10 minutes; a window is in sun when the sun is in front of it, over 2° up, and no building, its own wings included, is in the way.</li>
-      <li><b>Which apartment is where:</b> CBRE's 2006 sale brochure has lettered plans for 272–280 and 330 First Ave, 400–410 and 442–450 E 20th, 435–445 E 14th and the Peter Cooper Village typical floor. Buildings of the same design are matched by outline and turned the right way using listing sizes and view tags. For designs with no plan (the Oval ring, 521–525 E 14th, 522–526 E 20th, 605–625 E 14th, 622–628 E 20th, 315–325 Ave C, 310 First), the 8 apartments of a floor are placed round each entrance's core from the outline, two per wing and lettered clockwise as in every plan, and the listings (Oval / river / Empire State views, one- or two-sided layouts) decide where A starts. Those answers are odds, not facts.</li>
+      <li><b>Hours:</b> AM h and PM h are plain hours of direct sun before and after noon on an average day (the 21st of every month), trees taken off. Dec 21 is the shortest day. NOAA sun positions every 10 minutes; a window is in sun when the sun is in front of it, over 2° up, and nothing is in the way: its own wings, the rest of the complex, or the buildings across 14th St, First Ave, 23rd St and Avenue C (heights from OpenStreetMap).</li>
+      <li><b>Which apartment is where:</b> CBRE's 2006 sale brochure has lettered plans for 272–280 and 330 First Ave, 400–410 and 442–450 E 20th, 435–445 E 14th and the Peter Cooper Village typical floor. Buildings of the same design are matched by outline and turned the right way using listing sizes and view tags. In every building the letters run clockwise seen from above. <b>Peter Cooper Village:</b> C, D, E, F are on the main-entrance side and A, B, G, H at the back. <b>Round the Oval</b> it's the other way: A, B, G, H on the entrance side, C, D, E, F at the back. For the designs with no plan (521–525 E 14th, 522–526 E 20th, 605–625 E 14th, 622–628 E 20th, 315–325 Ave C, 310 First), the 8 apartments of a floor are placed round each core from the outline, and the listings (Oval, river and Empire State views, one- or two-sided layouts) decide where A starts. Those answers are odds, not facts.</li>
       <li><b>Confidence:</b> <span class="pill c-sure">sure</span> the building's own plan, a same-design building confirmed by several listings, or a line you confirmed. <span class="pill c-likely">likely</span> one direction has 80%+ of the odds. <span class="pill c-either">either way</span> two answers about equally likely (often north side or south side); the score is then the odds-weighted average and the range (e.g. 17–83) is worst to best case. <span class="pill c-unknown">unknown</span> nothing to go on.</li>
       <li><b>Getting sharper:</b> the watcher saves the market-rate listings every morning, and each rebuild (tools/sun_map/build.py) learns from them. One line you confirm at a viewing or with the leasing office (tools/sun_map/inputs/line_notes.json) fixes every letter in that building.</li>
     </ul>
@@ -189,9 +226,9 @@ const byFp = {}; Object.entries(ADDRS).forEach(([a, x]) => (byFp[x.building] ||=
 const segsByFp = {}; D.segments.forEach(s => (segsByFp[s.fp] ||= []).push(s));
 const bById = Object.fromEntries(D.buildings.map(b => [b.id, b]));
 $('built').textContent = 'Built ' + (D.built_utc || '').slice(0, 10) + '.';
-let state = {floor:7, metric:'score', hideStreet:true, sel:null};
+let state = {floor:7, metric:'score', hideStreet:true, southOnly:false, sel:null};
 try { Object.assign(state, JSON.parse(localStorage.getItem('sunmap3') || '{}'), {sel:null}); } catch(e) {}
-const save = () => { try { localStorage.setItem('sunmap3', JSON.stringify({floor:state.floor, metric:state.metric, hideStreet:state.hideStreet})); } catch(e) {} };
+const save = () => { try { localStorage.setItem('sunmap3', JSON.stringify({floor:state.floor, metric:state.metric, hideStreet:state.hideStreet, southOnly:state.southOnly})); } catch(e) {} };
 
 function val(f, metric){ if(!f) return null; const [m,a,d] = f; return metric==='score' ? f[4] : metric==='m' ? m : metric==='all' ? m+a : metric==='dec' ? d : m + a/2; }
 function maxOf(metric){ return metric==='score' ? 100 : metric==='m' ? 4.5 : metric==='all' ? 10 : metric==='dec' ? 8 : 6.5; }
@@ -200,6 +237,18 @@ function color(v, metric){ if (v==null) return css('--line'); const t = Math.max
 const fmt = v => v==null ? '–' : (Math.round(v*10)/10).toFixed(1);
 const facesText = f => f.slice().sort((a,b)=>COMPASS.indexOf(a)-COMPASS.indexOf(b)).join(' + ') || '?';
 const pct = p => Math.round(p*100) + '%';
+// south-facing: SE, SSE, S, SSW or SW
+const SOUTH = new Set(["SE","SSE","S","SSW","SW"]);
+const WORDS = {N:"north",NNE:"north-northeast",NE:"northeast",ENE:"east-northeast",E:"east",ESE:"east-southeast",SE:"southeast",SSE:"south-southeast",S:"south",SSW:"south-southwest",SW:"southwest",WSW:"west-southwest",W:"west",WNW:"west-northwest",NW:"northwest",NNW:"north-northwest"};
+const southOf = L => L.p_south >= 0.8 ? 'y' : L.p_south >= 0.2 ? 'm' : 'n';
+const southTag = L => ({y:'<span class="so">South</span>', m:`<span class="so maybe">South? ${pct(L.p_south)}</span>`, n:''})[southOf(L)];
+// a small north-up compass with the directions the windows face filled in
+function dial(p){
+  const wedge = (name, op) => { const c = COMPASS.indexOf(name) * 22.5, at = a => { const r = a*Math.PI/180; return `${(10+9*Math.sin(r)).toFixed(1)},${(10-9*Math.cos(r)).toFixed(1)}`; };
+    return `<path d="M10,10 L${at(c-24)} A9,9 0 0 1 ${at(c+24)} Z" fill="var(--fg)" fill-opacity="${op}"/>`; };
+  return `<svg class="dial" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="var(--muted)" stroke-width="1"/>${Object.entries(p).filter(e=>e[1]>=.1).map(([f,w])=>wedge(f, w >= .8 ? 1 : .35)).join('')}</svg>`;
+}
+const facesFull = x => `${dial(x.L.p_faces)}${facesCell(x)}`;
 
 // one line at one floor: expected sun, and the possible sides with their odds
 function lineAt(addr, letter, floor){
@@ -252,12 +301,13 @@ function showLookup(){
   const mWord = x.exp[0] >= 3.5 ? 'strong' : x.exp[0] >= 1.5 ? 'some' : x.exp[0] >= 0.5 ? 'little' : 'none';
   out.innerHTML = `<div class="result"><div class="toolbar"><span class="big">${short(addr)} · ${String(apt.floor<1?(apt.floor<0?'0T':'0M'):String(apt.floor).padStart(2,'0'))}-${apt.line}</span>${pill(x.L.confidence)}</div>
     <div class="toolbar"><span class="big mono">Sun ${x.score}/100</span><span><b>${rankText(x.pct)}</b> of all lines on floor ${x.f} · #${x.rank} of ${x.of} in this building</span>${x.best - x.worst >= 15 ? `<span class="muted">could be ${x.worst}–${x.best}, depending on which side it is</span>` : ''}</div>
-    <div>Windows face <b>${facesCell(x)}</b> ${ovalCell(x.L)} ${streetCell(x)}</div>
+    <div>${dial(x.L.p_faces)}Windows face <b>${facesCell(x)}</b>${x.options[0].p >= .8 ? ` <span class="muted">(${x.options[0].faces.map(f=>WORDS[f]).join(' and ')})</span>` : ''} ${southTag(x.L) || '<span class="muted">not south-facing</span>'} ${ovalCell(x.L)} ${streetCell(x)}</div>
     <div>Mornings: <b>${mWord}</b>${x.goodAm > 0.1 && x.goodAm < 0.9 ? ` · ${pct(x.goodAm)} chance of 3+ hours of morning sun` : ''}</div>
     <div class="mono">~${fmt(x.exp[0])} h morning + ${fmt(x.exp[1])} h afternoon sun on an average day · Dec 21: ${fmt(x.exp[2])} h (${fmt(x.exp[3])} h before noon)</div>
     ${x.options.length > 1 ? `<div class="opts">${x.options.filter(o=>o.p>=0.05).map(o => `<div class="opt"><span class="lbl">${pct(o.p)} chance</span><b>${facesText(o.faces)}</b>${o.oval?' <span class="oval-tag">Oval</span>':''}<span class="mono note">score ${Math.round(o.sun[4])} · ${fmt(o.sun[0])} h am · ${fmt(o.sun[1])} h pm · Dec ${fmt(o.sun[2])} h</span></div>`).join('')}</div>` : ''}
+    <div><a href="sun_3d.html#${(addr + ' ' + (apt.floor<1?'0M':String(apt.floor).padStart(2,'0')) + apt.line).replace(/ /g,'-')}" class="to3d">See it in 3D, with the shadows</a></div>
     <div class="note">${x.L.source}. Building top floor: ${x.B.top_floor}${x.B.top_floor_known?'':' (estimated)'}${notes.length?'. '+notes.join('; '):''}.</div></div>`;
-  state.floor = Math.min(14, fl); $('floor').value = state.floor; select(x.B.building, false); paint();
+  state.floor = Math.min(14, fl); $('floor').value = state.floor; select(x.B.building, false); paint(); renderAreas();
 }
 $('lk').addEventListener('submit', e => { e.preventDefault(); showLookup(); });
 
@@ -293,6 +343,9 @@ const segEls = D.segments.map(s => {
   const a = toS([s.xy[0],s.xy[1]]), c = toS([s.xy[2],s.xy[3]]); const r = s.facing*Math.PI/180, out = toS([Math.sin(r)*2.2, Math.cos(r)*2.2]);
   return el('line',{x1:a[0]+out[0],y1:a[1]+out[1],x2:c[0]+out[0],y2:c[1]+out[1],class:'seg','stroke-width':'3.2'}, gSeg);
 });
+const southEls = D.segments.map((s,i) => { if (!SOUTH.has(s.compass)) return null;
+  const a = toS([s.xy[0],s.xy[1]]), c = toS([s.xy[2],s.xy[3]]), r = s.facing*Math.PI/180, out = toS([Math.sin(r)*5.4, Math.cos(r)*5.4]);
+  return el('line',{x1:a[0]+out[0],y1:a[1]+out[1],x2:c[0]+out[0],y2:c[1]+out[1],class:'seg-s'}, gSeg); });
 const dotEls = [];
 Object.entries(ADDRS).forEach(([addr, B]) => B.spots.forEach((sp, i) => {
   const p = toS(sp.xy); const d = el('circle',{cx:p[0],cy:p[1],r:'2.2',class:'udot'}, gDot);
@@ -300,13 +353,14 @@ Object.entries(ADDRS).forEach(([addr, B]) => B.spots.forEach((sp, i) => {
 }));
 function paint(){
   const f = state.floor, m = state.metric;
-  D.segments.forEach((s,i) => { const fv = s.f[Math.min(f, s.f.length)-1]; const hide = state.hideStreet && s.street;
+  D.segments.forEach((s,i) => { const fv = s.f[Math.min(f, s.f.length)-1]; const hide = (state.hideStreet && s.street) || (state.southOnly && !SOUTH.has(s.compass));
+    if (southEls[i]) southEls[i].style.opacity = hide ? '.45' : '';
     segEls[i].setAttribute('stroke', hide ? css('--bldg-edge') : color(val(fv,m), m)); segEls[i].setAttribute('stroke-opacity', hide ? '.35' : '1'); });
-  dotEls.forEach(([d, sp, B]) => { const hide = (state.hideStreet && sp.street.length) || f > B.top_floor;
+  dotEls.forEach(([d, sp, B]) => { const hide = (state.hideStreet && sp.street.length) || f > B.top_floor || (state.southOnly && !sp.faces.some(x => SOUTH.has(x)));
     d.style.display = hide ? 'none' : ''; d.setAttribute('fill', color(val(sp.sun[Math.min(f, B.top_floor)-1], m), m)); });
   $('ramp').innerHTML = [0,1,2,3,4].map(i=>`<span style="background:var(--s${i})"></span>`).join('');
   $('rampLabels').textContent = m === 'score' ? '0 → 100 sun score' : `0 → ${maxOf(m)}+ h a day` + (m==='mf' ? ' (score)' : '');
-  $('floorOut').textContent = f;
+  $('floorOut').textContent = f; document.querySelectorAll('.fl').forEach(e => e.textContent = f);
 }
 
 // ---------------- building panel
@@ -314,18 +368,40 @@ function select(fpId, scroll=true){
   state.sel = fpId; Object.values(bEls).forEach(e=>e.classList.remove('sel')); bEls[fpId]?.classList.add('sel');
   renderPanel(); if (scroll && window.innerWidth < 900) $('panel').scrollIntoView({behavior:'smooth', block:'start'});
 }
+// dark or light lettering, whichever reads better on this colour
+const inkOn = hex => { const [r,g,b] = [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)); return r*.3 + g*.59 + b*.11 > 115 ? '#18202c' : '#ffffff'; };
+const isSouth = L => southOf(L) !== 'n';
+function plan(b, addrs, f){
+  const pts = b.ring.map(toS), xs = pts.map(p=>p[0]), ys = pts.map(p=>p[1]);
+  const x0 = Math.min(...xs)-16, y0 = Math.min(...ys)-16, w = Math.max(...xs)-x0+16, h = Math.max(...ys)-y0+16;
+  const k = Math.max(w/420, h/300), R = Math.min(4.6, 11*k);   // letter discs: about 11px, less where they'd touch
+  let out = `<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="var(--bldg)" stroke="var(--bldg-edge)" stroke-width="${.8*k}"/>`;
+  (segsByFp[b.id]||[]).forEach(s => { const a = toS([s.xy[0],s.xy[1]]), c = toS([s.xy[2],s.xy[3]]), r = s.facing*Math.PI/180;
+    const line = (d, stroke, sw) => { const o = toS([Math.sin(r)*d, Math.cos(r)*d]); return `<line x1="${a[0]+o[0]}" y1="${a[1]+o[1]}" x2="${c[0]+o[0]}" y2="${c[1]+o[1]}" stroke="${stroke}" stroke-width="${sw}"/>`; };
+    out += line(1.4, color(val(s.f[Math.min(f, s.f.length)-1], state.metric), state.metric), 2.4) + (SOUTH.has(s.compass) ? line(3.8, 'var(--fg)', 1) : ''); });
+  addrs.forEach(addr => { const B = ADDRS[addr], at = B.spots.map(() => []);
+    Object.entries(B.lines).forEach(([letter, L]) => L.spots.forEach(([i, p]) => { if (p >= .3) at[i].push(letter); }));
+    B.spots.forEach((sp, i) => { if (!at[i].length) return; const [x, y] = toS(sp.xy), south = sp.faces.some(q => SOUTH.has(q)), t = at[i].join('/');
+      out += `<circle cx="${x}" cy="${y}" r="${R}" fill="${color(val(sp.sun[Math.min(f, B.top_floor)-1], state.metric), state.metric)}" stroke="var(--fg)" stroke-width="${south ? R*.28 : 0}"/><text x="${x}" y="${y}" font-size="${R*(t.length > 1 ? .85 : 1.35)}" style="fill:${inkOn(color(val(sp.sun[Math.min(f, B.top_floor)-1], state.metric), state.metric))}">${t}</text>`; });
+    const e = D.entrances[addr];
+    if (e != null) { const m = B.spots.reduce((q,sp)=>[q[0]+sp.xy[0]/B.spots.length, q[1]+sp.xy[1]/B.spots.length],[0,0]), r = e*Math.PI/180, d = [Math.sin(r), Math.cos(r)];
+      const far = Math.max(...b.ring.map(p => (p[0]-m[0])*d[0] + (p[1]-m[1])*d[1])), near = toS([m[0]+d[0]*(far+8), m[1]+d[1]*(far+8)]), u = toS(d);
+      out += `<text class="door" x="${near[0]}" y="${near[1]+u[1]*6*k}" font-size="${12*k}" style="text-anchor:${u[0] > .3 ? 'start' : u[0] < -.3 ? 'end' : 'middle'}">Entrance</text>`; } });
+  out += `<g transform="translate(${x0+12*k} ${y0+18*k}) rotate(${-D.grid_bearing}) scale(${k})"><path d="M0,-9 L4,5 L0,2 L-4,5 Z" fill="var(--fg)"/></g><text class="n" x="${x0+25*k}" y="${y0+17*k}" font-size="${12*k}">N</text>`;
+  return `<svg class="plan" viewBox="${x0} ${y0} ${w} ${h}" role="img" aria-label="Where each lettered apartment sits on a floor">${out}</svg>`;
+}
 function renderPanel(){
   const p = $('panel'); const b = bById[state.sel];
   if (!b){ p.innerHTML = `<h2>Pick a building</h2><p class="muted">Tap any building. Walls are coloured by how much direct sun a window on floor ${state.floor} gets on an average day; dots are apartment spots.</p><p class="note">In Stuy Town the sunny walls face SSW (downtown) or ESE (toward Avenue C, the morning side).</p>`; return; }
   const f = state.floor, m = state.metric;
   const addrs = (byFp[b.id]||[]).slice().sort((x,y)=>short(x).localeCompare(short(y),undefined,{numeric:true}));
-  let html = `<div><div class="lbl">${b.complex === 'Stuy Town' ? 'Stuyvesant Town' : 'Peter Cooper Village'}</div><h2>${addrs.map(short).join(', ') || b.addresses.map(short).join(', ')}</h2></div><p class="note">Floor ${f}. Hours are an average day; Dec 21 is the shortest. The strip shows floors 1 to the top.</p>`;
+  let html = `<div><div class="lbl">${b.complex === 'Stuy Town' ? 'Stuyvesant Town' : 'Peter Cooper Village'}</div><h2>${addrs.map(short).join(', ') || b.addresses.map(short).join(', ')}</h2></div><p class="note">Floor ${f}. Hours are an average day; Dec 21 is the shortest. The strip shows floors 1 to the top.</p>` + plan(b, addrs, f) + `<p class="note">Circled letters have a south-facing window; the outer line runs along south-facing walls. Two letters in one spot means the lettering isn't settled.</p>`;
   addrs.forEach(addr => {
     const B = ADDRS[addr];
-    const rows = Object.keys(B.lines).sort().map(letter => ({letter, x: lineAt(addr, letter, f)})).sort((a,b2) => val(b2.x.exp, m) - val(a.x.exp, m));
+    const rows = Object.keys(B.lines).sort().filter(k => !state.southOnly || isSouth(B.lines[k])).map(letter => ({letter, x: lineAt(addr, letter, f)})).sort((a,b2) => val(b2.x.exp, m) - val(a.x.exp, m));
     html += `<div><h3 class="addr">${short(addr)} <span class="note">top floor ${B.top_floor}${B.top_floor_known?'':' (est.)'}</span></h3><div class="tbl"><table><thead><tr><th>Line</th><th class="num">Score</th><th>Rank</th><th>Windows face</th><th></th><th class="num">AM h</th><th class="num">PM h</th><th class="num">Dec 21</th><th>Floors</th><th></th></tr></thead><tbody>` +
       rows.map(({letter, x}) => { const strip = Array.from({length: B.top_floor}, (_, i) => { const y = lineAt(addr, letter, i+1); return `<i style="background:${color(val(y.exp,m),m)}" class="${i+1===f?'cur':''}" title="floor ${i+1}: ${fmt(val(y.exp,m))}"></i>`; }).join('');
-        return `<tr><td><b>${letter}</b></td><td class="num"><b>${x.score}</b>${x.best - x.worst >= 15 ? ` <span class="muted">${x.worst}–${x.best}</span>` : ''}</td><td>${rankText(x.pct)}</td><td>${facesCell(x)}</td><td>${ovalCell(x.L)} ${streetCell(x)}</td><td class="num">${fmt(x.exp[0])}</td><td class="num">${fmt(x.exp[1])}</td><td class="num">${fmt(x.exp[2])}</td><td><span class="strip">${strip}</span></td><td>${pill(x.L.confidence)}</td></tr>`; }).join('') +
+        return `<tr><td><b>${letter}</b></td><td class="num"><b>${x.score}</b>${x.best - x.worst >= 15 ? ` <span class="muted">${x.worst}–${x.best}</span>` : ''}</td><td>${rankText(x.pct)}</td><td>${facesFull(x)}</td><td>${southTag(x.L)} ${ovalCell(x.L)} ${streetCell(x)}</td><td class="num">${fmt(x.exp[0])}</td><td class="num">${fmt(x.exp[1])}</td><td class="num">${fmt(x.exp[2])}</td><td><span class="strip">${strip}</span></td><td>${pill(x.L.confidence)}</td></tr>`; }).join('') +
       `</tbody></table></div><p class="note">${B.lines[Object.keys(B.lines)[0]].source}.</p></div>`;
   });
   const segs = segsByFp[b.id] || []; const agg = {};
@@ -344,34 +420,57 @@ function renderPicks(){
   const rows = [];
   Object.entries(ADDRS).forEach(([addr, B]) => Object.entries(B.lines).forEach(([letter, L]) => {
     if (state.hideStreet && L.p_street >= 0.5) return;
+    if (state.southOnly && !isSouth(L)) return;
     if (sure && !(L.confidence === 'sure' || L.confidence === 'likely')) return;
     const hi = Math.min(hiIn, $('belowTop').checked ? B.top_floor - 1 : B.top_floor); if (hi < lo) return;
     const r = scoreLine(addr, letter, lo, hi); if (r) rows.push({addr, letter, L, r, lo, hi, x: lineAt(addr, letter, Math.round((lo+hi)/2))});
   }));
   const worst = $('worstCase').checked && state.metric === 'score';
   rows.sort((a,b) => worst ? (b.r.worst - a.r.worst) || (b.r.s - a.r.s) : b.r.s - a.r.s);
-  $('picksNote').textContent = `Top 40 of ${rows.length} lines, averaged over floors ${lo}–${hiIn}${$('belowTop').checked ? ' (below each top floor)' : ''}${state.hideStreet ? ', leaving out lines likely onto a street' : ''}. ${worst ? ' Ranked by worst case: the score if an uncertain line turns out to be its darker side.' : ' Uncertain lines count each possible side by its odds; the range shows worst to best case.'}`;
+  $('picksNote').textContent = `Top 40 of ${rows.length} lines, averaged over floors ${lo}–${hiIn}${$('belowTop').checked ? ' (below each top floor)' : ''}${state.hideStreet ? ', leaving out lines likely onto a street' : ''}${state.southOnly ? ', south-facing only' : ''}. ${worst ? ' Ranked by worst case: the score if an uncertain line turns out to be its darker side.' : ' Uncertain lines count each possible side by its odds; the range shows worst to best case.'}`;
   $('picks').innerHTML = `<thead><tr><th>#</th><th>Line</th><th class="num">Score</th><th>Rank</th><th>Windows face</th><th></th><th class="num">AM h</th><th class="num">PM h</th><th class="num">Dec 21</th><th></th></tr></thead><tbody>` +
-    rows.slice(0, 40).map((o,i) => `<tr class="click" data-fp="${ADDRS[o.addr].building}" tabindex="0"><td class="num muted">${i+1}</td><td><span class="addr">${short(o.addr)}</span> · <b>${o.letter}</b></td><td class="num"><b>${Math.round(state.metric === 'score' ? o.r.s : o.x.score)}</b>${o.r.best - o.r.worst >= 15 ? ` <span class="muted">${Math.round(o.r.worst)}–${Math.round(o.r.best)}</span>` : ''}</td><td>${rankText(Math.round(o.r.pct))}</td><td>${facesCell(o.x)}</td><td>${ovalCell(o.L)}</td><td class="num">${fmt(o.r.m)}</td><td class="num">${fmt(o.r.a)}</td><td class="num">${fmt(o.r.d)}</td><td>${pill(o.L.confidence)}</td></tr>`).join('') + `</tbody>`;
+    rows.slice(0, 40).map((o,i) => `<tr class="click" data-fp="${ADDRS[o.addr].building}" tabindex="0"><td class="num muted">${i+1}</td><td><span class="addr">${short(o.addr)}</span> · <b>${o.letter}</b></td><td class="num"><b>${Math.round(state.metric === 'score' ? o.r.s : o.x.score)}</b>${o.r.best - o.r.worst >= 15 ? ` <span class="muted">${Math.round(o.r.worst)}–${Math.round(o.r.best)}</span>` : ''}</td><td>${rankText(Math.round(o.r.pct))}</td><td>${facesFull(o.x)}</td><td>${southTag(o.L)} ${ovalCell(o.L)}</td><td class="num">${fmt(o.r.m)}</td><td class="num">${fmt(o.r.a)}</td><td class="num">${fmt(o.r.d)}</td><td>${pill(o.L.confidence)}</td></tr>`).join('') + `</tbody>`;
   wire($('picks'));
 }
 function wire(tbl){ tbl.querySelectorAll('tr.click').forEach(tr => { if (!tr.dataset.fp) return; const go = () => { select(tr.dataset.fp); $('map').scrollIntoView({behavior:'smooth'}); }; tr.addEventListener('click', go); tr.addEventListener('keydown', e => { if (e.key==='Enter') go(); }); }); }
 
 // ---------------- seen
 function seenTable(list){
-  const rows = list.map(L => { const x = lineAt(L.address, L.line, L.floor > 0 ? L.floor : 1); return {L, x, s: x ? val(x.exp, state.metric) : -1}; }).sort((a,b)=>b.s-a.s);
+  const rows = list.map(L => { const x = lineAt(L.address, L.line, L.floor > 0 ? L.floor : 1); return {L, x, s: x ? val(x.exp, state.metric) : -1}; }).filter(r => !state.southOnly || (r.x && isSouth(r.x.L))).sort((a,b)=>b.s-a.s);
   return `<thead><tr><th>Apartment</th><th class="num">Beds</th><th class="num">Rent</th><th class="num">Score</th><th>Rank</th><th>Windows face</th><th></th><th class="num">AM h</th><th class="num">PM h</th><th class="num">Dec 21</th><th></th></tr></thead><tbody>` +
-    rows.map(({L, x}) => `<tr class="click" data-fp="${x ? x.B.building : ''}" tabindex="0"><td><span class="addr">${short(L.address)}</span> <span class="mono">${L.apt}</span></td><td class="num">${L.beds ?? '–'}</td><td class="num">${L.rent ? '$' + Math.round(L.rent).toLocaleString() : '–'}</td><td class="num"><b>${x ? x.score : '–'}</b></td><td>${x ? rankText(x.pct) : ''}</td><td>${x ? facesCell(x) : '<span class="muted">–</span>'}</td><td>${x ? ovalCell(x.L) + ' ' + streetCell(x) : ''}${L.codes.includes('VBOV') ? ' <span class="note">(listed: Oval views)</span>' : ''}</td><td class="num">${x ? fmt(x.exp[0]) : '–'}</td><td class="num">${x ? fmt(x.exp[1]) : '–'}</td><td class="num">${x ? fmt(x.exp[2]) : '–'}</td><td>${x ? pill(x.L.confidence) : ''}</td></tr>`).join('') + `</tbody>`;
+    rows.map(({L, x}) => `<tr class="click" data-fp="${x ? x.B.building : ''}" tabindex="0"><td><span class="addr">${short(L.address)}</span> <span class="mono">${L.apt}</span></td><td class="num">${L.beds ?? '–'}</td><td class="num">${L.rent ? '$' + Math.round(L.rent).toLocaleString() : '–'}</td><td class="num"><b>${x ? x.score : '–'}</b></td><td>${x ? rankText(x.pct) : ''}</td><td>${x ? facesFull(x) : '<span class="muted">–</span>'}</td><td>${x ? southTag(x.L) + ' ' + ovalCell(x.L) + ' ' + streetCell(x) : ''}${L.codes.includes('VBOV') ? ' <span class="note">(listed: Oval views)</span>' : ''}</td><td class="num">${x ? fmt(x.exp[0]) : '–'}</td><td class="num">${x ? fmt(x.exp[1]) : '–'}</td><td class="num">${x ? fmt(x.exp[2]) : '–'}</td><td>${x ? pill(x.L.confidence) : ''}</td></tr>`).join('') + `</tbody>`;
 }
 function renderSeen(){
   const aff = D.listings.filter(L => L.source === 'affordable'), mkt = D.listings.filter(L => L.source !== 'affordable');
+  const so = aff.map(L => (ADDRS[L.address]||{lines:{}}).lines[L.line]).filter(Boolean), n = k => so.filter(L => southOf(L) === k).length;
+  $('seenNote').textContent = `${n('y')} of ${aff.length} face south${n('m') ? `, and ${n('m')} more might` : ''}.`;
   $('seen').innerHTML = seenTable(aff); $('seenMkt').innerHTML = seenTable(mkt); $('mktCount').textContent = mkt.length;
   wire($('seen')); wire($('seenMkt'));
 }
 
-function all(){ paint(); renderPanel(); renderPicks(); renderSeen(); save(); }
-$('floor').value = state.floor; $('metric').value = state.metric; $('hideStreet').checked = state.hideStreet;
-$('floor').addEventListener('input', e => { state.floor = +e.target.value; paint(); renderPanel(); save(); });
+// ---------------- south-facing lines by building
+const AREAS = [["Stuyvesant Oval", a => /OVAL$/.test(a)], ["Peter Cooper Village", (a, B) => B.complex !== 'Stuy Town'], ["East 14th Street", a => /14TH/.test(a)], ["East 20th Street", a => /20TH/.test(a)], ["First Avenue", a => /FIRST AVENUE$/.test(a)], ["Avenue C", a => /AVENUE C$/.test(a)], ["Other", () => true]];
+const openAreas = new Set(["Stuyvesant Oval"]);
+function renderAreas(){
+  const left = new Set(Object.keys(ADDRS));
+  $('areas').innerHTML = AREAS.map(([name, test]) => {
+    const list = [...left].filter(a => test(a, ADDRS[a])).sort((x,y)=>short(x).localeCompare(short(y),undefined,{numeric:true})); list.forEach(a => left.delete(a));
+    if (!list.length) return '';
+    const lines = list.flatMap(a => Object.values(ADDRS[a].lines)), n = k => lines.filter(L => southOf(L) === k).length;
+    return `<details data-area="${name}" ${openAreas.has(name) ? 'open' : ''}><summary><h3>${name}</h3><span class="muted">${n('y')} of ${lines.length} lines face south${n('m') ? `, ${n('m')} might` : ''}</span></summary><div class="cards">` + list.map(a => { const B = ADDRS[a];
+      return `<button class="card" data-fp="${B.building}"><span class="addr">${short(a)}</span><span class="lets">` + Object.keys(B.lines).sort().map(k => { const x = lineAt(a, k, state.floor), t = southOf(x.L);
+        return `<span class="${t}" style="border-bottom-color:${color(val(x.exp, state.metric), state.metric)}" title="Line ${k}: ${Object.entries(x.L.p_faces).map(([f,p]) => f + (p < .8 ? ' ' + pct(p) : '')).join(', ')}; score ${x.score}">${k}</span>`; }).join('') + `</span></button>`; }).join('') + `</div></details>`; }).join('');
+}
+$('areas').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) { select(c.dataset.fp); $('map').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); } });
+$('areas').addEventListener('toggle', e => { const n = e.target.dataset?.area; if (n) openAreas[e.target.open ? 'add' : 'delete'](n); }, true);
+{ const every = Object.values(ADDRS).flatMap(B => Object.values(B.lines)), n = k => every.filter(L => southOf(L) === k).length;
+  const strong = Object.values(ADDRS).flatMap(B => Object.values(B.lines).filter(L => southOf(L) === 'y' && L.score[Math.min(7, B.top_floor)-1] >= 40)).length;
+  $('counts').innerHTML = [[n('y'), `of ${every.length} lines face south`], [strong, 'of those score 40+ on floor 7'], [n('m'), 'might face south']].map(([a,b]) => `<div><b>${a}</b><span class="muted">${b}</span></div>`).join(''); }
+
+function all(){ paint(); renderPanel(); renderAreas(); renderPicks(); renderSeen(); save(); }
+$('floor').value = state.floor; $('metric').value = state.metric; $('hideStreet').checked = state.hideStreet; $('southOnly').checked = state.southOnly;
+$('floor').addEventListener('input', e => { state.floor = +e.target.value; paint(); renderPanel(); renderAreas(); save(); });
+$('southOnly').addEventListener('change', e => { state.southOnly = e.target.checked; all(); });
 $('metric').addEventListener('change', e => { state.metric = e.target.value; all(); });
 $('hideStreet').addEventListener('change', e => { state.hideStreet = e.target.checked; all(); });
 ['fmin','fmax','belowTop','sureOnly','worstCase'].forEach(id => $(id).addEventListener('change', renderPicks));

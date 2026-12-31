@@ -7,6 +7,7 @@ line faces, and how much direct sun it gets on each floor.
 
 Reads (all in the repo):
     tools/sun_map/inputs/osm_buildings.json   building outlines and walls (OpenStreetMap)
+    tools/sun_map/inputs/osm_surroundings.json what stands around the complex, with heights (surroundings.py)
     tools/sun_map/inputs/cbre_plans.json      lettered floor plans (CBRE 2006 offering memorandum)
     tools/sun_map/inputs/pcv_entrances.json   which side each Peter Cooper Village lobby door is on
     tools/sun_map/inputs/market_listings.json market-rate listings seen (view tags, layouts, sizes)
@@ -15,6 +16,7 @@ Writes:
     data/sun/unit_lines.json   the lookup unit_sun.py reads: per address, the apartment
                                spots (windows, sun by floor) and which spot each line is
     data/sun/sun_map.html      the interactive map (self-contained page)
+    data/sun/sun_3d.html       the same buildings in 3D, with the sun and shadows at any hour
     data/sun/units_by_floor.csv  every line x floor, for a spreadsheet
 
 How a line gets its direction, best first:
@@ -29,7 +31,7 @@ How a line gets its direction, best first:
      (ENE), one of two neighbouring apartments".
 Sun: NOAA sun positions every 10 minutes on the 21st of each month; a window
 is in sun when the sun is in front of it, over 2 degrees up, and no building
-(its own wings included) is in the way. Floors 1-5 lose some sun to the
+(its own wings and the blocks across the street included) is in the way. Floors 1-5 lose some sun to the
 courtyard trees (more in leaf, May-October).
 
 Sun score (0-100), the number to compare apartments by:
@@ -56,9 +58,8 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import geo  # noqa: E402  (plain math: positions, sun, compass)
 import numpy as np  # noqa: E402
-from shapely import affinity  # noqa: E402
-from shapely.geometry import LineString, Point, Polygon  # noqa: E402
-from shapely.prepared import prep  # noqa: E402
+import shapely  # noqa: E402
+from shapely.geometry import Point, Polygon  # noqa: E402
 
 INPUTS = os.path.join(HERE, "inputs")
 OUT = os.path.join(REPO, "data", "sun")
@@ -84,8 +85,8 @@ for fp in FPS:
 for fp in FPS:
     fp["poly"] = Polygon([geo.to_xy(a, b) for a, b in fp["outline"]]).buffer(0)
     fp["height"] = fp["floors"] * FLOOR_H[fp["complex"]] + 1.0
-    fp["prep"] = prep(fp["poly"])
 FP_BY_ID = {f["id"]: f for f in FPS}
+AROUND = json.load(open(os.path.join(INPUTS, "osm_surroundings.json")))
 
 
 def unit_vec(bearing):
@@ -138,22 +139,36 @@ DEC = DAYS.index(date(2026, 12, 21))
 STEP_H = STEP / 60
 
 
-def ray_hits(seg, az):
+# Everything that can cast a shadow: our buildings, and the ones around them
+_blockers = [(f["poly"], f["height"]) for f in FPS] + [
+    (Polygon(r).buffer(0), h) for h, r in AROUND["buildings"] + AROUND["chimneys"]]
+BLOCK_POLY = np.array([b[0] for b in _blockers], dtype=object)
+BLOCK_H = np.array([b[1] for b in _blockers])
+RAY_M = 600  # the sun counts from 2 degrees up, where a 45 m block reaches 1.3 km; past 600 m that's minutes a day
+
+
+BLOCK_TREE = shapely.STRtree(BLOCK_POLY)
+
+
+def add_profile(seg):
+    """What stands in front of a wall: seg["front"], the 3-degree directions it looks in, and
+    seg["hits"], a (direction, distance, height) array of every building in those directions."""
+    front = np.array([b for b in range(int(360 / AZ_BIN)) if geo.angle_between(b * AZ_BIN, seg["facing"]) < 80])
     start = seg["mid"] + unit_vec(seg["facing"]) * 0.4
-    ray = LineString([tuple(start), tuple(start + unit_vec(az) * 300)])
-    hits = []
-    for fp in FPS:
-        if fp["prep"].intersects(ray):
-            inter = fp["poly"].intersection(ray)
-            if not inter.is_empty:
-                hits.append((max(Point(tuple(start)).distance(inter), 0.3), fp["height"]))
-    return hits
+    here, rays = shapely.points(start), shapely.linestrings([[start, start + unit_vec(b * AZ_BIN) * RAY_M] for b in front])
+    near = BLOCK_TREE.query(here, predicate="dwithin", distance=RAY_M)
+    # only what rises over 2 degrees seen from floor 1, the lowest the sun counts
+    near = near[BLOCK_H[near] - 5 > shapely.distance(here, BLOCK_POLY[near]) * math.tan(math.radians(2))]
+    ray, k = np.nonzero(shapely.intersects(rays[:, None], BLOCK_POLY[near][None, :]))
+    block = near[k]
+    dist = shapely.distance(here, shapely.intersection(rays[ray], BLOCK_POLY[block]))
+    seg["front"], seg["hits"] = front, (front[ray], np.maximum(dist, 0.3), BLOCK_H[block])
 
 
+shapely.prepare(BLOCK_POLY)
 log("shading ...")
 for s in SEGS:
-    s["prof"] = {b: ray_hits(s, b * AZ_BIN) for b in range(int(360 / AZ_BIN))
-                 if geo.angle_between(b * AZ_BIN, s["facing"]) < 80}
+    add_profile(s)
 
 _lit_cache = {}
 
@@ -161,12 +176,12 @@ _lit_cache = {}
 def seg_lit(seg, z):
     key = (id(seg), round(z, 1))
     if key not in _lit_cache:
-        out = np.zeros(len(SUN_AZ), bool)
-        for b, hits in seg["prof"].items():
-            m = SUN_BIN == b
-            if m.any():
-                block = max([math.degrees(math.atan2(h - z, d)) for d, h in hits if h > z] or [-90])
-                out |= m & (SUN_EL > block)
+        bins, dist, height = seg["hits"]
+        horizon = np.full(int(360 / AZ_BIN), 91.0)  # degrees up the sun has to be; behind the wall, never
+        horizon[seg["front"]] = -90
+        over = height > z
+        np.maximum.at(horizon, bins[over], np.degrees(np.arctan2(height[over] - z, dist[over])))
+        out = SUN_EL > horizon[SUN_BIN]
         _lit_cache[key] = out
     return _lit_cache[key]
 
@@ -616,13 +631,11 @@ def fp_axes(fp):
 
 
 def extent(poly, c, bearing, max_m=90.0):
+    """How far the building goes on from c in this direction, to half a metre."""
+    steps = np.arange(0.5, max_m + 0.25, 0.5)
     d = unit_vec(bearing)
-    t = 0.0
-    while t < max_m:
-        if not poly.contains(Point(*(c + d * (t + 0.5)))):
-            return t
-        t += 0.5
-    return max_m
+    inside = shapely.contains_xy(poly, c[0] + d[0] * steps, c[1] + d[1] * steps)
+    return max_m if inside.all() else float(np.argmin(inside)) * 0.5
 
 
 def refine_core(poly, g, axes, radius=12.0):
@@ -697,6 +710,7 @@ for fp in FPS:  # an address left without apartments in a planned building (e.g.
 
 
 def cores_for(g):
+    shapely.prepare(g["poly"])
     axes = fp_axes(g["fp"])
     pts = address_points(g["fp"])
     found = {}
@@ -713,6 +727,8 @@ def cores_for(g):
 
 
 def slots_for(g):
+    if "slots" in g:
+        return g["slots"]
     axes, cores = cores_for(g)
     all_c = [c for c, _ in cores.values()]
     out = {}
@@ -721,6 +737,7 @@ def slots_for(g):
         for q in sl:
             q["segs"] = windows_in(g["segs"], q["p"], q["dirs"]) or windows_in(g["segs"], q["p"], q["dirs"], limit=40)
         out[a] = (c, sl)
+    g["slots"] = out
     return out
 
 
@@ -766,6 +783,12 @@ for g in GROUPS.values():
     if offs and (min(offs) > 0 or max(offs) < 0):  # every point of the building on the same side
         for a in g["addresses"]:
             ENTRANCE_SIDE[a] = across if offs[0] > 0 else (across + 180) % 360
+# Main entrances for the page: {address: bearing}. Peter Cooper Village's only where its sources don't disagree.
+ENTRANCES = {a: round(b) for a, b in ENTRANCE_SIDE.items()}
+for e in PCV_ENTRANCES.values():
+    sides = {e[k] for k in ("footpath", "stuytown_point") if e.get(k) is not None}
+    if len(sides) == 1:
+        ENTRANCES.update({a: round(min(sides)) for a in e["addresses"]})
 log("entrance sides round the Oval:", {a.split()[0]: geo.compass(b) for a, b in ENTRANCE_SIDE.items()})
 
 
@@ -825,9 +848,13 @@ def make_emitter(rep, members, per, options, member_score, rep_addrs):
             w = share * w / w.sum()
             clues = sum(1 for letter in LETTERS for _ in LISTING_BY.get((b, letter), []))
             pooled = sum(1 for m in members for x in per[m] for letter in LETTERS for _ in LISTING_BY.get((x, letter), []))
+            others = len(members) - 1
+            clue_words = [f"{clues} listing{'s' if clues != 1 else ''} here"] + (
+                [f"{pooled - clues} in {others} other building{'s' if others != 1 else ''} of the same design"] if others else [])
+            if a in ENTRANCE_SIDE:
+                clue_words.insert(0, f"its main entrance on the {geo.compass(ENTRANCE_SIDE[a])} side (A, B, G, H are on that side)")
             why = (f"no floor plan for this design: apartments placed round the core from the building outline, "
-                   f"letters clockwise; {clues} listing{'s' if clues != 1 else ''} here and {pooled - clues} in "
-                   f"{len(members) - 1} other building(s) of the same design decide where A is" + (f" ({how})" if how else ""))
+                   f"letters clockwise; what decides where A is: {', '.join(clue_words)}" + (f" ({how})" if how else ""))
             for k in range(n):
                 if w[k] < 0.01:
                     continue
@@ -931,11 +958,14 @@ def top_floor(addr, fp):
     return TOPS.get(addr) or (12 if fp["floors"] >= 14 else 11)
 
 
+# South-facing: a window looking SE, S or SW (within 56 degrees of due south). ESE and WSW count as east and west.
+SOUTH = {"SE", "SSE", "S", "SSW", "SW"}
 OUT_ADDR = {}
+SPOT_USED = {}  # address -> which of ADDR's spots each output spot is
 for addr, A in sorted(ADDR.items()):
     fp = FP_BY_ID[A["fp"]]
     top = top_floor(addr, fp)
-    used = sorted({i for ln in A["lines"].values() for i in ln["w"]})
+    used = SPOT_USED[addr] = sorted({i for ln in A["lines"].values() for i in ln["w"]})
     remap = {i: j for j, i in enumerate(used)}
     spots = []
     for i in used:
@@ -961,14 +991,16 @@ for addr, A in sorted(ADDR.items()):
         p_dir = {f: round(v, 2) for f, v in sorted(p_dir.items(), key=lambda kv: -kv[1])}
         p_oval = round(sum(w for i, w in ws if spots[i]["oval"]), 2)
         p_street = round(sum(w for i, w in ws if spots[i]["street"]), 2)
+        p_south = round(sum(w for i, w in ws if SOUTH & set(spots[i]["faces"])), 2)
         main = max(p_dir.values()) if p_dir else 0
         label = ln["label"]
         if ln["how"] == "slots":
             label = "likely" if main >= 0.8 else ("either way" if main >= 0.5 else "unknown")
         if f"{addr}|{letter}" in NOTES:
             label = "sure"
+            ln["source"] += "; this line was confirmed in person"
         lines[letter] = {"spots": [[i, round(w, 3)] for i, w in ws], "confidence": label,
-                         "p_faces": p_dir, "p_oval": p_oval, "p_street": p_street,
+                         "p_faces": p_dir, "p_south": p_south, "p_oval": p_oval, "p_street": p_street,
                          "how": ln["how"], "source": ln["source"]}
     OUT_ADDR[addr] = {"complex": fp["complex"], "building": A["fp"], "top_floor": top,
                       "top_floor_known": addr in TOPS, "spots": spots, "lines": lines}
@@ -1024,8 +1056,8 @@ lookup = {
               "'spots' are apartment positions on a typical floor (windows' compass directions, Oval, street, "
               "and sun per floor 1..top_floor as [morning h, afternoon h, Dec 21 h, Dec 21 morning h, sun score], "
               "the hours averaged over the 21st of every month, trees taken off floors 1-5); 'lines' gives, for "
-              "each letter, which spot(s) it is with probabilities, its expected sun score per floor ('score', "
-              "0-100) and its percentile among all lines on that floor ('pct'). Sun score = morning + 0.75 x "
+              "each letter, which spot(s) it is with probabilities, the chance it has a south-facing window (SE, "
+              "SSE, S, SSW or SW: 'p_south'), its expected sun score per floor ('score', 0-100) and its percentile among all lines on that floor ('pct'). Sun score = morning + 0.75 x "
               "afternoon + 0.5 x min(morning, afternoon, 1.5) in full-sun hours (sun straight in counts 1, "
               "skimming the wall ~0; Oct-Mar count 1.5x), scaled so 100 = the sunniest lines; 'lines' gives, "
               "for each letter, which spot(s) it "
@@ -1041,7 +1073,7 @@ with open(os.path.join(OUT, "unit_lines.json"), "w") as f:
 
 with open(os.path.join(OUT, "units_by_floor.csv"), "w", newline="") as f:
     w = csv.writer(f)
-    w.writerow(["address", "line", "confidence", "likely_faces", "p_oval", "p_street", "floor", "top_floor",
+    w.writerow(["address", "line", "confidence", "likely_faces", "p_south", "p_oval", "p_street", "floor", "top_floor",
                 "sun_score", "percentile_on_floor", "morning_h", "afternoon_h", "dec21_h", "dec21_morning_h"])
     for addr, A in OUT_ADDR.items():
         for letter, ln in A["lines"].items():
@@ -1049,7 +1081,7 @@ with open(os.path.join(OUT, "units_by_floor.csv"), "w", newline="") as f:
                 exp = [sum(wt * A["spots"][i]["sun"][fl - 1][k] for i, wt in ln["spots"]) for k in range(4)]
                 exp = [ln["score"][fl - 1], ln["pct"][fl - 1]] + exp
                 faces = " ".join(f"{f}:{p:.0%}" for f, p in ln["p_faces"].items())
-                w.writerow([addr, letter, ln["confidence"], faces, ln["p_oval"], ln["p_street"],
+                w.writerow([addr, letter, ln["confidence"], faces, ln["p_south"], ln["p_oval"], ln["p_street"],
                             fl, A["top_floor"]] + exp[:2] + [round(x, 1) for x in exp[2:]])
 
 
@@ -1070,20 +1102,47 @@ page = {
     "buildings": [{"id": f["id"], "complex": f["complex"], "addresses": f["addresses"],
                    "ring": [xy(c) for c in f["poly"].exterior.coords]} for f in FPS],
     "oval": [xy(geo.to_xy(a, b)) for a, b in B["oval"]["outline"]],
+    "entrances": ENTRANCES,
     "segments": seg_out,
     "addresses": OUT_ADDR,
     "listings": [{k: L.get(k) for k in ("address", "apt", "line", "floor", "sqft", "beds", "rent", "source")} |
                  {"codes": [c for c in L["codes"] if c in ("VBOV", "VBRV", "VBESV", "FSTOP")]} for L in LISTINGS],
 }
-template = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
-fragment = template.replace("__DATA__", json.dumps(page, separators=(",", ":")).replace("</", "<\\/"))
-with open(os.path.join(OUT, "sun_map.html"), "w", encoding="utf-8") as f:  # a whole page: open it in any browser
-    f.write('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n</head>\n<body>\n'
-            + fragment + "\n</body>\n</html>\n")
-if os.environ.get("SUN_MAP_FRAGMENT"):  # the same page without <html>/<head>, for hosts that add their own
-    with open(os.environ["SUN_MAP_FRAGMENT"], "w", encoding="utf-8") as f:
-        f.write(fragment)
+
+
+def write_page(template, name, data, fragment_env):
+    """Fill in a page template and save it to data/sun: a whole page, open it in any browser."""
+    text = open(os.path.join(HERE, template), encoding="utf-8").read()
+    fragment = text.replace("__DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
+    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+        f.write('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+                '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n</head>\n<body>\n'
+                + fragment + "\n</body>\n</html>\n")
+    if os.environ.get(fragment_env):  # the same page without <html>/<head>, for hosts that add their own
+        with open(os.environ[fragment_env], "w", encoding="utf-8") as f:
+            f.write(fragment)
+
+
+write_page("template.html", "sun_map.html", page, "SUN_MAP_FRAGMENT")
+
+# The 3D page works out the light itself, for any day and hour, with the same rule as seg_lit().
+seg_no = {id(s): i for i, s in enumerate(SEGS)}
+page_3d = {
+    "built_utc": now, "lat": geo.LAT0, "lon": geo.LON0, "grid_bearing": geo.GRID_BEARING, "main_z": MAIN_Z, "reach": RAY_M,
+    "buildings": [b | {"height": round(f["height"], 1), "floor_h": FLOOR_H[f["complex"]],
+                       "top": max((OUT_ADDR[a]["top_floor"] for a in f["addresses"] if a in OUT_ADDR),
+                                  default=f["floors"] - 2)} for b, f in zip(page["buildings"], FPS)],
+    "oval": page["oval"],
+    # one row per wall piece: building number, address, bearing, [x1, y1, x2, y2], sun score by floor
+    "walls": [[FPS.index(FP_BY_ID[s["fp"]]), s["address"], s["facing"], s["xy"], [r[4] for r in s["f"]]] for s in seg_out],
+    "addresses": {a: {"building": A["building"], "top": A["top_floor"],
+                      "spots": [{"faces": sp["faces"], "walls": [seg_no[id(s)] for s in ADDR[a]["spots"][i]["segs"]]}
+                                for i, sp in zip(SPOT_USED[a], A["spots"])],
+                      "lines": {k: {"spots": ln["spots"], "conf": ln["confidence"], "south": ln["p_south"],
+                                    "score": ln["score"]} for k, ln in A["lines"].items()}} for a, A in OUT_ADDR.items()},
+    "around": {k: AROUND[k] for k in ("buildings", "chimneys", "roofs", "trees", "green", "play", "paths", "roads", "coast")},
+}
+write_page("template_3d.html", "sun_3d.html", page_3d, "SUN_3D_FRAGMENT")
 
 conf = {}
 for A in OUT_ADDR.values():

@@ -2,7 +2,8 @@
 
 Works out which way every StuyTown / Peter Cooper Village apartment line
 faces and how much direct sun it gets on each floor, and writes `data/sun/`
-(read by `unit_sun.py`; the map is `data/sun/sun_map.html`).
+(read by `unit_sun.py`; the map is `data/sun/sun_map.html`, the 3D view
+`data/sun/sun_3d.html`).
 
     pip install -r tools/sun_map/requirements.txt
     python tools/sun_map/build.py          # about a minute
@@ -16,13 +17,14 @@ every Sunday). Record a line you've confirmed with
 | File | What |
 | --- | --- |
 | `inputs/osm_buildings.json` | Building outlines and walls from OpenStreetMap (© OpenStreetMap contributors, ODbL), with each wall's direction and whether it faces a street or the Oval |
+| `inputs/osm_surroundings.json` | What stands around the complex, from OpenStreetMap: about 1,500 buildings and the Con Ed chimneys with their heights (they shade too), and scenery for the 3D view. Remake with `python tools/sun_map/surroundings.py` (eight OpenStreetMap requests) |
 | `inputs/pcv_entrances.json` | Which long side each Peter Cooper Village building's lobby entrance is on, from OpenStreetMap footpaths and StuyTown's building coordinates. Remake with `python tools/sun_map/pcv_entrances.py` (one OpenStreetMap request) |
 | `inputs/cbre_plans.json` | Apartment labels and 2006 sizes read off the typical-floor plans in CBRE's 2006 offering memorandum (pp. 36–39): 272–280 and 330 First Ave, 400–410 and 442–450 E 20th, 435–445 E 14th, and the Peter Cooper Village typical floor. Each apartment's window directions are in `build.py` (`EXPO`) |
 | `inputs/line_notes.json` | Lines you've confirmed yourself. Strongest evidence there is: one confirmed line fixes every letter in its building |
 | `data/sun/market_seen.json` | Market-rate listings the watcher saves each morning (view tags, layouts, sizes) |
 | `data/events.json` | Affordable listings the watcher has seen |
 | `geo.py` | Positions, NOAA sun positions, compass (no dependencies) |
-| `template.html` | The map page |
+| `template.html`, `template_3d.html` | The map page and the 3D page |
 
 ## Method
 
@@ -53,10 +55,13 @@ every Sunday). Record a line you've confirmed with
    - whether the listed layout is one-sided or two-sided,
    - a prior that in a chain of crosses B/C and F/G sit on the chain wings.
 
-   The result is a probability per spot, not one guess.
+   The result is a probability per spot, not one guess. Round the Oval the
+   building's main entrance decides instead: A, B, G, H are on that side
+   (`docs/stuytown_entrances.md`).
 4. **Sun.** For every wall piece and floor, the sun is checked every 10
-   minutes on the 21st of each month, blocked by every building (its own
-   wings included). An apartment is in sun when any of its windows is.
+   minutes on the 21st of each month, blocked by every building within 600 m:
+   its own wings, the rest of the complex, and the blocks across 14th St,
+   First Ave, 23rd St and Avenue C. An apartment is in sun when any of its windows is.
    - Hours: plain hours in sun.
    - Trees: floors 1–5 keep only part of their sun, by floor. In leaf
      (May–October) floor 1 keeps 35% and floor 5 keeps 90%; bare, floor 1
@@ -69,3 +74,9 @@ every Sunday). Record a line you've confirmed with
 
    An uncertain line's score is the odds-weighted average over its possible
    spots. Its percentile is among every line on the same floor.
+6. **South-facing.** `p_south` is the chance a line has a window looking SE,
+   SSE, S, SSW or SW.
+
+The 3D page works out the light in the browser with the same rule, using the
+sun's exact direction where `build.py` rounds it to 3°. The two agree to
+within about 4 to 7 minutes of sun a day per window on average.

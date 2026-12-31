@@ -95,7 +95,7 @@ replaced with their key names, and tokens and API keys are scrubbed.
 
 Every unit in the alerts and the summary gets a line like
 
-    Sun 84/100, top 2% on floor 7, #1 of 8 here · faces ESE + SSW (sure) · mornings: strong (4.3 h), afternoons 4.9 h, Dec 21 4 h
+    Sun 84/100, top 2% on floor 7, #1 of 8 here · faces ESE + SSW (sure) · south-facing · mornings: strong (4.3 h), afternoons 4.9 h, Dec 21 4 h
 
 - **Sun score (0–100)** is the number to compare by: all-day sun, with mornings
   counting more. It's morning + 0.75 × afternoon + a bonus for having both,
@@ -113,6 +113,10 @@ Every unit in the alerts and the summary gets a line like
   - *sure*: the building's own 2006 CBRE floor plan, or a building of the same design confirmed by several listings
   - *likely*: one direction has 80%+ of the odds
   - *either way*: two answers are about equally good, often north side or south side
+- **South-facing** means a window looking SE, SSE, S, SSW or SW (within 56°
+  of due south). Alerts, the summary, the map and the CSV all say so, or
+  "maybe south-facing (50%)" where the lettering isn't settled. It isn't the
+  same as sunny: neighbouring buildings shade some of them, so read the score too.
 - **When it isn't sure**, the score is the odds-weighted average, with the
   worst-to-best range ("could be 17–83") and the chance of 3+ hours of
   morning sun.
@@ -124,9 +128,13 @@ with the same letter in a building sits in the same spot, so the letter
 decides the direction.
 
 - **Map:** download [`data/sun/sun_map.html`](data/sun/sun_map.html) and open
-  it in a browser. You can look up any unit, see each building's lines
+  it in a browser. You can look up any unit, filter to south-facing, see each building's lettered floor and its lines
   floor by floor, and rank every line for your floors (by score, or by worst
   case if you'd rather not gamble on an *either way* line).
+- **3D view:** [`data/sun/sun_3d.html`](data/sun/sun_3d.html) (keep it next to
+  `sun_map.html`; it needs the internet for the 3D library) shows the buildings
+  with the real sun and shadows for any day and hour, which windows are lit,
+  hours of sun that day, and what shades a unit you pick.
 - **Lookup:** `python unit_sun.py 287 AVENUE C 07-F`, or `unit_sun.describe(unit)`
   in code. The data is [`data/sun/unit_lines.json`](data/sun/unit_lines.json);
   [`data/sun/units_by_floor.csv`](data/sun/units_by_floor.csv) has every line and floor (score, rank, hours) for a spreadsheet.
