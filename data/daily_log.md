@@ -51,3 +51,4 @@ One line per morning: units listed between 7 and 10 AM.
 | Mon 2026-12-28 | 0 | none |
 | Tue 2026-12-29 | 0 | none |
 | Wed 2026-12-30 | 2 | 07:15 Apt 02-D, 245 Avenue C, 1 bed, $4,405; 07:30 Apt 10-A, 11 Stuyvesant Oval, 1 bed, $4,878 |
+| Thu 2026-12-31 | 2 | 07:10 Apt 10-A, 11 Stuyvesant Oval, 1 bed, $4,878; 07:35 Apt 02-D, 245 Avenue C, 1 bed, $4,405 |
