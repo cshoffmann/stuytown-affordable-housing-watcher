@@ -95,7 +95,7 @@ replaced with their key names, and tokens and API keys are scrubbed.
 
 Every unit in the alerts and the summary gets a line like
 
-    Sun 84/100, top 2% on floor 7, #1 of 8 here · faces ESE + SSW (sure) · mornings: strong (4.3 h), afternoons 4.9 h, Dec 21 4 h
+    Sun 84/100, top 2% on floor 7, #1 of 8 here · faces ESE + SSW (sure) · south-facing · mornings: strong (4.3 h), afternoons 4.9 h, Dec 21 4 h
 
 - **Sun score (0–100)** is the number to compare by: all-day sun, with mornings
   counting more. It's morning + 0.75 × afternoon + a bonus for having both,
@@ -113,6 +113,10 @@ Every unit in the alerts and the summary gets a line like
   - *sure*: the building's own 2006 CBRE floor plan, or a building of the same design confirmed by several listings
   - *likely*: one direction has 80%+ of the odds
   - *either way*: two answers are about equally good, often north side or south side
+- **South-facing** means a window looking SE, SSE, S, SSW or SW (within 56°
+  of due south). Alerts, the summary, the map and the CSV all say so, or
+  "maybe south-facing (50%)" where the lettering isn't settled. It isn't the
+  same as sunny: neighbouring buildings shade some of them, so read the score too.
 - **When it isn't sure**, the score is the odds-weighted average, with the
   worst-to-best range ("could be 17–83") and the chance of 3+ hours of
   morning sun.
@@ -124,9 +128,12 @@ with the same letter in a building sits in the same spot, so the letter
 decides the direction.
 
 - **Map:** download [`data/sun/sun_map.html`](data/sun/sun_map.html) and open
-  it in a browser. You can look up any unit, see each building's lines
+  it in a browser. You can look up any unit, filter to south-facing, see each building's lettered floor and its lines
   floor by floor, and rank every line for your floors (by score, or by worst
   case if you'd rather not gamble on an *either way* line).
+- **3D view:** [`data/sun/sun_3d.html`](data/sun/sun_3d.html) shows the buildings
+  with the real sun and shadows for any day and hour (or right now), which windows are lit,
+  hours of sun that day, and what shades a unit you pick.
 - **Lookup:** `python unit_sun.py 287 AVENUE C 07-F`, or `unit_sun.describe(unit)`
   in code. The data is [`data/sun/unit_lines.json`](data/sun/unit_lines.json);
   [`data/sun/units_by_floor.csv`](data/sun/units_by_floor.csv) has every line and floor (score, rank, hours) for a spreadsheet.
@@ -141,6 +148,13 @@ decides the direction.
 
     One confirmed line fixes every other letter in that building at the next
     rebuild.
+- **Peter Cooper Village:** every building has the same plan. C, D, E, F are on
+  the lobby-entrance side and A, B, G, H on the back, so each building's front
+  door (from OpenStreetMap footpaths and StuyTown's own building coordinates)
+  says which way all its lines face. See [`docs/pcv_entrances.md`](docs/pcv_entrances.md).
+- **Stuy Town:** letters run clockwise seen from above. Round the Oval A, B, G, H are on the main-entrance
+  side and C, D, E, F at the back. See [`docs/stuytown_entrances.md`](docs/stuytown_entrances.md), which also lists
+  the buildings still to check.
 - **Buildings with no plan** (the Oval ring, 521–525 E 14th, 522–526 E 20th,
   605–625 E 14th, 622–628 E 20th, 315–325 Ave C) are worked out from their
   outline and the listings' Oval / river / Empire State view tags, so their
@@ -220,7 +234,7 @@ python site_check.py                    # the live site vs the watcher
 | `run_stats.py`, `summary.py` | Each morning's stats; the summary page |
 | `floorplans.py` | Each layout's floorplan (SVG, PNG, room sizes) |
 | `unit_sun.py` | Which way a unit faces and its sun (reads `data/sun/`); saves the market listings it learns from |
-| `tools/sun_map/` | Builds the sun map: `build.py`, `confirm.py` (record a line you've confirmed), its inputs (OpenStreetMap outlines, CBRE plan labels, your notes) and the page template |
+| `tools/sun_map/` | Builds the sun map: `build.py`, `confirm.py` (record a line you've confirmed), its inputs (OpenStreetMap outlines, the city's roof heights and ground levels, CBRE plan labels, your notes) and the page templates |
 | `site_check.py` | The live site vs the watcher |
 | `background.py` | The alert and logging workers |
 | `.github/workflows/watch.yml` | The workflow |

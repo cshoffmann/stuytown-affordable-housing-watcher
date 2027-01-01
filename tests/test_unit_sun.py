@@ -59,9 +59,9 @@ class Lookup(FakeFile):
         self.assertEqual((info["sun_score"], info["top_percent"], info["rank_in_building"]), (70, 4, 1))
         text = unit_sun.describe("1 TEST OVAL", "02-A", path=self.path)
         self.assertTrue(text.startswith("Sun 70/100, top 4% on floor 2, #1 of 2 here · faces ESE + SSW (sure)"), text)
-        self.assertIn("Oval view", text)
+        self.assertIn("(sure) · south-facing · Oval view", text)
         self.assertIn("mornings: some (2 h), afternoons 5 h, Dec 21 6 h", text)
-        self.assertEqual(unit_sun.short("1 TEST OVAL", "02-A", path=self.path), "70 top 4% · ESE+SSW Oval · 2/5 h")
+        self.assertEqual(unit_sun.short("1 TEST OVAL", "02-A", path=self.path), "70 top 4% · ESE+SSW (south) Oval · 2/5 h")
 
     def test_a_unit_from_the_api(self):
         unit = {"name": "03-A", "building": {"address": "1 TEST OVAL"}}
@@ -76,9 +76,12 @@ class Lookup(FakeFile):
         text = unit_sun.describe("1 TEST OVAL", "02-B", path=self.path)
         self.assertTrue(text.startswith("Sun 37/100, top 48% on floor 2, #2 of 2 here (could be 4-70)"), text)
         self.assertIn("faces ESE + SSW (50%) or NNE (50%)", text)
+        self.assertEqual(info["p_south"], 0.5)
+        self.assertIn("maybe south-facing (50%)", text)
         self.assertIn("maybe an Oval view (50%)", text)
         self.assertIn("maybe onto 20th St (50%)", text)
-        self.assertEqual(unit_sun.short("1 TEST OVAL", "02-B", path=self.path), "37 top 48% · ESE+SSW? (50%) Oval? · 1.3/2.5 h")
+        self.assertEqual(unit_sun.short("1 TEST OVAL", "02-B", path=self.path), 
+                         "37 top 48% · ESE+SSW? (50%) (maybe south) Oval? · 1.3/2.5 h")
         # floor 3: a 50% chance of 3+ hours of morning sun
         self.assertEqual(unit_sun.lookup("1 TEST OVAL", "03-B", path=self.path)["p_good_morning"], 0.5)
         self.assertIn("50% chance of 3 h+", unit_sun.describe("1 TEST OVAL", "03-B", path=self.path))
@@ -146,13 +149,81 @@ class RealSunMap(unittest.TestCase):
         self.assertGreater(high["dec21_h"], low["dec21_h"])
         self.assertGreater(high["sun_score"], low["sun_score"])
 
+    def test_confirmed_lines_hold(self):
+        # Seen in person: 14 Stuyvesant Oval 08-A faces south; 2 Peter Cooper Rd C-F south, A/B/G/H north
+        self.assertEqual(unit_sun.lookup("14 STUYVESANT OVAL", "08-A")["faces"], ["SSW"])
+        for line in "ABGH":
+            self.assertIn("SSW", unit_sun.lookup("14 STUYVESANT OVAL", f"08-{line}")["faces"])
+            self.assertIn("NNW", unit_sun.lookup("2 PETER COOPER ROAD", f"08-{line}")["faces"])
+        for line in "CDEF":
+            self.assertNotIn("SSW", unit_sun.lookup("14 STUYVESANT OVAL", f"08-{line}")["faces"])
+            self.assertIn("SSE", unit_sun.lookup("2 PETER COOPER ROAD", f"08-{line}")["faces"])
+
+    def test_oval_lines_are_on_their_entrance_side(self):
+        # docs/stuytown_entrances.md: A, B, G, H on the entrance side, C-F at the back (A, H, D, E are on the end wings)
+        for numbers, front, back in (("1 3", "SSE", "NNW"), ("2 4", "WSW", "ENE"), ("5 7 9", "NNE", "SSW"),
+                                     ("6 8 10", "NE", "SW"), ("11 15 17", "SW", "NE"), ("12 14 16", "SSW", "NNE"),
+                                     ("18 20", "NNW", "SSE")):
+            for number in numbers.split():
+                for line, side in (("A", front), ("H", front), ("D", back), ("E", back)):
+                    p = unit_sun.lookup(f"{number} STUYVESANT OVAL", f"06-{line}")["p_faces"]
+                    self.assertGreater(p.get(side, 0), 0.8, msg=f"{number} Stuyvesant Oval {line}: {p}")
+
+    def test_south_facing_lines_are_marked(self):
+        # South-facing: a window looking SE, SSE, S, SSW or SW. ESE or WSW alone don't count.
+        for address, letters in (("14 STUYVESANT OVAL", "ABGH"), ("2 PETER COOPER ROAD", "CDEF")):
+            for letter in "ABCDEFGH":
+                info = unit_sun.lookup(address, f"08-{letter}")
+                self.assertEqual(info["p_south"] >= 0.8, letter in letters, msg=f"{address} {letter}")
+                self.assertEqual("· south-facing ·" in unit_sun.describe(address, f"08-{letter}"), letter in letters)
+        south = {"SE", "SSE", "S", "SSW", "SW"}
+        for address, building in self.data["addresses"].items():
+            for letter, line in building["lines"].items():
+                p = sum(w for i, w in line["spots"] if south & set(building["spots"][i]["faces"]))
+                self.assertAlmostEqual(line["p_south"], p, places=1, msg=f"{address} {letter}")
+
+    def test_buildings_across_the_street_shade_too(self):
+        around = json.loads((REPO_ROOT / "tools" / "sun_map" / "inputs" / "osm_surroundings.json").read_text(encoding="utf-8"))
+        self.assertGreater(len(around["buildings"]), 1000)
+        self.assertTrue(all(h > 0 and len(ring) >= 3 for h, ring, _ in around["buildings"]))
+        self.assertEqual(len(around["ours"]), 57)
+        self.assertTrue(all(30 < o["height"] < 46 for o in around["ours"].values()))
+        for page in ("sun_map.html", "sun_3d.html"):
+            text = (REPO_ROOT / "data" / "sun" / page).read_text(encoding="utf-8")
+            self.assertNotIn("__DATA__", text)
+            self.assertIn("South", text)
+
+    def test_confirm_can_say_those_are_all_the_directions(self):
+        import contextlib, io, tempfile
+        from unittest import mock
+        from tools.sun_map import confirm
+        with tempfile.TemporaryDirectory() as tmp:
+            notes = Path(tmp) / "line_notes.json"
+            notes.write_text('{"lines": {}}', encoding="utf-8")
+            with mock.patch.object(confirm, "NOTES", str(notes)), contextlib.redirect_stdout(io.StringIO()):
+                confirm.main(["622 East 20th Street", "04-A", "--faces", "wnw", "--only"])
+            self.assertEqual(json.loads(notes.read_text(encoding="utf-8"))["lines"],
+                             {"622 EAST 20TH STREET|A": {"faces": ["WNW"], "all": True}})
+
+    def test_sure_lines_have_one_answer(self):
+        # A line called sure can't also be a coin toss (a confirmed line used to be, in a building like another's plan)
+        for address, building in self.data["addresses"].items():
+            for letter, line in building["lines"].items():
+                if line["confidence"] == "sure":
+                    self.assertGreaterEqual(max(line["p_faces"].values(), default=1), 0.8, msg=f"{address} {letter}")
+
+    def test_the_3d_page_needs_nothing_else(self):
+        text = (REPO_ROOT / "data" / "sun" / "sun_3d.html").read_text(encoding="utf-8")
+        self.assertNotIn("<script src=", text)
+        self.assertNotIn("__three.min.js__", text)
+
     def test_scores_rank_sunny_corners_over_dark_flats(self):
         corner = unit_sun.lookup("330 FIRST AVENUE", "07-G")   # ESE + SSW
         dark = unit_sun.lookup("444 EAST 20TH STREET", "07-C")  # NNE only
         self.assertGreaterEqual(corner["sun_score"], 75)
         self.assertLessEqual(corner["top_percent"], 5)
         self.assertLessEqual(dark["sun_score"], 5)
-        self.assertEqual(dark["rank_text"], "bottom 1%")
+        self.assertIn(dark["rank_text"], ("bottom 1%", "bottom 2%", "bottom 3%"))  # ties at 0 share a rank
 
     def test_lines_have_probabilities_that_add_up(self):
         for address, building in self.data["addresses"].items():

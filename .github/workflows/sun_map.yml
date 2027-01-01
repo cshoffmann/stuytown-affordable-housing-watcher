@@ -14,7 +14,7 @@ on:
 
 # Its own group: sharing the watcher's could cancel a watcher run waiting in
 # line. The two never write the same files (this writes data/sun/unit_lines.json,
-# sun_map.html and units_by_floor.csv; the watcher writes market_seen.json), so
+# sun_map.html, sun_3d.html and units_by_floor.csv; the watcher writes market_seen.json), so
 # a pull --rebase before pushing is always clean.
 concurrency:
   group: sun-map

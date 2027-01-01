@@ -1,0 +1,258 @@
+{
+ "about": "Which long side each Peter Cooper Village building's lobby entrance is on, as the outward compass bearing of that wall: from OpenStreetMap footpaths ((c) OpenStreetMap contributors, ODbL) and StuyTown's listings API building coordinates. Made by tools/sun_map/pcv_entrances.py; C, D, E, F face the entrance side (docs/pcv_entrances.md).",
+ "buildings": {
+  "way/146394812": {
+   "addresses": [
+    "511 EAST 20TH STREET"
+   ],
+   "footpath": null,
+   "long_sides": [
+    238.1,
+    58.1
+   ],
+   "stuytown_point": 58.1,
+   "summary": "footpath -, StuyTown point ENE"
+  },
+  "way/146394855": {
+   "addresses": [
+    "510 EAST 23RD STREET"
+   ],
+   "footpath": 238.1,
+   "long_sides": [
+    238.1,
+    58.1
+   ],
+   "stuytown_point": 238.1,
+   "summary": "footpath WSW, StuyTown point WSW"
+  },
+  "way/146394873": {
+   "addresses": [
+    "4 PETER COOPER ROAD"
+   ],
+   "footpath": 147.6,
+   "long_sides": [
+    147.6,
+    327.6
+   ],
+   "stuytown_point": 147.6,
+   "summary": "footpath SSE, StuyTown point SSE"
+  },
+  "way/146394903": {
+   "addresses": [
+    "5 PETER COOPER ROAD"
+   ],
+   "footpath": 238.1,
+   "long_sides": [
+    238.1,
+    58.1
+   ],
+   "stuytown_point": 238.1,
+   "summary": "footpath WSW, StuyTown point WSW"
+  },
+  "way/278319938": {
+   "addresses": [
+    "530 EAST 23RD STREET"
+   ],
+   "footpath": 237.9,
+   "long_sides": [
+    237.9,
+    57.9
+   ],
+   "stuytown_point": 237.9,
+   "summary": "footpath WSW, StuyTown point WSW"
+  },
+  "way/278319939": {
+   "addresses": [
+    "531 EAST 20TH STREET"
+   ],
+   "footpath": null,
+   "long_sides": [
+    237.5,
+    57.5
+   ],
+   "stuytown_point": 57.5,
+   "summary": "footpath -, StuyTown point ENE"
+  },
+  "way/278319940": {
+   "addresses": [
+    "541 EAST 20TH STREET"
+   ],
+   "footpath": 58.1,
+   "long_sides": [
+    238.1,
+    58.1
+   ],
+   "stuytown_point": 58.1,
+   "summary": "footpath ENE, StuyTown point ENE"
+  },
+  "way/278319941": {
+   "addresses": [
+    "6 PETER COOPER ROAD"
+   ],
+   "footpath": 327.9,
+   "long_sides": [
+    147.9,
+    327.9
+   ],
+   "stuytown_point": 147.9,
+   "summary": "footpath NNW, StuyTown point SSE"
+  },
+  "way/278319942": {
+   "addresses": [
+    "601 EAST 20TH STREET"
+   ],
+   "footpath": 238.1,
+   "long_sides": [
+    238.1,
+    58.1
+   ],
+   "stuytown_point": 238.1,
+   "summary": "footpath WSW, StuyTown point WSW"
+  },
+  "way/278319943": {
+   "addresses": [
+    "7 PETER COOPER ROAD"
+   ],
+   "footpath": 237.6,
+   "long_sides": [
+    237.6,
+    57.6
+   ],
+   "stuytown_point": 237.6,
+   "summary": "footpath WSW, StuyTown point WSW"
+  },
+  "way/278319944": {
+   "addresses": [
+    "8 PETER COOPER ROAD"
+   ],
+   "footpath": 238.1,
+   "long_sides": [
+    238.1,
+    58.1
+   ],
+   "stuytown_point": 58.1,
+   "summary": "footpath WSW, StuyTown point ENE"
+  },
+  "way/278321336": {
+   "addresses": [
+    "2 PETER COOPER ROAD"
+   ],
+   "footpath": 147.3,
+   "long_sides": [
+    147.3,
+    327.3
+   ],
+   "stuytown_point": 147.3,
+   "summary": "footpath SSE, StuyTown point SSE"
+  },
+  "way/278321338": {
+   "addresses": [
+    "3 PETER COOPER ROAD"
+   ],
+   "footpath": 57.5,
+   "long_sides": [
+    237.5,
+    57.5
+   ],
+   "stuytown_point": 237.5,
+   "summary": "footpath ENE, StuyTown point WSW"
+  },
+  "way/278321340": {
+   "addresses": [
+    "350 FIRST AVENUE"
+   ],
+   "footpath": null,
+   "long_sides": [
+    238.1,
+    58.1
+   ],
+   "stuytown_point": 58.1,
+   "summary": "footpath -, StuyTown point ENE"
+  },
+  "way/278321342": {
+   "addresses": [
+    "420 EAST 23RD STREET"
+   ],
+   "footpath": 237.6,
+   "long_sides": [
+    237.6,
+    57.6
+   ],
+   "stuytown_point": 237.6,
+   "summary": "footpath WSW, StuyTown point WSW"
+  },
+  "way/278321344": {
+   "addresses": [
+    "431 EAST 20TH STREET"
+   ],
+   "footpath": 58.0,
+   "long_sides": [
+    238.0,
+    58.0
+   ],
+   "stuytown_point": 58.0,
+   "summary": "footpath ENE, StuyTown point ENE"
+  },
+  "way/278321346": {
+   "addresses": [
+    "441 EAST 20TH STREET"
+   ],
+   "footpath": null,
+   "long_sides": [
+    237.2,
+    57.2
+   ],
+   "stuytown_point": 57.2,
+   "summary": "footpath -, StuyTown point ENE"
+  },
+  "way/278321348": {
+   "addresses": [
+    "440 EAST 23RD STREET"
+   ],
+   "footpath": 237.6,
+   "long_sides": [
+    237.6,
+    57.6
+   ],
+   "stuytown_point": 237.6,
+   "summary": "footpath WSW, StuyTown point WSW"
+  },
+  "way/278323565": {
+   "addresses": [
+    "360 FIRST AVENUE"
+   ],
+   "footpath": null,
+   "long_sides": [
+    146.7,
+    326.7
+   ],
+   "stuytown_point": 146.7,
+   "summary": "footpath -, StuyTown point SSE"
+  },
+  "way/278323567": {
+   "addresses": [
+    "370 FIRST AVENUE"
+   ],
+   "footpath": null,
+   "long_sides": [
+    237.6,
+    57.6
+   ],
+   "stuytown_point": 237.6,
+   "summary": "footpath -, StuyTown point WSW"
+  },
+  "way/278323571": {
+   "addresses": [
+    "390 EAST 23RD STREET",
+    "390 FIRST AVENUE"
+   ],
+   "footpath": 151.2,
+   "long_sides": [
+    151.2,
+    331.2
+   ],
+   "stuytown_point": 151.2,
+   "summary": "footpath SSE, StuyTown point SSE"
+  }
+ }
+}

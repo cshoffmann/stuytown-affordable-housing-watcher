@@ -1,0 +1,489 @@
+<title>StuyTown 3D sun view</title>
+<meta name="claude:search" content="A 3D model of Stuyvesant Town and Peter Cooper Village with the real sun and building shadows for any day and hour. Drag to look around, slide the time to watch shadows move, colour every apartment window by sun now, hours of sun that day or a year-round score, show only south-facing windows, and find a unit to see when it is lit and which building shades it. A sunlight and shadow simulator for apartment hunting.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: the 3D scene fills the screen with the controls in a column on the left; on phones the scene stays on top and the controls scroll under it. */
+:root{--bg:#fffdf9;--ink:#231c18;--soft:#6a5d55;--line:#ddd3c8;--fill:#f3ece3;--brick:#9c4128;--on:#fff;--dark:#2c3448;--lit:#ffe27a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1613;--ink:#f4ece4;--soft:#b8a99e;--line:#40362f;--fill:#2a221d;--brick:#f0997c;--on:#231c18;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1b1613;--ink:#f4ece4;--soft:#b8a99e;--line:#40362f;--fill:#2a221d;--brick:#f0997c;--on:#231c18;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;margin:0;text-wrap:balance;letter-spacing:-.01em;line-height:1.15}
+h1{font-size:26px;font-weight:800}
+h2{font-size:18px;font-weight:700}
+p{margin:0}
+main{display:grid;grid-template-columns:370px minmax(0,1fr);height:100dvh}
+#side{grid-row:1;overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) 18px 24px max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:16px;border-right:1px solid var(--line)}
+#stage{position:relative;overflow:hidden;background:linear-gradient(#7fb0dc,#dcebf5)}
+#c{display:block;width:100%;height:100%;touch-action:none;outline-offset:-3px}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#labels span{position:absolute;left:0;top:0;font:600 13px/18px Inter,system-ui,sans-serif;color:#231c18;background:rgba(255,253,249,.88);padding:0 6px;border-radius:9px;white-space:nowrap;will-change:transform}
+#labels .pin{background:#0a5cff;color:#fff;font-size:14px;line-height:24px;border-radius:12px;padding:0 10px}
+#rose{position:absolute;right:max(12px,env(safe-area-inset-right));top:12px;width:112px;height:112px;pointer-events:none}
+#wait{position:absolute;inset:auto 0 45%;text-align:center;color:#231c18;font-weight:600;padding:0 20px}
+#tip{position:absolute;left:0;top:0;background:#231c18;color:#fffdf9;font-size:13px;line-height:18px;padding:5px 9px;border-radius:6px;pointer-events:none;white-space:nowrap;visibility:hidden}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;font-weight:600;font-size:14px;cursor:pointer;line-height:1.2}
+.seg label+label{border-left:1px solid var(--line)}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.seg label:has(:checked){background:var(--brick);color:var(--on)}
+.seg label:has(:focus-visible),button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,#c:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+button,select,input[type=text],input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:var(--fill);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+button{font-size:14px;font-weight:600;cursor:pointer;padding:0 8px}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{border-color:var(--brick);box-shadow:inset 0 0 0 1px var(--brick)}
+.row{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.time{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}
+.time output{font:800 26px/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+header{display:flex;flex-direction:column;gap:6px}
+.when{margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#side>*{flex-shrink:0}
+.soft{color:var(--soft);font-size:13px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--brick)}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--brick);margin:0;flex:none}
+.bars{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center}
+.bars i{grid-column:1/-1;height:10px;border-radius:0 4px 4px 0;background:var(--dark);overflow:hidden;margin-bottom:6px}
+.bars i b{display:block;height:100%;background:var(--lit)}
+.bars strong{font-variant-numeric:tabular-nums}
+.key{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);flex-wrap:wrap}
+.key i{width:16px;height:16px;border-radius:3px;border:1px solid var(--line);flex:none}
+.key .ramp{width:120px;height:14px}
+form{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}
+form button{grid-column:1/-1;background:var(--brick);color:var(--on);border-color:var(--brick)}
+#card{background:var(--fill);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+#card:empty{display:none}
+.so{display:inline-block;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:4px;padding:0 6px;font:600 13px/18px Inter,sans-serif;vertical-align:2px;letter-spacing:0}
+.so.maybe{background:none;color:var(--ink);border-style:dashed}
+.strip{position:relative;display:flex;height:18px;border-radius:3px;overflow:hidden;background:var(--dark)}
+.strip b{position:absolute;top:0;bottom:0;background:var(--lit)}
+.strip u{position:absolute;top:0;bottom:0;width:2px;background:#0a5cff}
+.ends{display:flex;justify-content:space-between}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+details p+p{margin-top:8px}
+a{color:var(--brick)}
+.off{opacity:.45}
+@media (max-width:900px){
+  main{display:block;height:auto}
+  #stage{position:sticky;top:0;height:54dvh;z-index:1}
+  #side{border-right:0;overflow:visible;padding:16px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+  #rose{width:88px;height:88px}
+  h1{font-size:22px}
+}
+</style>
+
+<main>
+  <div id="stage">
+    <p id="wait">Drawing the buildings…</p>
+    <canvas id="c" tabindex="0" role="img" aria-label="3D model of the buildings with sun and shadows. Drag to turn, scroll or pinch to zoom."></canvas>
+    <div id="labels"></div>
+    <svg id="rose" viewBox="0 0 112 112" aria-hidden="true"></svg>
+    <div id="tip"></div>
+  </div>
+  <div id="side">
+    <header>
+      <h1>StuyTown in the sun</h1>
+      <p class="soft">Stuyvesant Town and Peter Cooper Village at their real size and direction, with the real sun. Drag to turn, pinch or scroll to zoom, tap a window. <a href="sun_map.html" id="linkMap">Back to the sun map</a></p>
+    </header>
+
+    <div class="seg" role="radiogroup" aria-label="Colour the windows by">
+      <label><input type="radio" name="mode" id="mNow" value="now" checked>Sun and shadow</label>
+      <label><input type="radio" name="mode" id="mDay" value="day">Hours that day</label>
+      <label><input type="radio" name="mode" id="mYear" value="year">Year-round score</label>
+    </div>
+
+    <div id="timeBox">
+      <div class="when"><span class="time" style="display:block"><output id="clock" for="min"></output></span><span class="soft" id="rise"></span></div>
+      <div class="time"><button id="play" type="button">Play</button><input type="range" id="min" min="300" max="1260" step="10" aria-label="Time of day"></div>
+    </div>
+    <div id="dayBox">
+      <button type="button" id="today" style="margin-bottom:8px">Right now: match what you see outside</button>
+      <div class="row" id="days"></div>
+      <input type="date" id="date" aria-label="Day" style="margin-top:8px">
+    </div>
+
+    <div class="bars" id="bars" aria-live="polite"></div>
+    <div class="key" id="key"></div>
+
+    <div>
+      <label class="check"><input type="checkbox" id="south"><span><b>Only south-facing windows</b> (southeast to southwest)</span></label>
+      <label class="check"><input type="checkbox" id="names" checked><span>Building names</span></label>
+    </div>
+
+    <div class="row" id="views"></div>
+
+    <section style="display:flex;flex-direction:column;gap:10px">
+      <h2>Find a unit</h2>
+      <form id="find" autocomplete="off">
+        <select id="addr" aria-label="Building"></select>
+        <input type="text" id="apt" placeholder="06-H" aria-label="Apartment, like 06-H">
+        <button type="submit">Show it</button>
+      </form>
+      <div id="card" aria-live="polite"></div>
+    </section>
+
+    <details>
+      <summary>What this does and doesn't show</summary>
+      <p class="soft">Outlines are from OpenStreetMap (© OpenStreetMap contributors). Roof heights and ground levels are New York City's own survey (NYC Open Data), with floors 2.8 m apart. The sun's position is NOAA's formula. A window counts as sunlit when the sun is over 2° up, in front of it, and nothing stands in the way: its own wings, the rest of the complex, or a building outside within 600 m.</p>
+      <p class="soft">Window spacing is drawn evenly, not surveyed. Trees aren't counted here, and only the few OpenStreetMap has are drawn: in summer they take real sun off floors 1 to 5. The year-round score does allow for them. Clouds aren't counted anywhere.</p>
+      <p class="soft">Which letter sits where is worked out in the sun map; “might” means that building's lettering isn't settled yet. <span id="built"></span></p>
+    </details>
+  </div>
+</main>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>__three.min.js__</script>
+<script>__OrbitControls.js__</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const D = JSON.parse($('data').textContent), B = D.buildings, W = D.walls, RAD = Math.PI / 180;
+const COMPASS = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+const SOUTH = new Set(["SE","SSE","S","SSW","SW"]);
+const compass = deg => COMPASS[Math.round(deg / 22.5) % 16];
+const STREETS = {"STUYVESANT OVAL":"Oval","EAST 14TH STREET":"E 14th","EAST 20TH STREET":"E 20th","EAST 23RD STREET":"E 23rd","FIRST AVENUE":"First Ave","AVENUE C":"Ave C","PETER COOPER ROAD":"Peter Cooper Rd","14TH STREET LOOP":"14th St Loop"};
+const short = a => { for (const k in STREETS) if (a.endsWith(k)) return a.replace(k, STREETS[k]); return a; };
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock = m => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(Math.floor(m % 60)).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+const hoursText = h => h < 0.05 ? 'no sun' : `${h.toFixed(1)} h of sun`;
+
+// ------------------------------------------------------------ state
+const year = +(D.built_utc || '2026').slice(0, 4);
+const state = {mode:'now', date:`${year}-12-21`, min:600, south:false, names:true, unit:null};
+try { const s = JSON.parse(localStorage.getItem('sun3d') || '{}'); for (const k of ['mode','date','min','south','names']) if (k in s) state[k] = s[k]; } catch (e) {}
+const save = () => { try { const {mode, date, min, south, names} = state; localStorage.setItem('sun3d', JSON.stringify({mode, date, min, south, names})); } catch (e) {} };
+
+// ------------------------------------------------------------ the sun (NOAA's formulas, as in geo.py)
+function sunAt(ms){
+  const jc = (ms / 864e5 + 2440587.5 - 2451545) / 36525, sin = Math.sin, cos = Math.cos;
+  const L0 = (280.46646 + jc * (36000.76983 + jc * 0.0003032)) % 360, M = (357.52911 + jc * (35999.05029 - 0.0001537 * jc)) * RAD;
+  const ecc = 0.016708634 - jc * (0.000042037 + 0.0000001267 * jc);
+  const C = sin(M) * (1.914602 - jc * (0.004817 + 0.000014 * jc)) + sin(2 * M) * (0.019993 - 0.000101 * jc) + sin(3 * M) * 0.000289;
+  const om = (125.04 - 1934.136 * jc) * RAD, app = (L0 + C - 0.00569 - 0.00478 * sin(om)) * RAD;
+  const ob = (23 + (26 + (21.448 - jc * (46.815 + jc * (0.00059 - jc * 0.001813))) / 60) / 60 + 0.00256 * cos(om)) * RAD;
+  const dec = Math.asin(sin(ob) * sin(app)), y = Math.tan(ob / 2) ** 2, l = L0 * RAD;
+  const eq = 4 / RAD * (y * sin(2 * l) - 2 * ecc * sin(M) + 4 * ecc * y * sin(M) * cos(2 * l) - 0.5 * y * y * sin(4 * l) - 1.25 * ecc * ecc * sin(2 * M));
+  const solar = (((ms / 6e4) % 1440 + eq + 4 * D.lon) % 1440 + 1440) % 1440, ha = (solar / 4 - 180) * RAD, phi = D.lat * RAD;
+  const el = Math.asin(sin(phi) * sin(dec) + cos(phi) * cos(dec) * cos(ha));
+  const az = Math.atan2(-cos(dec) * sin(ha), sin(dec) * cos(phi) - cos(dec) * cos(ha) * sin(phi));
+  return {az: (az / RAD + 360) % 360, el: el / RAD};
+}
+const nyParts = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York', hourCycle:'h23', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric'});
+function midnight(date){ // that day's midnight in New York, as if its noon clock ran all day (daylight never spans the change)
+  const [y, m, d] = date.split('-').map(Number), noon = Date.UTC(y, m - 1, d, 17), p = {};
+  nyParts.formatToParts(noon).forEach(x => p[x.type] = +x.value);
+  return Date.UTC(y, m - 1, d) - (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - noon);
+}
+const sunNow = () => sunAt(midnight(state.date) + state.min * 6e4);
+
+// ------------------------------------------------------------ which windows are lit
+// For the sun's direction, the height the shadow reaches on each wall: a window above it is in sun.
+const nW = W.length, wx = new Float64Array(nW), wy = new Float64Array(nW), wall = [];
+W.forEach(([b, address, facing, [x1, y1, x2, y2], score], i) => {
+  const L = Math.hypot(x2 - x1, y2 - y1) || 1; let nx = (y2 - y1) / L, ny = -(x2 - x1) / L;
+  if (nx * Math.sin(facing * RAD) + ny * Math.cos(facing * RAD) < 0) { nx = -nx; ny = -ny; }
+  wx[i] = (x1 + x2) / 2 + nx * 0.4; wy[i] = (y1 + y2) / 2 + ny * 0.4;
+  const top = address && D.addresses[address] ? D.addresses[address].top : B[b].top, dir = compass(facing);
+  wall.push({b, address, facing, L, nx, ny, x1, y1, x2, y2, score, top, dir, south: SOUTH.has(dir)});
+});
+const edges = []; // x1, y1, x2, y2, height, building (-1: outside the complex)
+const addEdges = (ring, h, b) => ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length]; if (p[0] !== q[0] || p[1] !== q[1]) edges.push([p[0], p[1], q[0], q[1], h, b]); });
+B.forEach((b, i) => addEdges(b.ring, b.height, i));
+[...D.around.buildings, ...D.around.chimneys].forEach(([h, ring]) => addEdges(ring, h, -1));
+const NONE = 1e6; // out of the sun's reach altogether
+function shadowHeights({az, el}, by){
+  const out = new Float32Array(nW).fill(NONE); if (el <= 2) return out;
+  const dx = Math.sin(az * RAD), dy = Math.cos(az * RAD), tan = Math.tan(el * RAD), across = new Float64Array(nW), order = [];
+  for (let i = 0; i < nW; i++) if (Math.abs(((az - W[i][2]) % 360 + 540) % 360 - 180) < 80) { out[i] = -NONE; across[i] = wx[i] * dy - wy[i] * dx; order.push(i); }
+  order.sort((a, b) => across[a] - across[b]); const sorted = order.map(i => across[i]);
+  for (const [x1, y1, x2, y2, h, b] of edges) {
+    const p1 = x1 * dy - y1 * dx, p2 = x2 * dy - y2 * dx; if (p1 === p2) continue;
+    const lo = Math.min(p1, p2), hi = Math.max(p1, p2); let a = 0, z = sorted.length;
+    while (a < z) { const m = (a + z) >> 1; if (sorted[m] < lo) a = m + 1; else z = m; }
+    const t1 = x1 * dx + y1 * dy, t2 = x2 * dx + y2 * dy;
+    for (; a < sorted.length && sorted[a] <= hi; a++) {
+      const i = order[a], d = t1 + (t2 - t1) * (sorted[a] - p1) / (p2 - p1) - (wx[i] * dx + wy[i] * dy);
+      if (d <= 0 || d > D.reach) continue;
+      const s = h - Math.max(d, 0.3) * tan; if (s > out[i]) { out[i] = s; if (by) by[i] = b; }
+    }
+  }
+  return out;
+}
+const zOf = (w, f) => B[w.b].main_z + f * D.floor_h;
+const dayCache = {};
+function dayOf(date){ // shadow heights every 10 minutes, and hours of sun by wall and floor
+  if (dayCache[date]) return dayCache[date];
+  const t0 = midnight(date), steps = [], hours = new Float32Array(nW * 16); let rise = null, set = null;
+  for (let m = 240; m < 1320; m++) { const up = sunAt(t0 + m * 6e4).el > -0.833; if (up && rise === null) rise = m; if (up) set = m; }
+  for (let m = 5; m < 1440; m += 10) { const s = sunAt(t0 + m * 6e4); if (s.el <= 2) continue;
+    const z = shadowHeights(s); steps.push({m, z});
+    wall.forEach((w, i) => { if (z[i] === NONE) return; for (let f = w.top; f >= 0 && zOf(w, f) >= z[i]; f--) hours[i * 16 + f] += 1 / 6; }); }
+  return dayCache[date] = {steps, hours, rise, set};
+}
+
+// ------------------------------------------------------------ who lives behind each wall
+const wallUnits = wall.map(() => []);
+for (const a in D.addresses) { const A = D.addresses[a]; for (const line in A.lines) for (const [s, p] of A.lines[line].spots) for (const w of A.spots[s].walls) wallUnits[w].push({address: a, line, spot: s, p}); }
+wallUnits.forEach(u => u.sort((a, b) => b.p - a.p));
+
+// ------------------------------------------------------------ the 3D scene
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas: $('c'), antialias: true, alpha: true}); }
+catch (e) { $('wait').textContent = "This browser can't draw 3D: WebGL is off. Try Chrome, Safari, Edge or Firefox with graphics acceleration on."; throw e; }
+const T = THREE, small = Math.min(innerWidth, innerHeight) < 700;
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputEncoding = T.sRGBEncoding; renderer.setClearColor(0, 0);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+const scene = new T.Scene(), camera = new T.PerspectiveCamera(36, 1, 4, 6000), controls = new T.OrbitControls(camera, $('c'));
+scene.fog = new T.Fog('#dcebf5', 1300, 3600);
+Object.assign(controls, {maxPolarAngle: 1.5, minDistance: 40, maxDistance: 2600, enableDamping: !still, dampingFactor: 0.12, screenSpacePanning: false});
+const lin = c => new T.Color(c).convertSRGBToLinear();
+const v3 = (x, y, z) => new T.Vector3(x, z, -y); // metres east, north, up -> three.js
+const hemi = new T.HemisphereLight(lin('#cfe0ff'), lin('#8f8172'), 0.6), sun = new T.DirectionalLight('#fff', 1); scene.add(hemi, sun, sun.target);
+sun.castShadow = true; sun.shadow.mapSize.set(small ? 2048 : 4096, small ? 2048 : 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.35;
+
+const area = r => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0);
+const tidy = ring => { const r = ring.filter((p, i) => { const q = ring[(i + 1) % ring.length]; return p[0] !== q[0] || p[1] !== q[1]; }); return area(r) < 0 ? r.reverse() : r; };
+const land = (x, y) => D.slope[0] * x + D.slope[1] * y + D.slope[2]; // the ground: one even slope, from the city's survey
+class Shape { // builds one mesh out of many flat faces, each part keeping its own colour
+  constructor(){ this.pos = []; this.nor = []; this.col = []; this.parts = []; }
+  // every point is given as height above its own ground (flat things), or as a true height (blocks)
+  tri(a, b, c, n){ this.pos.push(...a, ...b, ...c); for (let i = 0; i < 3; i++) this.nor.push(...n); }
+  part(kind, start){ this.parts.push([kind, start, this.pos.length / 3]); }
+  flat(ring, z, kind){ const s = this.pos.length / 3, r = tidy(ring); if (r.length < 3) return;
+    T.ShapeUtils.triangulateShape(r.map(p => new T.Vector2(p[0], p[1])), []).forEach(t => this.tri(...t.map(i => [r[i][0], z === null ? land(r[i][0], r[i][1]) : z, -r[i][1]]), [0, 1, 0])); this.part(kind, s); }
+  block(ring, z0, z1, side, roof){ const s = this.pos.length / 3, r = tidy(ring); if (r.length < 3) return;
+    r.forEach((p, i) => { const q = r[(i + 1) % r.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]), n = [(q[1] - p[1]) / L, 0, (q[0] - p[0]) / L];
+      const a = [p[0], z0, -p[1]], b = [q[0], z0, -q[1]], c = [q[0], z1, -q[1]], d = [p[0], z1, -p[1]]; this.tri(a, b, c, n); this.tri(a, c, d, n); });
+    this.part(side, s); this.flat(ring, z1, roof); }
+  ribbon(line, w, kind){ const s = this.pos.length / 3;
+    for (let i = 0; i + 1 < line.length; i++) { const [p, q] = [line[i], line[i + 1]], L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (!L) continue;
+      const ux = (q[0] - p[0]) / L * w / 2, uy = (q[1] - p[1]) / L * w / 2, k = 0.4, P = [p[0] - ux * k, p[1] - uy * k], Q = [q[0] + ux * k, q[1] + uy * k];
+      const on = (x, y) => [x, land(x, y), -y], a = on(P[0] + uy, P[1] - ux), b = on(Q[0] + uy, Q[1] - ux), c = on(Q[0] - uy, Q[1] + ux), d = on(P[0] - uy, P[1] + ux); this.tri(a, b, c, [0, 1, 0]); this.tri(a, c, d, [0, 1, 0]); }
+    this.part(kind, s); }
+  mesh(order){ const g = new T.BufferGeometry(); for (const [k, a] of [['position', this.pos], ['normal', this.nor]]) g.setAttribute(k, new T.Float32BufferAttribute(a, 3));
+    g.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(this.pos.length), 3));
+    const m = new T.Mesh(g, new T.MeshLambertMaterial({vertexColors: true})); m.receiveShadow = true; m.userData.parts = this.parts;
+    if (order !== undefined) { m.renderOrder = order; m.material.depthWrite = false; m.material.side = T.DoubleSide; } else m.castShadow = true; // ground layers paint over each other
+    scene.add(m); return m; }
+}
+const paint = (m, palette) => { const c = m.geometry.attributes.color; for (const [k, a, b] of m.userData.parts) { const q = lin(palette[k]); for (let i = a; i < b; i++) c.setXYZ(i, q.r, q.g, q.b); } c.needsUpdate = true; };
+
+const pts = B.flatMap(b => b.ring), mid = a => (Math.min(...a) + Math.max(...a)) / 2, CX = mid(pts.map(p => p[0])), CY = mid(pts.map(p => p[1]));
+const ground = new Shape(), R0 = 4200;
+ground.flat([[-R0, -R0], [R0, -R0], [R0, R0], [-R0, R0]], null, 'ground');
+const shore = D.around.coast.length ? [...D.around.coast[0], ...D.around.coast.slice(1).flat()] : [];
+if (shore.length) ground.flat([...shore, [R0, shore[shore.length - 1][1]], [R0, shore[0][1]]], null, 'water');
+const WIDE = {primary: 13, secondary: 11, tertiary: 10, residential: 9, unclassified: 8, motorway: 9, service: 5};
+D.around.green.forEach(r => ground.flat(r, null, 'green')); D.around.play.forEach(r => ground.flat(r, null, 'play')); ground.flat(D.oval, null, 'lawn');
+D.around.paths.forEach(l => ground.ribbon(l, 2.6, 'path')); D.around.roads.forEach(r => ground.ribbon(r[2], WIDE[r[1]] || 8, 'road'));
+const groundMesh = ground.mesh(-10);
+const ours = new Shape(); B.forEach(b => ours.block(b.ring, b.base - 4, b.height, b.complex === 'Stuy Town' ? 'st' : 'pcv', 'roof'));
+D.around.roofs.forEach(r => { const [x, y] = [mid(r.map(p => p[0])), mid(r.map(p => p[1]))], b = B.find(q => inside(q.ring, x, y)); if (b) ours.block(r, b.height, b.height + 3.5, 'bulk', 'roof'); });
+const oursMesh = ours.mesh();
+const others = new Shape(); [...D.around.buildings, ...D.around.chimneys].forEach(([h, r]) => others.block(r, Math.min(land(r[0][0], r[0][1]) - 6, h - 1), h, 'other', 'otherRoof')); const othersMesh = others.mesh();
+function inside(r, x, y){ let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }
+{ const g = new T.IcosahedronGeometry(4.2, 1), trees = new T.InstancedMesh(g, new T.MeshLambertMaterial({color: lin('#5f8046')}), D.around.trees.length), m = new T.Matrix4();
+  D.around.trees.forEach(([x, y], i) => trees.setMatrixAt(i, m.makeScale(1, 1.25, 1).setPosition(v3(x, y, land(x, y) + 7)))); scene.add(trees); }
+
+// street names, flat on the ground
+{ const G = D.grid_bearing * RAD, U = [Math.cos(G), -Math.sin(G)], V = [Math.sin(G), Math.cos(G)], uv = list => list.map(p => [p[0] * U[0] + p[1] * U[1], p[0] * V[0] + p[1] * V[1]]);
+  const st = uv(B.filter(b => b.complex === 'Stuy Town').flatMap(b => b.ring)), pc = uv(B.filter(b => b.complex !== 'Stuy Town').flatMap(b => b.ring)), lo = (a, k) => Math.min(...a.map(p => p[k])), hi = (a, k) => Math.max(...a.map(p => p[k]));
+  const text = (words, u, v, up) => { const c = document.createElement('canvas'); c.width = 1024; c.height = 128; const x = c.getContext('2d'); x.font = '800 92px Archivo, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(words, 512, 68);
+    const m = new T.Mesh(new T.PlaneGeometry(176, 22), new T.MeshBasicMaterial({map: new T.CanvasTexture(c), transparent: true, depthWrite: false, opacity: 0.92})); m.renderOrder = -5;
+    m.rotation.set(-Math.PI / 2, 0, -G + (up ? Math.PI / 2 : 0), 'YXZ'); m.rotation.order = 'YXZ'; m.rotation.set(-Math.PI / 2, -G + (up ? Math.PI / 2 : 0), 0);
+    { const x = u * U[0] + v * V[0], y = u * U[1] + v * V[1]; m.position.copy(v3(x, y, land(x, y) + 1.2)); } scene.add(m); };
+  const um = (lo(st, 0) + hi(st, 0)) / 2;
+  text('East 14th Street', um, lo(st, 1) - 26); text('East 20th Street', um, (hi(st, 1) + lo(pc, 1)) / 2); text('East 23rd Street', (lo(pc, 0) + hi(pc, 0)) / 2, hi(pc, 1) + 26);
+  text('First Avenue', lo(st, 0) - 30, (lo(st, 1) + hi(st, 1)) / 2, true); text('Avenue C', hi(st, 0) + 30, (lo(st, 1) + hi(st, 1)) / 2, true); }
+
+// windows: one small panel each, coloured by its wall and floor
+const spec = []; wall.forEach((w, i) => { if (w.L < 1.4) return; const n = Math.max(1, Math.round(w.L / 2.9)); for (let f = 0; f <= w.top; f++) for (let k = 0; k < n; k++) spec.push([i, f, (k + 0.5) / n, w.L / n]); });
+const panes = new T.InstancedMesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({toneMapped: false}), spec.length); panes.frustumCulled = false;
+{ const m = new T.Matrix4(), up = new T.Vector3(0, 1, 0);
+  spec.forEach(([i, f, k, width], n) => { const w = wall[i]; let along = new T.Vector3(w.x2 - w.x1, 0, -(w.y2 - w.y1)).normalize(); const out = new T.Vector3(w.nx, 0, -w.ny);
+    if (new T.Vector3().crossVectors(along, up).dot(out) < 0) along.negate();
+    m.makeBasis(along.multiplyScalar(width), up.clone().multiplyScalar(D.floor_h), out); m.setPosition(v3(w.x1 + (w.x2 - w.x1) * k + w.nx * 0.14, w.y1 + (w.y2 - w.y1) * k + w.ny * 0.14, zOf(w, f))); panes.setMatrixAt(n, m); });
+  panes.instanceColor = new T.InstancedBufferAttribute(new Float32Array(spec.length * 3), 3); }
+scene.add(panes);
+const paneSize = (w, h) => { const p = panes.geometry.attributes.position; [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([x, y], i) => p.setXYZ(i, x * w / 2, y * h / 2, 0)); p.needsUpdate = true; };
+
+// ------------------------------------------------------------ colour
+const RAMP = ['#2c3448', '#5f5a63', '#a77f4d', '#eba534', '#ffe27a'].map(lin), DARK = RAMP[0], LIT = RAMP[4];
+const ramp = t => { const x = Math.max(0, Math.min(0.9999, t)) * 4, i = Math.floor(x); return RAMP[i].clone().lerp(RAMP[i + 1], x - i); };
+const REAL = {ground: '#b9b0a2', water: '#5b8aa0', green: '#86a566', lawn: '#79a04f', play: '#bf9168', path: '#ddd4c4', road: '#8b8882', st: '#a9573f', pcv: '#bd7450', roof: '#a39c92', bulk: '#94503c', other: '#c4bcb0', otherRoof: '#b1a99d'};
+const MODEL = {...REAL, st: '#d9d3c9', pcv: '#d9d3c9', roof: '#c4bdb2', bulk: '#c4bdb2', other: '#cdc7bd', otherRoof: '#bdb6ab'};
+const FULL_DAY = 8;
+let nowZ = null, nowBy = null;
+function value(i, f){ const w = wall[i]; // 0..1 for the current view
+  return state.mode === 'now' ? (zOf(w, f) >= nowZ[i] ? 1 : 0) : state.mode === 'day' ? dayOf(state.date).hours[i * 16 + f] / FULL_DAY : w.score[Math.min(Math.max(f, 1), w.score.length) - 1] / 100; }
+function recolor(){
+  const c = panes.instanceColor, faded = lin(state.mode === 'now' ? '#7f4433' : '#cbc4b9'), sum = {true: [0, 0], false: [0, 0]};
+  let last = -1, col = null;
+  spec.forEach(([i, f], n) => { const key = i * 16 + f; if (key !== last) { last = key; const v = value(i, f), w = wall[i]; col = state.south && !w.south ? faded : state.mode === 'now' ? (v ? LIT : DARK) : ramp(v); last = key; col.v = v; }
+    const s = sum[wall[i].south]; s[0] += value(i, f); s[1]++; c.setXYZ(n, col.r, col.g, col.b); });
+  c.needsUpdate = true;
+  const avg = k => sum[k][0] / (sum[k][1] || 1), say = v => state.mode === 'now' ? `${Math.round(v * 100)}% in sun` : state.mode === 'day' ? `${(v * FULL_DAY).toFixed(1)} h of sun` : `score ${Math.round(v * 100)}`;
+  $('bars').innerHTML = [['South-facing windows', avg(true)], ['All other windows', avg(false)]].map(([t, v]) => `<span>${t}</span><strong>${say(v)}</strong><i><b style="width:${Math.min(100, v * 100).toFixed(1)}%"></b></i>`).join('');
+}
+
+// ------------------------------------------------------------ light and shadows
+const corners = pts.flatMap((p, i) => i % 3 ? [] : [v3(p[0], p[1], 0), v3(p[0], p[1], 46)]), centre = v3(CX, CY, 0);
+function lightFrom(az, el, shadows){
+  const dir = new T.Vector3(Math.sin(az * RAD) * Math.cos(el * RAD), Math.sin(el * RAD), -Math.cos(az * RAD) * Math.cos(el * RAD));
+  sun.target.position.copy(centre); sun.position.copy(centre).addScaledVector(dir, 1800); sun.castShadow = shadows;
+  const x = new T.Vector3(0, 1, 0).cross(dir).normalize(), y = dir.clone().cross(x), cam = sun.shadow.camera, q = new T.Vector3(); let [l, r, b, t] = [1e9, -1e9, 1e9, -1e9];
+  corners.forEach(p => { q.copy(p).sub(centre); const a = q.dot(x), c = q.dot(y); l = Math.min(l, a); r = Math.max(r, a); b = Math.min(b, c); t = Math.max(t, c); });
+  Object.assign(cam, {left: l - 130, right: r + 130, bottom: b - 60, top: t + 60, near: 10, far: 3600}); cam.updateProjectionMatrix();
+  renderer.shadowMap.needsUpdate = true;
+}
+let sky = ['#7fb0dc', '#dcebf5']; // overhead, and down at the horizon
+const mix = (a, b, t) => new T.Color(a).lerp(new T.Color(b), Math.max(0, Math.min(1, t)));
+function light(){
+  const {az, el} = sunNow();
+  if (state.mode === 'now') {
+    const up = Math.max(0, Math.min(1, (el + 1) / 10)), dusk = (el + 8) / 8, high = (el - 2) / 22;
+    lightFrom(az, Math.max(el, 0.5), el > 0); sun.intensity = el > 0 ? 0.35 + 0.95 * up : 0; sun.color.copy(mix('#ffa25e', '#fff4e2', high).convertSRGBToLinear()); hemi.intensity = 0.16 + 0.42 * Math.max(0, Math.min(1, dusk));
+    const top = el < 0 ? mix('#101a30', '#5d7196', dusk) : mix('#5d7196', '#78abd9', high), low = el < 0 ? mix('#22304d', '#f0b488', dusk) : mix('#f0b488', '#dcebf5', high);
+    sky = [`#${top.getHexString()}`, `#${low.getHexString()}`]; scene.fog.color.copy(low); // fog is mixed in after the sRGB step
+  } else { lightFrom(200, 55, false); sun.intensity = 0.5; sun.color.set('#fff'); hemi.intensity = 0.72; sky = ['#b9cfe0', '#eef2f2']; scene.fog.color.set('#eef2f2'); }
+}
+
+// ------------------------------------------------------------ labels, compass
+const names = B.map(b => { const e = document.createElement('span'), by = {}; b.addresses.map(short).forEach(x => (by[x.replace(/^\S+ /, '')] ||= []).push(parseInt(x)));
+  e.textContent = Object.entries(by).map(([st, n]) => { n.sort((a, c) => a - c); return `${n[0]}${n.length > 1 ? '–' + n[n.length - 1] : ''} ${st}`; }).join(' / '); $('labels').append(e);
+  return {e, at: v3(mid(b.ring.map(p => p[0])), mid(b.ring.map(p => p[1])), b.height + 5), w: 0}; });
+const pin = document.createElement('span'); pin.className = 'pin'; pin.hidden = true; $('labels').append(pin); let pinAt = null;
+function place(){
+  const w = $('stage').clientWidth, h = $('stage').clientHeight, used = [], q = new T.Vector3();
+  const put = (e, at, width, force) => { q.copy(at).project(camera); const x = (q.x + 1) / 2 * w, y = (1 - q.y) / 2 * h, box = [x - width / 2 - 3, y - 13, x + width / 2 + 3, y + 13];
+    const ok = q.z < 1 && x > 0 && x < w && y > 0 && y < h && (force || (!used.some(b => b[0] < box[2] && b[2] > box[0] && b[1] < box[3] && b[3] > box[1]) && !(x > w - 125 && y < 130)));
+    e.style.visibility = ok ? '' : 'hidden'; if (ok) { used.push(box); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`; } };
+  const horizon = h / 2 * (1 - Math.tan(Math.asin(Math.max(-1, Math.min(1, (camera.position.y - controls.target.y) / camera.position.distanceTo(controls.target))))) / Math.tan(camera.fov * RAD / 2));
+  $('stage').style.background = `linear-gradient(${sky[0]} ${(horizon - h * 0.6).toFixed(0)}px,${sky[1]} ${horizon.toFixed(0)}px)`;
+  pin.hidden = !pinAt; if (pinAt) put(pin, pinAt, pin.offsetWidth, true);
+  if (state.names) names.map(n => [n, n.at.distanceTo(camera.position)]).sort((a, b) => a[1] - b[1]).forEach(([n]) => put(n.e, n.at, n.w || (n.w = n.e.offsetWidth)));
+  else names.forEach(n => n.e.style.visibility = 'hidden');
+  const turn = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z) / RAD, {az, el} = sunNow(), at = (deg, r) => [56 + r * Math.sin((deg + turn) * RAD), 56 - r * Math.cos((deg + turn) * RAD)].map(v => v.toFixed(1));
+  const arc = (a, b, r) => `M${at(a, r)} A${r},${r} 0 0 1 ${at(b, r)}`, s = at(az, 27 * Math.cos(Math.max(0, el) * RAD));
+  $('rose').innerHTML = `<circle cx="56" cy="56" r="54" fill="rgba(255,253,249,.9)"/><path d="${arc(123.75, 236.25, 46)}" fill="none" stroke="#9c4128" stroke-width="14"/><circle cx="56" cy="56" r="29" fill="none" stroke="#c9bdb0"/>`
+    + ['N', 'E', 'S', 'W'].map((t, i) => { const [x, y] = at(i * 90, t === 'S' ? 46 : 44); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Archivo,sans-serif" font-weight="800" font-size="${t === 'N' ? 17 : 13}" fill="${t === 'S' ? '#fff' : '#231c18'}">${t}</text>`; }).join('')
+    + (el > 0 && state.mode === 'now' ? `<path d="M56,56 L${s}" stroke="#d98a00" stroke-width="2"/><circle cx="${s[0]}" cy="${s[1]}" r="7" fill="#ffc62e" stroke="#7a4d00" stroke-width="1.5"/>` : '');
+}
+
+// ------------------------------------------------------------ drawing and camera moves
+let dirty = true, flight = null, follow = false;
+const draw = () => { dirty = true; };
+function size(){ const s = $('stage'); renderer.setSize(s.clientWidth, s.clientHeight, false); camera.aspect = s.clientWidth / s.clientHeight; camera.updateProjectionMatrix(); draw(); }
+function frame(now){ requestAnimationFrame(frame);
+  if (flight) { const t = Math.max(0, Math.min(1, (now - flight.start) / flight.ms)), k = t * t * (3 - 2 * t); controls.target.lerpVectors(flight.t0, flight.t1, k); const a = flight.a0 + (flight.a1 - flight.a0) * k, e = flight.e0 + (flight.e1 - flight.e0) * k, d = flight.d0 * (flight.d1 / flight.d0) ** k;
+    camera.position.copy(controls.target).add(v3(Math.sin(a) * Math.cos(e) * d, Math.cos(a) * Math.cos(e) * d, Math.sin(e) * d)); dirty = true; if (t === 1) flight = null; }
+  if (controls.update()) dirty = true;
+  if (dirty) { dirty = false; renderer.render(scene, camera); place(); } }
+function look(bearing, el, dist, target, quick){ const o = camera.position.clone().sub(controls.target), d0 = o.length() || 1, a1 = bearing * RAD; let a0 = Math.atan2(o.x, -o.z); while (a0 - a1 > Math.PI) a0 -= 2 * Math.PI; while (a1 - a0 > Math.PI) a0 += 2 * Math.PI;
+  flight = {start: performance.now(), ms: still || quick ? 1 : 900, t0: controls.target.clone(), t1: target, a0, a1, e0: Math.asin(Math.max(-1, Math.min(1, o.y / d0))), e1: el * RAD, d0, d1: dist}; }
+const far = () => { const v = camera.fov * RAD / 2, hz = Math.atan(Math.tan(v) * camera.aspect); return 400 / Math.sin(Math.min(v * 1.15, hz)); };
+const middle = v3(CX, CY, 15);
+const VIEWS = {south: ['South side', () => look(205, 30, far(), middle)], north: ['North side', () => look(25, 30, far(), middle)], above: ['From above', () => look(180, 88.5, far() * 1.12, middle)],
+  sun: ['From the sun', () => { const s = sunNow(); if (state.mode !== 'now') setMode('now'); look(s.az, Math.max(4, s.el), far(), middle); follow = true; }]};
+$('views').innerHTML = Object.entries(VIEWS).map(([k, v]) => `<button type="button" data-v="${k}">${v[0]}</button>`).join('');
+$('views').addEventListener('click', e => { const v = e.target.dataset.v; if (v) { follow = false; VIEWS[v][1](); } });
+controls.addEventListener('start', () => { flight = null; follow = false; });
+
+// ------------------------------------------------------------ a chosen unit
+const frameMesh = new T.Mesh(new T.BufferGeometry(), new T.MeshBasicMaterial({color: lin('#0a5cff'), side: T.DoubleSide})); frameMesh.frustumCulled = false; scene.add(frameMesh);
+function outline(walls, f){ const p = [];
+  walls.forEach(i => { const w = wall[i], h = D.floor_h / 2, z = zOf(w, f), th = 0.4, ax = (w.x2 - w.x1) / w.L, ay = (w.y2 - w.y1) / w.L;
+    const at = (s, y) => { const q = v3((w.x1 + w.x2) / 2 + ax * s + w.nx * 0.3, (w.y1 + w.y2) / 2 + ay * s + w.ny * 0.3, z + y); return [q.x, q.y, q.z]; };
+    const quad = (a, b, c, d) => p.push(...at(a, c), ...at(b, c), ...at(b, d), ...at(a, c), ...at(b, d), ...at(a, d)), L = w.L / 2;
+    quad(-L, L, h - th, h); quad(-L, L, -h, -h + th); quad(-L, -L + th, -h, h); quad(L - th, L, -h, h); });
+  frameMesh.geometry.setAttribute('position', new T.Float32BufferAttribute(p, 3)); }
+const floorName = f => f < 1 ? 'Main' : String(f).padStart(2, '0');
+function choose(address, line, floor, spot, fly){
+  const A = D.addresses[address], L = A.lines[line]; if (spot === undefined) spot = L.spots[0][0];
+  state.unit = {address, line, floor: Math.max(0, Math.min(A.top, floor)), spot}; const walls = A.spots[spot].walls, f = state.unit.floor;
+  outline(walls, f); const n = walls.length || 1, x = walls.reduce((s, i) => s + (wx[i] + wall[i].nx * 2) / n, 0), y = walls.reduce((s, i) => s + (wy[i] + wall[i].ny * 2) / n, 0), z = walls.length ? zOf(wall[walls[0]], f) : 10;
+  pinAt = v3(x, y, z + 9); pin.textContent = `${short(address)} ${f < 1 ? 'Main-' : floorName(f) + '-'}${line}`;
+  $('addr').value = address; $('apt').value = `${f < 1 ? '0M' : floorName(f)}-${line}`;
+  if (fly) { const e = walls.reduce((s, i) => [s[0] + wall[i].nx * wall[i].L, s[1] + wall[i].ny * wall[i].L], [0, 0]); follow = false; look(Math.atan2(e[0], e[1]) / RAD, 34, 190, v3(x, y, z)); }
+  card(); draw();
+}
+function card(){
+  const u = state.unit; if (!u) return; const A = D.addresses[u.address], L = A.lines[u.line], sp = A.spots[u.spot], walls = sp.walls, f = u.floor, day = dayOf(state.date);
+  const lit = day.steps.filter(s => walls.some(i => s.z[i] !== NONE && zOf(wall[i], f) >= s.z[i])).map(s => s.m), runs = [];
+  lit.forEach(m => { const r = runs[runs.length - 1]; if (r && m - r[1] < 11) r[1] = m; else runs.push([m, m]); });
+  const pct = m => ((m - 300) / 960 * 100).toFixed(2), hours = lit.length / 6, dayName = new Date(state.date + 'T12:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+  const p = L.spots.filter(s => s[0] === u.spot).reduce((t, s) => t + s[1], 0), other = L.spots.filter(([s]) => A.spots[s].faces.join() !== sp.faces.join()), chance = Math.round(other.reduce((t, s) => t + s[1], 0) * 100);
+  const south = sp.faces.some(x => SOUTH.has(x)), sun = sunNow(); let now = '';
+  if (state.mode === 'now') { const ahead = walls.filter(i => nowZ[i] !== NONE);
+    now = sun.el <= 2 ? 'The sun is down, or too low to count.' : !ahead.length ? `At ${clock(state.min)} the sun is behind the building.` : ahead.some(i => zOf(wall[i], f) >= nowZ[i]) ? `<b>In sun at ${clock(state.min)}.</b>` :
+      `<b>In shade at ${clock(state.min)}</b>, behind ${[...new Set(ahead.map(i => nowBy[i] < 0 ? 'a building outside the complex' : nowBy[i] === wall[i].b ? 'its own building' : B[nowBy[i]].addresses.slice(0, 1).map(short).join()))].join(' and ')}.`; }
+  $('card').innerHTML = `<h2>${short(u.address)} · ${floorName(f)}-${u.line} ${south ? `<span class="so ${L.south < .8 ? 'maybe' : ''}">${L.south < .8 ? 'South?' : 'South'}</span>` : ''}</h2>
+    <p>Windows face <b>${sp.faces.join(' and ')}</b>${chance >= 20 ? `, but there's a ${chance}% chance this line is on another side (${[...new Set(other.map(([s]) => A.spots[s].faces.join('+')))].slice(0, 2).join(' or ')})` : ` (${L.conf})`}.</p>
+    ${now ? `<p>${now}</p>` : ''}
+    <div><div class="strip" role="img" aria-label="Sun through the day">${runs.map(([a, b]) => `<b style="left:${pct(a - 5)}%;width:${((b - a + 10) / 9.6).toFixed(2)}%"></b>`).join('')}${state.mode === 'now' ? `<u style="left:${pct(state.min)}%"></u>` : ''}</div><div class="ends soft"><span>5 am</span><span>1 pm</span><span>9 pm</span></div></div>
+    <p>${dayName}: <b>${hoursText(hours)}</b>${runs.length ? ', ' + runs.map(([a, b]) => `${clock(a - 5)} to ${clock(b + 5)}`).join(' and ') : ''}.</p>
+    <p>Year-round sun score: <b>${L.score[Math.max(0, Math.min(L.score.length, Math.max(1, f)) - 1)]} of 100</b>.</p>`;
+}
+const ray = new T.Raycaster();
+function under(e){ const r = $('c').getBoundingClientRect(); ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camera);
+  const hit = ray.intersectObjects([oursMesh, othersMesh])[0]; if (!hit || hit.object !== oursMesh || Math.abs(hit.face.normal.y) > 0.5) return null;
+  const x = hit.point.x, y = -hit.point.z; let best = null, bd = 1.5;
+  wall.forEach((w, i) => { if (w.nx * hit.face.normal.x - w.ny * hit.face.normal.z < 0.9) return; const t = Math.max(0, Math.min(1, ((x - w.x1) * (w.x2 - w.x1) + (y - w.y1) * (w.y2 - w.y1)) / (w.L * w.L))), d = Math.hypot(x - w.x1 - t * (w.x2 - w.x1), y - w.y1 - t * (w.y2 - w.y1)); if (d < bd) { bd = d; best = i; } });
+  if (best === null) return null; const w = wall[best]; return {i: best, w, f: Math.max(0, Math.min(w.top, Math.round((hit.point.y - B[w.b].main_z) / D.floor_h))), units: wallUnits[best]}; }
+let down = null, hover = 0;
+$('c').addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; $('tip').style.visibility = 'hidden'; });
+$('c').addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) { down = null; return; } down = null; const h = under(e);
+  if (h && h.units.length) { const u = h.units[0]; choose(u.address, u.line, h.f, u.spot); if (innerWidth <= 900) $('card').scrollIntoView({block: 'end', behavior: still ? 'auto' : 'smooth'}); } });
+$('c').addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || down || hover) return; hover = requestAnimationFrame(() => { hover = 0; const h = under(e), t = $('tip'); if (!h) { t.style.visibility = 'hidden'; return; }
+  const u = h.units, name = u.length ? `${short(u[0].address)} · ${floorName(h.f)}-${u[0].p < .8 && u[1] && u[1].line !== u[0].line ? u[0].line + ' or ' + u[1].line : u[0].line}` : short(h.w.address || B[h.w.b].addresses[0]);
+  const v = value(h.i, h.f); t.textContent = `${name} · faces ${h.w.dir}${h.w.south ? ' (south)' : ''} · ${state.mode === 'now' ? (v ? 'in sun' : 'in shade') : state.mode === 'day' ? hoursText(v * FULL_DAY) : 'score ' + Math.round(v * 100)}`;
+  const r = $('stage').getBoundingClientRect(), x = Math.min(e.clientX - r.left + 14, r.width - t.offsetWidth - 8), y = Math.max(8, e.clientY - r.top - 36); t.style.transform = `translate(${Math.max(8, x)}px,${y}px)`; t.style.visibility = 'visible'; }); });
+$('c').addEventListener('pointerleave', () => { $('tip').style.visibility = 'hidden'; });
+
+// ------------------------------------------------------------ controls
+let painted = null;
+function update(){
+  const now = state.mode === 'now', kind = now ? 'real' : 'model';
+  if (painted !== kind) { painted = kind; const P = now ? REAL : MODEL; [groundMesh, oursMesh, othersMesh].forEach(m => paint(m, P)); now ? paneSize(0.5, 0.52) : paneSize(1, 0.9); }
+  if (now) { nowBy = new Int32Array(nW).fill(-1); nowZ = shadowHeights(sunNow(), nowBy); }
+  light(); recolor(); const day = dayOf(state.date);
+  $('clock').textContent = clock(state.min); $('min').value = state.min; $('min').setAttribute('aria-valuetext', clock(state.min)); $('rise').textContent = `Sun up ${clock(day.rise)} to ${clock(day.set)}`; $('date').value = state.date;
+  $('timeBox').hidden = !now; $('dayBox').hidden = state.mode === 'year'; $('south').checked = state.south; $('names').checked = state.names; document.querySelector(`input[value=${state.mode}]`).checked = true;
+  document.querySelectorAll('#days button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === state.date));
+  $('key').innerHTML = now ? '<i style="background:#ffe27a"></i>Window in sun <i style="background:#2c3448"></i>Window in shade' : `<span>${state.mode === 'day' ? 'No sun' : 'Darkest, 0'}</span><i class="ramp" style="background:linear-gradient(90deg,#2c3448,#5f5a63,#a77f4d,#eba534,#ffe27a)"></i><span>${state.mode === 'day' ? FULL_DAY + '+ hours' : 'Sunniest, 100'}</span>`;
+  if (follow) { const s = sunNow(); look(s.az, Math.max(4, s.el), far(), middle, true); }
+  card(); save(); draw();
+}
+function setMode(m){ state.mode = m; stop(); update(); }
+document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => setMode(r.value)));
+let timer = null; const stop = () => { clearInterval(timer); timer = null; $('play').textContent = 'Play'; };
+$('play').addEventListener('click', () => { if (timer) return stop(); const d = dayOf(state.date), a = Math.ceil(d.rise / 10) * 10, b = Math.floor(d.set / 10) * 10; if (state.min >= b || state.min < a) state.min = a; $('play').textContent = 'Pause';
+  timer = setInterval(() => { if (state.min >= b) return stop(); state.min += 10; update(); }, 160); });
+$('min').addEventListener('input', e => { stop(); state.min = +e.target.value; update(); });
+const DAYS = [['Dec 21', 12], ['Mar 21', 3], ['Jun 21', 6], ['Sep 21', 9]];
+$('days').innerHTML = DAYS.map(([t, m]) => `<button type="button" data-d="${year}-${String(m).padStart(2, '0')}-21">${t}</button>`).join('');
+$('days').addEventListener('click', e => { if (e.target.dataset.d) { state.date = e.target.dataset.d; update(); } });
+$('today').addEventListener('click', () => { stop(); const p = {}; nyParts.formatToParts(Date.now()).forEach(x => p[x.type] = x.value); // New York's date and time, to the nearest slider step
+  state.date = `${p.year}-${p.month.padStart(2, '0')}-${p.day.padStart(2, '0')}`; state.min = Math.max(300, Math.min(1260, Math.round((+p.hour * 60 + +p.minute) / 10) * 10)); state.mode = 'now'; update();
+  if (Math.abs(+p.hour * 60 + +p.minute - state.min) > 10) $('clock').textContent = 'Night'; }); // the slider runs 5 am to 9 pm
+$('date').addEventListener('change', e => { if (/^\d{4}-\d\d-\d\d$/.test(e.target.value)) { state.date = e.target.value; update(); } });
+$('south').addEventListener('change', e => { state.south = e.target.checked; update(); });
+$('names').addEventListener('change', e => { state.names = e.target.checked; update(); });
+$('addr').innerHTML = Object.keys(D.addresses).sort((a, b) => short(a).localeCompare(short(b), undefined, {numeric: true})).map(a => `<option value="${a}">${short(a)}</option>`).join('');
+function show(address, text){ const m = String(text).trim().toUpperCase().match(/^(\d{1,2}|0?M)\s*-?\s*([A-H])$/), A = D.addresses[address];
+  if (!A || !m || !A.lines[m[2]]) { $('card').textContent = m && A ? `No line ${m[2]} in ${short(address)}.` : 'Type an apartment like 06-H: floor 6, line H.'; return; }
+  choose(address, m[2], /M/.test(m[1]) ? 0 : +m[1], undefined, true); }
+$('find').addEventListener('submit', e => { e.preventDefault(); show($('addr').value, $('apt').value); });
+function fromHash(){ const m = decodeURIComponent(location.hash.slice(1)).toUpperCase().match(/^(.+)-(\d\d|0M)([A-H])$/); if (!m) return false; show(m[1].replace(/-/g, ' '), m[2] + '-' + m[3]); return true; }
+addEventListener('hashchange', fromHash);
+$('built').textContent = `Built ${(D.built_utc || '').slice(0, 10)}.`;
+
+new ResizeObserver(size).observe($('stage')); size();
+camera.position.copy(middle).add(v3(-300, -650, 420)); controls.target.copy(middle);
+update(); look(205, 30, far(), middle, true); $('wait').remove(); fromHash(); requestAnimationFrame(frame);
+document.fonts?.ready.then(() => { names.forEach(n => n.w = 0); draw(); });
+window.sunView = {state, update, wall, shadowHeights, sunAt, midnight, dayOf, zOf, NONE, look, middle, far};
+}
+</script>
