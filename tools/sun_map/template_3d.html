@@ -99,6 +99,7 @@ a{color:var(--brick)}
       <div class="time"><button id="play" type="button">Play</button><input type="range" id="min" min="300" max="1260" step="10" aria-label="Time of day"></div>
     </div>
     <div id="dayBox">
+      <button type="button" id="today" style="margin-bottom:8px">Right now: match what you see outside</button>
       <div class="row" id="days"></div>
       <input type="date" id="date" aria-label="Day" style="margin-top:8px">
     </div>
@@ -125,7 +126,7 @@ a{color:var(--brick)}
 
     <details>
       <summary>What this does and doesn't show</summary>
-      <p class="soft">Outlines and heights are from OpenStreetMap (© OpenStreetMap contributors); floors are 2.9 m in Stuy Town and 3 m in Peter Cooper Village. The sun's position is NOAA's formula. A window counts as sunlit when the sun is over 2° up, in front of it, and nothing stands in the way: its own wings, the rest of the complex, or a building outside within 600 m.</p>
+      <p class="soft">Outlines are from OpenStreetMap (© OpenStreetMap contributors). Roof heights and ground levels are New York City's own survey (NYC Open Data), with floors 2.8 m apart. The sun's position is NOAA's formula. A window counts as sunlit when the sun is over 2° up, in front of it, and nothing stands in the way: its own wings, the rest of the complex, or a building outside within 600 m.</p>
       <p class="soft">Window spacing is drawn evenly, not surveyed. Trees aren't counted here, and only the few OpenStreetMap has are drawn: in summer they take real sun off floors 1 to 5. The year-round score does allow for them. Clouds aren't counted anywhere.</p>
       <p class="soft">Which letter sits where is worked out in the sun map; “might” means that building's lettering isn't settled yet. <span id="built"></span></p>
     </details>
@@ -133,8 +134,8 @@ a{color:var(--brick)}
 </main>
 
 <script id="data" type="application/json">__DATA__</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>__three.min.js__</script>
+<script>__OrbitControls.js__</script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -210,7 +211,7 @@ function shadowHeights({az, el}, by){
   }
   return out;
 }
-const zOf = (w, f) => D.main_z + f * B[w.b].floor_h;
+const zOf = (w, f) => B[w.b].main_z + f * D.floor_h;
 const dayCache = {};
 function dayOf(date){ // shadow heights every 10 minutes, and hours of sun by wall and floor
   if (dayCache[date]) return dayCache[date];
@@ -230,7 +231,7 @@ wallUnits.forEach(u => u.sort((a, b) => b.p - a.p));
 // ------------------------------------------------------------ the 3D scene
 let renderer;
 try { renderer = new THREE.WebGLRenderer({canvas: $('c'), antialias: true, alpha: true}); }
-catch (e) { $('wait').textContent = window.THREE ? "This browser can't draw 3D (WebGL is off)." : "The 3D library didn't load. Check the connection and reload."; throw e; }
+catch (e) { $('wait').textContent = "This browser can't draw 3D: WebGL is off. Try Chrome, Safari, Edge or Firefox with graphics acceleration on."; throw e; }
 const T = THREE, small = Math.min(innerWidth, innerHeight) < 700;
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputEncoding = T.sRGBEncoding; renderer.setClearColor(0, 0);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
@@ -244,12 +245,14 @@ sun.castShadow = true; sun.shadow.mapSize.set(small ? 2048 : 4096, small ? 2048 
 
 const area = r => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0);
 const tidy = ring => { const r = ring.filter((p, i) => { const q = ring[(i + 1) % ring.length]; return p[0] !== q[0] || p[1] !== q[1]; }); return area(r) < 0 ? r.reverse() : r; };
+const land = (x, y) => D.slope[0] * x + D.slope[1] * y + D.slope[2]; // the ground: one even slope, from the city's survey
 class Shape { // builds one mesh out of many flat faces, each part keeping its own colour
   constructor(){ this.pos = []; this.nor = []; this.col = []; this.parts = []; }
+  // every point is given as height above its own ground (flat things), or as a true height (blocks)
   tri(a, b, c, n){ this.pos.push(...a, ...b, ...c); for (let i = 0; i < 3; i++) this.nor.push(...n); }
   part(kind, start){ this.parts.push([kind, start, this.pos.length / 3]); }
   flat(ring, z, kind){ const s = this.pos.length / 3, r = tidy(ring); if (r.length < 3) return;
-    T.ShapeUtils.triangulateShape(r.map(p => new T.Vector2(p[0], p[1])), []).forEach(t => this.tri(...t.map(i => [r[i][0], z, -r[i][1]]), [0, 1, 0])); this.part(kind, s); }
+    T.ShapeUtils.triangulateShape(r.map(p => new T.Vector2(p[0], p[1])), []).forEach(t => this.tri(...t.map(i => [r[i][0], z === null ? land(r[i][0], r[i][1]) : z, -r[i][1]]), [0, 1, 0])); this.part(kind, s); }
   block(ring, z0, z1, side, roof){ const s = this.pos.length / 3, r = tidy(ring); if (r.length < 3) return;
     r.forEach((p, i) => { const q = r[(i + 1) % r.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]), n = [(q[1] - p[1]) / L, 0, (q[0] - p[0]) / L];
       const a = [p[0], z0, -p[1]], b = [q[0], z0, -q[1]], c = [q[0], z1, -q[1]], d = [p[0], z1, -p[1]]; this.tri(a, b, c, n); this.tri(a, c, d, n); });
@@ -257,7 +260,7 @@ class Shape { // builds one mesh out of many flat faces, each part keeping its o
   ribbon(line, w, kind){ const s = this.pos.length / 3;
     for (let i = 0; i + 1 < line.length; i++) { const [p, q] = [line[i], line[i + 1]], L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (!L) continue;
       const ux = (q[0] - p[0]) / L * w / 2, uy = (q[1] - p[1]) / L * w / 2, k = 0.4, P = [p[0] - ux * k, p[1] - uy * k], Q = [q[0] + ux * k, q[1] + uy * k];
-      const a = [P[0] + uy, 0, -(P[1] - ux)], b = [Q[0] + uy, 0, -(Q[1] - ux)], c = [Q[0] - uy, 0, -(Q[1] + ux)], d = [P[0] - uy, 0, -(P[1] + ux)]; this.tri(a, b, c, [0, 1, 0]); this.tri(a, c, d, [0, 1, 0]); }
+      const on = (x, y) => [x, land(x, y), -y], a = on(P[0] + uy, P[1] - ux), b = on(Q[0] + uy, Q[1] - ux), c = on(Q[0] - uy, Q[1] + ux), d = on(P[0] - uy, P[1] + ux); this.tri(a, b, c, [0, 1, 0]); this.tri(a, c, d, [0, 1, 0]); }
     this.part(kind, s); }
   mesh(order){ const g = new T.BufferGeometry(); for (const [k, a] of [['position', this.pos], ['normal', this.nor]]) g.setAttribute(k, new T.Float32BufferAttribute(a, 3));
     g.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(this.pos.length), 3));
@@ -269,20 +272,20 @@ const paint = (m, palette) => { const c = m.geometry.attributes.color; for (cons
 
 const pts = B.flatMap(b => b.ring), mid = a => (Math.min(...a) + Math.max(...a)) / 2, CX = mid(pts.map(p => p[0])), CY = mid(pts.map(p => p[1]));
 const ground = new Shape(), R0 = 4200;
-ground.flat([[-R0, -R0], [R0, -R0], [R0, R0], [-R0, R0]], 0, 'ground');
+ground.flat([[-R0, -R0], [R0, -R0], [R0, R0], [-R0, R0]], null, 'ground');
 const shore = D.around.coast.length ? [...D.around.coast[0], ...D.around.coast.slice(1).flat()] : [];
-if (shore.length) ground.flat([...shore, [R0, shore[shore.length - 1][1]], [R0, shore[0][1]]], 0, 'water');
+if (shore.length) ground.flat([...shore, [R0, shore[shore.length - 1][1]], [R0, shore[0][1]]], null, 'water');
 const WIDE = {primary: 13, secondary: 11, tertiary: 10, residential: 9, unclassified: 8, motorway: 9, service: 5};
-D.around.green.forEach(r => ground.flat(r, 0, 'green')); D.around.play.forEach(r => ground.flat(r, 0, 'play')); ground.flat(D.oval, 0, 'lawn');
+D.around.green.forEach(r => ground.flat(r, null, 'green')); D.around.play.forEach(r => ground.flat(r, null, 'play')); ground.flat(D.oval, null, 'lawn');
 D.around.paths.forEach(l => ground.ribbon(l, 2.6, 'path')); D.around.roads.forEach(r => ground.ribbon(r[2], WIDE[r[1]] || 8, 'road'));
 const groundMesh = ground.mesh(-10);
-const ours = new Shape(); B.forEach(b => ours.block(b.ring, 0, b.height, b.complex === 'Stuy Town' ? 'st' : 'pcv', 'roof'));
+const ours = new Shape(); B.forEach(b => ours.block(b.ring, b.base - 4, b.height, b.complex === 'Stuy Town' ? 'st' : 'pcv', 'roof'));
 D.around.roofs.forEach(r => { const [x, y] = [mid(r.map(p => p[0])), mid(r.map(p => p[1]))], b = B.find(q => inside(q.ring, x, y)); if (b) ours.block(r, b.height, b.height + 3.5, 'bulk', 'roof'); });
 const oursMesh = ours.mesh();
-const others = new Shape(); [...D.around.buildings, ...D.around.chimneys].forEach(([h, r]) => others.block(r, 0, h, 'other', 'otherRoof')); const othersMesh = others.mesh();
+const others = new Shape(); [...D.around.buildings, ...D.around.chimneys].forEach(([h, r]) => others.block(r, Math.min(land(r[0][0], r[0][1]) - 6, h - 1), h, 'other', 'otherRoof')); const othersMesh = others.mesh();
 function inside(r, x, y){ let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }
 { const g = new T.IcosahedronGeometry(4.2, 1), trees = new T.InstancedMesh(g, new T.MeshLambertMaterial({color: lin('#5f8046')}), D.around.trees.length), m = new T.Matrix4();
-  D.around.trees.forEach(([x, y], i) => trees.setMatrixAt(i, m.makeScale(1, 1.25, 1).setPosition(v3(x, y, 7)))); scene.add(trees); }
+  D.around.trees.forEach(([x, y], i) => trees.setMatrixAt(i, m.makeScale(1, 1.25, 1).setPosition(v3(x, y, land(x, y) + 7)))); scene.add(trees); }
 
 // street names, flat on the ground
 { const G = D.grid_bearing * RAD, U = [Math.cos(G), -Math.sin(G)], V = [Math.sin(G), Math.cos(G)], uv = list => list.map(p => [p[0] * U[0] + p[1] * U[1], p[0] * V[0] + p[1] * V[1]]);
@@ -290,7 +293,7 @@ function inside(r, x, y){ let c = false; for (let i = 0, j = r.length - 1; i < r
   const text = (words, u, v, up) => { const c = document.createElement('canvas'); c.width = 1024; c.height = 128; const x = c.getContext('2d'); x.font = '800 92px Archivo, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(words, 512, 68);
     const m = new T.Mesh(new T.PlaneGeometry(176, 22), new T.MeshBasicMaterial({map: new T.CanvasTexture(c), transparent: true, depthWrite: false, opacity: 0.92})); m.renderOrder = -5;
     m.rotation.set(-Math.PI / 2, 0, -G + (up ? Math.PI / 2 : 0), 'YXZ'); m.rotation.order = 'YXZ'; m.rotation.set(-Math.PI / 2, -G + (up ? Math.PI / 2 : 0), 0);
-    m.position.copy(v3(u * U[0] + v * V[0], u * U[1] + v * V[1], 0.2)); scene.add(m); };
+    { const x = u * U[0] + v * V[0], y = u * U[1] + v * V[1]; m.position.copy(v3(x, y, land(x, y) + 1.2)); } scene.add(m); };
   const um = (lo(st, 0) + hi(st, 0)) / 2;
   text('East 14th Street', um, lo(st, 1) - 26); text('East 20th Street', um, (hi(st, 1) + lo(pc, 1)) / 2); text('East 23rd Street', (lo(pc, 0) + hi(pc, 0)) / 2, hi(pc, 1) + 26);
   text('First Avenue', lo(st, 0) - 30, (lo(st, 1) + hi(st, 1)) / 2, true); text('Avenue C', hi(st, 0) + 30, (lo(st, 1) + hi(st, 1)) / 2, true); }
@@ -301,7 +304,7 @@ const panes = new T.InstancedMesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMate
 { const m = new T.Matrix4(), up = new T.Vector3(0, 1, 0);
   spec.forEach(([i, f, k, width], n) => { const w = wall[i]; let along = new T.Vector3(w.x2 - w.x1, 0, -(w.y2 - w.y1)).normalize(); const out = new T.Vector3(w.nx, 0, -w.ny);
     if (new T.Vector3().crossVectors(along, up).dot(out) < 0) along.negate();
-    m.makeBasis(along.multiplyScalar(width), up.clone().multiplyScalar(B[w.b].floor_h), out); m.setPosition(v3(w.x1 + (w.x2 - w.x1) * k + w.nx * 0.14, w.y1 + (w.y2 - w.y1) * k + w.ny * 0.14, zOf(w, f))); panes.setMatrixAt(n, m); });
+    m.makeBasis(along.multiplyScalar(width), up.clone().multiplyScalar(D.floor_h), out); m.setPosition(v3(w.x1 + (w.x2 - w.x1) * k + w.nx * 0.14, w.y1 + (w.y2 - w.y1) * k + w.ny * 0.14, zOf(w, f))); panes.setMatrixAt(n, m); });
   panes.instanceColor = new T.InstancedBufferAttribute(new Float32Array(spec.length * 3), 3); }
 scene.add(panes);
 const paneSize = (w, h) => { const p = panes.geometry.attributes.position; [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([x, y], i) => p.setXYZ(i, x * w / 2, y * h / 2, 0)); p.needsUpdate = true; };
@@ -391,7 +394,7 @@ controls.addEventListener('start', () => { flight = null; follow = false; });
 // ------------------------------------------------------------ a chosen unit
 const frameMesh = new T.Mesh(new T.BufferGeometry(), new T.MeshBasicMaterial({color: lin('#0a5cff'), side: T.DoubleSide})); frameMesh.frustumCulled = false; scene.add(frameMesh);
 function outline(walls, f){ const p = [];
-  walls.forEach(i => { const w = wall[i], h = B[w.b].floor_h / 2, z = zOf(w, f), th = 0.4, ax = (w.x2 - w.x1) / w.L, ay = (w.y2 - w.y1) / w.L;
+  walls.forEach(i => { const w = wall[i], h = D.floor_h / 2, z = zOf(w, f), th = 0.4, ax = (w.x2 - w.x1) / w.L, ay = (w.y2 - w.y1) / w.L;
     const at = (s, y) => { const q = v3((w.x1 + w.x2) / 2 + ax * s + w.nx * 0.3, (w.y1 + w.y2) / 2 + ay * s + w.ny * 0.3, z + y); return [q.x, q.y, q.z]; };
     const quad = (a, b, c, d) => p.push(...at(a, c), ...at(b, c), ...at(b, d), ...at(a, c), ...at(b, d), ...at(a, d)), L = w.L / 2;
     quad(-L, L, h - th, h); quad(-L, L, -h, -h + th); quad(-L, -L + th, -h, h); quad(L - th, L, -h, h); });
@@ -428,7 +431,7 @@ function under(e){ const r = $('c').getBoundingClientRect(); ray.setFromCamera(n
   const hit = ray.intersectObjects([oursMesh, othersMesh])[0]; if (!hit || hit.object !== oursMesh || Math.abs(hit.face.normal.y) > 0.5) return null;
   const x = hit.point.x, y = -hit.point.z; let best = null, bd = 1.5;
   wall.forEach((w, i) => { if (w.nx * hit.face.normal.x - w.ny * hit.face.normal.z < 0.9) return; const t = Math.max(0, Math.min(1, ((x - w.x1) * (w.x2 - w.x1) + (y - w.y1) * (w.y2 - w.y1)) / (w.L * w.L))), d = Math.hypot(x - w.x1 - t * (w.x2 - w.x1), y - w.y1 - t * (w.y2 - w.y1)); if (d < bd) { bd = d; best = i; } });
-  if (best === null) return null; const w = wall[best]; return {i: best, w, f: Math.max(0, Math.min(w.top, Math.round((hit.point.y - D.main_z) / B[w.b].floor_h))), units: wallUnits[best]}; }
+  if (best === null) return null; const w = wall[best]; return {i: best, w, f: Math.max(0, Math.min(w.top, Math.round((hit.point.y - B[w.b].main_z) / D.floor_h))), units: wallUnits[best]}; }
 let down = null, hover = 0;
 $('c').addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; $('tip').style.visibility = 'hidden'; });
 $('c').addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) { down = null; return; } down = null; const h = under(e);
@@ -462,6 +465,9 @@ $('min').addEventListener('input', e => { stop(); state.min = +e.target.value; u
 const DAYS = [['Dec 21', 12], ['Mar 21', 3], ['Jun 21', 6], ['Sep 21', 9]];
 $('days').innerHTML = DAYS.map(([t, m]) => `<button type="button" data-d="${year}-${String(m).padStart(2, '0')}-21">${t}</button>`).join('');
 $('days').addEventListener('click', e => { if (e.target.dataset.d) { state.date = e.target.dataset.d; update(); } });
+$('today').addEventListener('click', () => { stop(); const p = {}; nyParts.formatToParts(Date.now()).forEach(x => p[x.type] = x.value); // New York's date and time, to the nearest slider step
+  state.date = `${p.year}-${p.month.padStart(2, '0')}-${p.day.padStart(2, '0')}`; state.min = Math.max(300, Math.min(1260, Math.round((+p.hour * 60 + +p.minute) / 10) * 10)); state.mode = 'now'; update();
+  if (Math.abs(+p.hour * 60 + +p.minute - state.min) > 10) $('clock').textContent = 'Night'; }); // the slider runs 5 am to 9 pm
 $('date').addEventListener('change', e => { if (/^\d{4}-\d\d-\d\d$/.test(e.target.value)) { state.date = e.target.value; update(); } });
 $('south').addEventListener('change', e => { state.south = e.target.checked; update(); });
 $('names').addEventListener('change', e => { state.names = e.target.checked; update(); });

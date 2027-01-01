@@ -17,7 +17,7 @@ every Sunday). Record a line you've confirmed with
 | File | What |
 | --- | --- |
 | `inputs/osm_buildings.json` | Building outlines and walls from OpenStreetMap (© OpenStreetMap contributors, ODbL), with each wall's direction and whether it faces a street or the Oval |
-| `inputs/osm_surroundings.json` | What stands around the complex, from OpenStreetMap: about 1,500 buildings and the Con Ed chimneys with their heights (they shade too), and scenery for the 3D view. Remake with `python tools/sun_map/surroundings.py` (eight OpenStreetMap requests) |
+| `inputs/osm_surroundings.json` | What stands around the complex, from OpenStreetMap: about 1,500 buildings and the Con Ed chimneys with their heights (they shade too), and scenery for the 3D view. Also the roof height and ground level of each of our own buildings, from New York City's Building Footprints survey (NYC Open Data `5zhs-2jue`). Remake with `python tools/sun_map/surroundings.py` (eight OpenStreetMap requests, one to NYC Open Data) |
 | `inputs/pcv_entrances.json` | Which long side each Peter Cooper Village building's lobby entrance is on, from OpenStreetMap footpaths and StuyTown's building coordinates. Remake with `python tools/sun_map/pcv_entrances.py` (one OpenStreetMap request) |
 | `inputs/cbre_plans.json` | Apartment labels and 2006 sizes read off the typical-floor plans in CBRE's 2006 offering memorandum (pp. 36–39): 272–280 and 330 First Ave, 400–410 and 442–450 E 20th, 435–445 E 14th, and the Peter Cooper Village typical floor. Each apartment's window directions are in `build.py` (`EXPO`) |
 | `inputs/line_notes.json` | Lines you've confirmed yourself. Strongest evidence there is: one confirmed line fixes every letter in its building |
@@ -25,6 +25,7 @@ every Sunday). Record a line you've confirmed with
 | `data/events.json` | Affordable listings the watcher has seen |
 | `geo.py` | Positions, NOAA sun positions, compass (no dependencies) |
 | `template.html`, `template_3d.html` | The map page and the 3D page |
+| `vendor/` | three.js r128 and its OrbitControls (MIT licence), put inside the 3D page so that one file opens in any browser, offline too |
 
 ## Method
 
@@ -62,6 +63,10 @@ every Sunday). Record a line you've confirmed with
    minutes on the 21st of each month, blocked by every building within 600 m:
    its own wings, the rest of the complex, and the blocks across 14th St,
    First Ave, 23rd St and Avenue C. An apartment is in sun when any of its windows is.
+   - Heights: the city's surveyed roof and ground levels. Floors hang from the
+     roof, 2.8 m apart, which fits the buildings whose top floor the listings
+     give. One building (11–17 Stuyvesant Oval) is 13 m off the rest in the
+     survey, so it gets the usual height.
    - Hours: plain hours in sun.
    - Trees: floors 1–5 keep only part of their sun, by floor. In leaf
      (May–October) floor 1 keeps 35% and floor 5 keeps 90%; bare, floor 1
@@ -80,3 +85,18 @@ every Sunday). Record a line you've confirmed with
 The 3D page works out the light in the browser with the same rule, using the
 sun's exact direction where `build.py` rounds it to 3°. The two agree to
 within about 4 to 7 minutes of sun a day per window on average.
+
+## How accurate it is
+
+- **Heights:** Stuy Town's roofs are 34–39 m and Peter Cooper Village's about
+  43 m in the city's survey. Before January 2027 the map used OpenStreetMap's
+  floor counts, about 3 m too tall. Neighbours' heights come from the
+  same survey by way of OpenStreetMap.
+- **Outlines** match the city's to about a metre.
+- **Ground:** the sun sums use each building's surveyed level. The 3D page draws
+  one even slope, within a metre for 9 buildings in 10.
+- **Directions:** hiding each listing's view tag and predicting it from the rest
+  gets 22 of the 25 confident calls right (chance: about half). The 3 misses are
+  Empire State Building views nearly in line with the wall, which a window on
+  either side only gets by looking sideways.
+- **Not surveyed:** trees, where each window sits along its wall, and clouds.

@@ -38,8 +38,9 @@ Elsewhere the entrance alone isn't enough: A, B, G, H are on its side round the 
 
 ## Still to find
 
-One apartment settles a whole building: which way does line A (or D, E, H) face?
-Record it with `tools/sun_map/confirm.py`.
+One apartment settles most or all of a building: its letter, and every direction
+its windows face. Record it with `tools/sun_map/confirm.py ... --only`. The sun
+map's "Still to check in person" table lists them with the possible answers.
 
 | Buildings | Why |
 | --- | --- |
@@ -49,4 +50,4 @@ Record it with `tools/sun_map/confirm.py`.
 | 505, 515 E 14th | same design as 435-445 E 14th, but no listings to say which way it's turned |
 | 19, 21 Stuyvesant Oval | no entrance point: which side is the main entrance on? |
 | 3, 6 Peter Cooper Rd | clues disagree: which side is the main entrance on? |
-| 270, 310 First Ave; 271, 277, 309, 315 Ave C | single crosses, and a design with no plan |
+| 270, 310 First Ave; 271, 277–279, 309, 315–319 Ave C | single crosses, and a design with no plan |

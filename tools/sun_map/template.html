@@ -194,13 +194,19 @@ summary{cursor:pointer}
     <details><summary class="lbl">Market-rate listings used as evidence (<span id="mktCount"></span>)</summary><div class="tbl"><table id="seenMkt"></table></div></details>
   </section>
 
+  <section class="panel">
+    <h2>Still to check in person</h2>
+    <p class="note" id="todoNote"></p>
+    <div class="tbl"><table id="todo"></table></div>
+  </section>
+
   <section class="method">
     <h2>How this is worked out</h2>
     <ul>
       <li><b>Buildings:</b> outlines from OpenStreetMap (© OpenStreetMap contributors). StuyTown floors are Terrace, Main, then 1–11 or 1–12; Peter Cooper Village is Main then 1–14. Top floors come from the listings' “top floor” tag where there is one.</li>
       <li><b>South-facing</b> means a window facing southeast, south-southeast, south, south-southwest or southwest: within 56° of due south. Stuy Town's streets are turned 29°, so its “south” walls face SSW. Walls facing ESE (morning sun) or WSW (late sun) count as east and west, but a corner apartment with an SSW window as well counts as south.</li>
       <li><b>Sun score (0–100), the number to compare by:</b> morning + 0.75 × afternoon + a bonus of half the smaller of the two (up to 1.5 h), so all-day sun ranks highest, mornings beat afternoons, and some of both beats a lot of one. It counts “full-sun hours”: sun straight into the window counts fully, sun skimming along the wall barely counts. October–March count 1.5× because the dark months are when light matters most, and the courtyard trees take sun off floors 1–5, more in summer. 100 = the sunniest apartments in the complex. <b>Rank</b> compares a line with every line on the same floor (top 5% = sunnier than 95% of them); “#1 of 8” is its place in its own building.</li>
-      <li><b>Hours:</b> AM h and PM h are plain hours of direct sun before and after noon on an average day (the 21st of every month), trees taken off. Dec 21 is the shortest day. NOAA sun positions every 10 minutes; a window is in sun when the sun is in front of it, over 2° up, and nothing is in the way: its own wings, the rest of the complex, or the buildings across 14th St, First Ave, 23rd St and Avenue C (heights from OpenStreetMap).</li>
+      <li><b>Hours:</b> AM h and PM h are plain hours of direct sun before and after noon on an average day (the 21st of every month), trees taken off. Dec 21 is the shortest day. NOAA sun positions every 10 minutes; a window is in sun when the sun is in front of it, over 2° up, and nothing is in the way: its own wings, the rest of the complex, or the buildings across 14th St, First Ave, 23rd St and Avenue C (roof heights from the city's survey).</li>
       <li><b>Which apartment is where:</b> CBRE's 2006 sale brochure has lettered plans for 272–280 and 330 First Ave, 400–410 and 442–450 E 20th, 435–445 E 14th and the Peter Cooper Village typical floor. Buildings of the same design are matched by outline and turned the right way using listing sizes and view tags. In every building the letters run clockwise seen from above. <b>Peter Cooper Village:</b> C, D, E, F are on the main-entrance side and A, B, G, H at the back. <b>Round the Oval</b> it's the other way: A, B, G, H on the entrance side, C, D, E, F at the back. For the designs with no plan (521–525 E 14th, 522–526 E 20th, 605–625 E 14th, 622–628 E 20th, 315–325 Ave C, 310 First), the 8 apartments of a floor are placed round each core from the outline, and the listings (Oval, river and Empire State views, one- or two-sided layouts) decide where A starts. Those answers are odds, not facts.</li>
       <li><b>Confidence:</b> <span class="pill c-sure">sure</span> the building's own plan, a same-design building confirmed by several listings, or a line you confirmed. <span class="pill c-likely">likely</span> one direction has 80%+ of the odds. <span class="pill c-either">either way</span> two answers about equally likely (often north side or south side); the score is then the odds-weighted average and the range (e.g. 17–83) is worst to best case. <span class="pill c-unknown">unknown</span> nothing to go on.</li>
       <li><b>Getting sharper:</b> the watcher saves the market-rate listings every morning, and each rebuild (tools/sun_map/build.py) learns from them. One line you confirm at a viewing or with the leasing office (tools/sun_map/inputs/line_notes.json) fixes every letter in that building.</li>
@@ -466,6 +472,15 @@ $('areas').addEventListener('toggle', e => { const n = e.target.dataset?.area; i
 { const every = Object.values(ADDRS).flatMap(B => Object.values(B.lines)), n = k => every.filter(L => southOf(L) === k).length;
   const strong = Object.values(ADDRS).flatMap(B => Object.values(B.lines).filter(L => southOf(L) === 'y' && L.score[Math.min(7, B.top_floor)-1] >= 40)).length;
   $('counts').innerHTML = [[n('y'), `of ${every.length} lines face south`], [strong, 'of those score 40+ on floor 7'], [n('m'), 'might face south']].map(([a,b]) => `<div><b>${a}</b><span class="muted">${b}</span></div>`).join(''); }
+
+// ---------------- buildings whose lettering isn't settled: what one look at line A (or D) would tell
+{ const rows = Object.entries(ADDRS).map(([a, B]) => { const open = Object.values(B.lines).filter(L => L.confidence === 'either way' || L.confidence === 'unknown').length;
+    const sides = k => { const o = {}; (B.lines[k] ? B.lines[k].spots : []).forEach(([i, p]) => { const f = facesText(B.spots[i].faces); o[f] = (o[f] || 0) + p; }); return Object.entries(o).filter(e => e[1] >= .12).sort((x, y) => y[1] - x[1]); };
+    const k = [...'ADHEBCFG'].find(q => sides(q).length > 1); return {a, B, open, k, sides: sides(k), seen: D.listings.filter(L => L.address === a && L.source === 'affordable').length}; })
+    .filter(r => r.open && r.k).sort((x, y) => y.seen - x.seen || y.open - x.open || short(x.a).localeCompare(short(y.a), undefined, {numeric: true}));
+  $('todoNote').textContent = rows.length ? `${rows.length} addresses where it isn't settled which letter is on which side. In each, one apartment's letter plus every direction its windows face settles most or all of the building. Ones with affordable units seen so far come first.` : 'Nothing left: every building is settled.';
+  $('todo').innerHTML = `<thead><tr><th>Building</th><th>Find out</th><th>Possible answers so far</th><th class="num">Affordable seen</th></tr></thead><tbody>` + rows.map(r => `<tr class="click" data-fp="${r.B.building}" tabindex="0"><td><span class="addr">${short(r.a)}</span></td><td>Which way does line <b>${r.k}</b> face?</td><td>${r.sides.map(([f, p]) => `${f} <span class="muted">${pct(p)}</span>`).join(' <span class="muted">or</span> ')}</td><td class="num">${r.seen || ''}</td></tr>`).join('') + '</tbody>';
+  wire($('todo')); }
 
 function all(){ paint(); renderPanel(); renderAreas(); renderPicks(); renderSeen(); save(); }
 $('floor').value = state.floor; $('metric').value = state.metric; $('hideStreet').checked = state.hideStreet; $('southOnly').checked = state.southOnly;

@@ -73,8 +73,11 @@ def log(*a):
 # ================================================================== geometry
 B = json.load(open(os.path.join(INPUTS, "osm_buildings.json")))
 FPS = B["footprints"]
-FLOOR_H = {"Stuy Town": 2.9, "Peter Cooper Village": 3.0}
-MAIN_Z = 2.5  # window middle on the Main level, metres above grade; floor n adds n storeys
+# Roof heights and ground levels are the city's survey (surroundings.py). Floors hang from the roof: the top
+# floor's windows are centred 1.7 m under it and each floor is 2.8 m. That fits the buildings whose top floor the
+# listings give (43 m for Peter Cooper Village's 14, about 35 m for Stuy Town's 11 and 37 m for its 12).
+FLOOR_H = 2.8
+TOP_WINDOW = 1.7
 
 # OpenStreetMap's name -> the name the listings use
 ALIASES = {"651 14TH STREET LOOP": "651 EAST 14TH STREET"}
@@ -84,9 +87,14 @@ for fp in FPS:
         w["address"] = ALIASES.get(w.get("address"), w.get("address"))
 for fp in FPS:
     fp["poly"] = Polygon([geo.to_xy(a, b) for a, b in fp["outline"]]).buffer(0)
-    fp["height"] = fp["floors"] * FLOOR_H[fp["complex"]] + 1.0
 FP_BY_ID = {f["id"]: f for f in FPS}
 AROUND = json.load(open(os.path.join(INPUTS, "osm_surroundings.json")))
+# Every height below is in metres above the lowest ground in the complex, so a slope counts.
+GROUND_0 = min(o["ground"] for o in AROUND["ours"].values())
+for fp in FPS:
+    city = AROUND["ours"][fp["id"]]
+    fp["base"], fp["roof"] = city["ground"] - GROUND_0, city["height"]
+    fp["height"] = fp["base"] + fp["roof"]
 
 
 def unit_vec(bearing):
@@ -141,7 +149,7 @@ STEP_H = STEP / 60
 
 # Everything that can cast a shadow: our buildings, and the ones around them
 _blockers = [(f["poly"], f["height"]) for f in FPS] + [
-    (Polygon(r).buffer(0), h) for h, r in AROUND["buildings"] + AROUND["chimneys"]]
+    (Polygon(r).buffer(0), ground - GROUND_0 + h) for h, r, ground in AROUND["buildings"] + AROUND["chimneys"]]
 BLOCK_POLY = np.array([b[0] for b in _blockers], dtype=object)
 BLOCK_H = np.array([b[1] for b in _blockers])
 RAY_M = 600  # the sun counts from 2 degrees up, where a 45 m block reaches 1.3 km; past 600 m that's minutes a day
@@ -207,10 +215,10 @@ def incidence(seg):
     return seg["cos"]
 
 
-def spot_sun(segs, complex_name, floor):
+def spot_sun(segs, fp, floor):
     """[morning h, afternoon h, Dec 21 h, Dec 21 morning h, raw score] for an apartment with these windows.
     Hours: plain hours in sun (any window), trees taken off; raw score: see the module docstring."""
-    z = z_of(complex_name, floor)
+    z = z_of(fp, floor)
     lit = np.zeros(len(SUN_AZ), bool)
     strength = np.zeros(len(SUN_AZ))
     for s in segs:
@@ -231,8 +239,9 @@ def spot_sun(segs, complex_name, floor):
             raw]
 
 
-def z_of(complex_name, floor):
-    return MAIN_Z + floor * FLOOR_H[complex_name]
+def z_of(fp, floor):
+    """Height of the middle of a floor's windows (0 is the Main level)."""
+    return fp["height"] - TOP_WINDOW - (fp["top"] - floor) * FLOOR_H
 
 
 # ================================================================== listings (evidence)
@@ -289,6 +298,8 @@ def note_score(addr, letter, segs):
     ok = True
     if note.get("faces"):
         ok &= all(any(geo.angle_between(geo.COMPASS.index(f) * 22.5, s["facing"]) <= 34 for s in segs) for f in note["faces"])
+    if note.get("all"):  # the note lists every direction its windows face, so a spot with one more isn't it
+        ok &= all(any(geo.angle_between(geo.COMPASS.index(f) * 22.5, s["facing"]) <= 34 for f in note["faces"]) for s in segs)
     if "oval" in note:
         ok &= bool(note["oval"]) == any(s["oval"] or view_ok("VBOV", s) for s in segs)
     return (5.0 if ok else -5.0), 1
@@ -302,6 +313,13 @@ TOPS = {}
 for L in LISTINGS:
     if "FSTOP" in L["codes"]:
         TOPS[L["address"]] = max(TOPS.get(L["address"], 0), L["floor"])
+# Top floor: a listing's "top floor" tag, or higher if a higher floor has been listed. Otherwise from the roof:
+# Stuy Town's 11-floor buildings are about 35 m and its 12-floor ones about 37 m (right for 8 of the 9 known).
+for fp in FPS:
+    known = [max([TOPS[a]] + [L["floor"] for L in LISTINGS if L["address"] == a]) for a in fp["addresses"] if a in TOPS]
+    listed = max([L["floor"] for L in LISTINGS if L["address"] in fp["addresses"]], default=0)
+    fp["top_known"] = bool(known)
+    fp["top"] = max(known) if known else 14 if fp["complex"] == "Peter Cooper Village" else max(listed, 12 if fp["roof"] >= 36.4 else 11)
 log("listings", len(LISTINGS), "| top floors known for", len(TOPS), "addresses")
 
 OVAL_C = np.array(geo.to_xy(*B["oval"]["center"]))
@@ -539,9 +557,11 @@ for plan in PLANS:
             top_iou = max(h[1]["iou"] for h in hyps)
             # a pair of crosses fits as well turned round, so "same way round as the plan" is only a guess there
             pair = plan[0] in PAIR_PLANS
+            # one line confirmed in person settles which way round the building is, with no other clue
+            seen = sum(note_score(u["address"], u["line"], u["segs"])[0] for u in us) > 0 and gap >= 3
             if n >= 3 and gap >= 3 and not pair and not tr["mirror"] and tr["iou"] >= 0.9:
                 label = "sure"
-            elif (n >= 2 and gap >= 1.5) or (not pair and not tr["mirror"] and tr["rot"] == 0 and tr["iou"] == top_iou and tgt["id"] not in loose):
+            elif seen or (n >= 2 and gap >= 1.5) or (not pair and not tr["mirror"] and tr["rot"] == 0 and tr["iou"] == top_iou and tgt["id"] not in loose):
                 label = "likely"
             else:
                 label = "either way"
@@ -952,25 +972,19 @@ def faces_of(segs):
     return sorted({geo.compass(s["facing"]) for s in segs}, key=lambda x: geo.COMPASS.index(x))
 
 
-def top_floor(addr, fp):
-    if fp["complex"] == "Peter Cooper Village":
-        return TOPS.get(addr, 14)
-    return TOPS.get(addr) or (12 if fp["floors"] >= 14 else 11)
-
-
 # South-facing: a window looking SE, S or SW (within 56 degrees of due south). ESE and WSW count as east and west.
 SOUTH = {"SE", "SSE", "S", "SSW", "SW"}
 OUT_ADDR = {}
 SPOT_USED = {}  # address -> which of ADDR's spots each output spot is
 for addr, A in sorted(ADDR.items()):
     fp = FP_BY_ID[A["fp"]]
-    top = top_floor(addr, fp)
+    top = fp["top"]
     used = SPOT_USED[addr] = sorted({i for ln in A["lines"].values() for i in ln["w"]})
     remap = {i: j for j, i in enumerate(used)}
     spots = []
     for i in used:
         sp = A["spots"][i]
-        sun = [spot_sun(sp["segs"], fp["complex"], f) for f in range(1, top + 1)]
+        sun = [spot_sun(sp["segs"], fp, f) for f in range(1, top + 1)]
         spots.append({"faces": faces_of(sp["segs"]), "oval": any(s["oval"] for s in sp["segs"]),
                       "street": sorted({s["street"] for s in sp["segs"] if s["street"]}),
                       "xy": [round(float(v), 1) for v in sp["p"]], "sun": sun})
@@ -1003,7 +1017,7 @@ for addr, A in sorted(ADDR.items()):
                          "p_faces": p_dir, "p_south": p_south, "p_oval": p_oval, "p_street": p_street,
                          "how": ln["how"], "source": ln["source"]}
     OUT_ADDR[addr] = {"complex": fp["complex"], "building": A["fp"], "top_floor": top,
-                      "top_floor_known": addr in TOPS, "spots": spots, "lines": lines}
+                      "top_floor_known": fp["top_known"], "spots": spots, "lines": lines}
 
 # ---------------------------------------------------------------- scores, percentiles, ranks
 def line_raw(A, ln, f):
@@ -1092,10 +1106,9 @@ def xy(p):
 seg_out = []
 for s in SEGS:
     fp = FP_BY_ID[s["fp"]]
-    top = 14 if fp["complex"] == "Peter Cooper Village" else 12
     seg_out.append({"fp": s["fp"], "address": s["address"], "compass": geo.compass(s["facing"]), "facing": round(s["facing"]),
                     "street": s["street"], "oval": s["oval"], "xy": [round(float(v), 1) for v in (*s["a"], *s["b"])],
-                    "f": [(lambda r: r[:4] + [to_score(r[4])])(spot_sun([s], fp["complex"], f)) for f in range(1, top + 1)]})
+                    "f": [(lambda r: r[:4] + [to_score(r[4])])(spot_sun([s], fp, f)) for f in range(1, fp["top"] + 1)]})
 page = {
     "built_utc": now,
     "grid_bearing": geo.GRID_BEARING,
@@ -1114,6 +1127,9 @@ def write_page(template, name, data, fragment_env):
     """Fill in a page template and save it to data/sun: a whole page, open it in any browser."""
     text = open(os.path.join(HERE, template), encoding="utf-8").read()
     fragment = text.replace("__DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
+    for lib in ("three.min.js", "OrbitControls.js"):  # put in the page itself, so the file opens anywhere, offline too
+        if f"__{lib}__" in fragment:
+            fragment = fragment.replace(f"__{lib}__", open(os.path.join(HERE, "vendor", lib), encoding="utf-8").read())
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         f.write('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
                 '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n</head>\n<body>\n'
@@ -1127,11 +1143,15 @@ write_page("template.html", "sun_map.html", page, "SUN_MAP_FRAGMENT")
 
 # The 3D page works out the light itself, for any day and hour, with the same rule as seg_lit().
 seg_no = {id(s): i for i, s in enumerate(SEGS)}
+# The ground drawn there is one even slope fitted to the complex: height = SLOPE . (x, y, 1), within a metre or so
+_mid = np.array([[f["poly"].centroid.x, f["poly"].centroid.y, 1] for f in FPS])
+SLOPE = np.linalg.lstsq(_mid, np.array([f["base"] for f in FPS]), rcond=None)[0]
 page_3d = {
-    "built_utc": now, "lat": geo.LAT0, "lon": geo.LON0, "grid_bearing": geo.GRID_BEARING, "main_z": MAIN_Z, "reach": RAY_M,
-    "buildings": [b | {"height": round(f["height"], 1), "floor_h": FLOOR_H[f["complex"]],
-                       "top": max((OUT_ADDR[a]["top_floor"] for a in f["addresses"] if a in OUT_ADDR),
-                                  default=f["floors"] - 2)} for b, f in zip(page["buildings"], FPS)],
+    "built_utc": now, "lat": geo.LAT0, "lon": geo.LON0, "grid_bearing": geo.GRID_BEARING, "reach": RAY_M, "floor_h": FLOOR_H,
+    # heights are above the lowest ground in the complex; main_z: middle of the Main level's windows
+    "buildings": [b | {"base": round(f["base"], 1), "height": round(f["height"], 1), "main_z": round(z_of(f, 0), 2),
+                       "top": f["top"]} for b, f in zip(page["buildings"], FPS)],
+    "slope": [round(float(v), 5) for v in SLOPE],
     "oval": page["oval"],
     # one row per wall piece: building number, address, bearing, [x1, y1, x2, y2], sun score by floor
     "walls": [[FPS.index(FP_BY_ID[s["fp"]]), s["address"], s["facing"], s["xy"], [r[4] for r in s["f"]]] for s in seg_out],
@@ -1140,7 +1160,8 @@ page_3d = {
                                 for i, sp in zip(SPOT_USED[a], A["spots"])],
                       "lines": {k: {"spots": ln["spots"], "conf": ln["confidence"], "south": ln["p_south"],
                                     "score": ln["score"]} for k, ln in A["lines"].items()}} for a, A in OUT_ADDR.items()},
-    "around": {k: AROUND[k] for k in ("buildings", "chimneys", "roofs", "trees", "green", "play", "paths", "roads", "coast")},
+    "around": {k: [[round(g - GROUND_0 + h, 1), r] for h, r, g in AROUND[k]] for k in ("buildings", "chimneys")}
+              | {k: AROUND[k] for k in ("roofs", "trees", "green", "play", "paths", "roads", "coast")},
 }
 write_page("template_3d.html", "sun_3d.html", page_3d, "SUN_3D_FRAGMENT")
 

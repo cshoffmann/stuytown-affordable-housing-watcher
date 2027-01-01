@@ -185,11 +185,37 @@ class RealSunMap(unittest.TestCase):
     def test_buildings_across_the_street_shade_too(self):
         around = json.loads((REPO_ROOT / "tools" / "sun_map" / "inputs" / "osm_surroundings.json").read_text(encoding="utf-8"))
         self.assertGreater(len(around["buildings"]), 1000)
-        self.assertTrue(all(h > 0 and len(ring) >= 3 for h, ring in around["buildings"]))
+        self.assertTrue(all(h > 0 and len(ring) >= 3 for h, ring, _ in around["buildings"]))
+        self.assertEqual(len(around["ours"]), 57)
+        self.assertTrue(all(30 < o["height"] < 46 for o in around["ours"].values()))
         for page in ("sun_map.html", "sun_3d.html"):
             text = (REPO_ROOT / "data" / "sun" / page).read_text(encoding="utf-8")
             self.assertNotIn("__DATA__", text)
             self.assertIn("South", text)
+
+    def test_confirm_can_say_those_are_all_the_directions(self):
+        import contextlib, io, tempfile
+        from unittest import mock
+        from tools.sun_map import confirm
+        with tempfile.TemporaryDirectory() as tmp:
+            notes = Path(tmp) / "line_notes.json"
+            notes.write_text('{"lines": {}}', encoding="utf-8")
+            with mock.patch.object(confirm, "NOTES", str(notes)), contextlib.redirect_stdout(io.StringIO()):
+                confirm.main(["622 East 20th Street", "04-A", "--faces", "wnw", "--only"])
+            self.assertEqual(json.loads(notes.read_text(encoding="utf-8"))["lines"],
+                             {"622 EAST 20TH STREET|A": {"faces": ["WNW"], "all": True}})
+
+    def test_sure_lines_have_one_answer(self):
+        # A line called sure can't also be a coin toss (a confirmed line used to be, in a building like another's plan)
+        for address, building in self.data["addresses"].items():
+            for letter, line in building["lines"].items():
+                if line["confidence"] == "sure":
+                    self.assertGreaterEqual(max(line["p_faces"].values(), default=1), 0.8, msg=f"{address} {letter}")
+
+    def test_the_3d_page_needs_nothing_else(self):
+        text = (REPO_ROOT / "data" / "sun" / "sun_3d.html").read_text(encoding="utf-8")
+        self.assertNotIn("<script src=", text)
+        self.assertNotIn("__three.min.js__", text)
 
     def test_scores_rank_sunny_corners_over_dark_flats(self):
         corner = unit_sun.lookup("330 FIRST AVENUE", "07-G")   # ESE + SSW

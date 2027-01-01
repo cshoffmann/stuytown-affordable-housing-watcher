@@ -131,9 +131,8 @@ decides the direction.
   it in a browser. You can look up any unit, filter to south-facing, see each building's lettered floor and its lines
   floor by floor, and rank every line for your floors (by score, or by worst
   case if you'd rather not gamble on an *either way* line).
-- **3D view:** [`data/sun/sun_3d.html`](data/sun/sun_3d.html) (keep it next to
-  `sun_map.html`; it needs the internet for the 3D library) shows the buildings
-  with the real sun and shadows for any day and hour, which windows are lit,
+- **3D view:** [`data/sun/sun_3d.html`](data/sun/sun_3d.html) shows the buildings
+  with the real sun and shadows for any day and hour (or right now), which windows are lit,
   hours of sun that day, and what shades a unit you pick.
 - **Lookup:** `python unit_sun.py 287 AVENUE C 07-F`, or `unit_sun.describe(unit)`
   in code. The data is [`data/sun/unit_lines.json`](data/sun/unit_lines.json);
@@ -235,7 +234,7 @@ python site_check.py                    # the live site vs the watcher
 | `run_stats.py`, `summary.py` | Each morning's stats; the summary page |
 | `floorplans.py` | Each layout's floorplan (SVG, PNG, room sizes) |
 | `unit_sun.py` | Which way a unit faces and its sun (reads `data/sun/`); saves the market listings it learns from |
-| `tools/sun_map/` | Builds the sun map: `build.py`, `confirm.py` (record a line you've confirmed), its inputs (OpenStreetMap outlines, CBRE plan labels, your notes) and the page template |
+| `tools/sun_map/` | Builds the sun map: `build.py`, `confirm.py` (record a line you've confirmed), its inputs (OpenStreetMap outlines, the city's roof heights and ground levels, CBRE plan labels, your notes) and the page templates |
 | `site_check.py` | The live site vs the watcher |
 | `background.py` | The alert and logging workers |
 | `.github/workflows/watch.yml` | The workflow |
